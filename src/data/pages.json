@@ -849,7 +849,7 @@
     "hero": {
       "eyebrow": "",
       "title": "CX & Yapay Zeka Olgunluk Testi",
-      "desc": "Kurumunuz müşteri deneyiminde ve yapay zeka entegrasyonunda hangi seviyede? <br>5 kritik soruyu yanıtlayın, organizasyonunuzun seviyesini ve en büyük kör noktalarını anında görün.",
+      "desc": "Kurumunuz müşteri deneyiminde ve yapay zeka entegrasyonunda hangi seviyede? <br>6 kritik soruyu yanıtlayın, organizasyonunuzun seviyesini ve en büyük kör noktalarını anında görün.",
       "image": "",
       "imageAlt": "CX Maturity Assessment",
       "headingTag": "h1",
@@ -1012,12 +1012,12 @@
     "faqTitle": "Maturity Testi Hakkında Merak Edilenler",
     "faqs": [
       {
-        "question": "CX & AI Maturity Testi ne kadar sürer ve ücretli midir?",
-        "answer": "Testi tamamlamak yaklaşık 3-4 dakika sürer ve CX Folks tarafından kurumlara tamamen ücretsiz olarak sunulan bir teşhis aracıdır."
+        "question": "<b>CX & AI Maturity Testi</b> ne kadar sürer ve ücretli midir?",
+        "answer": "Sitemizdeki CX AI testini ta­mam­la­mak yak­la­şık 1 da­ki­ka sürer. AI modülünün içinde bulunduğu CX Folks Maturity Testi ise pilot versiyonu kurumunuz içinde 8-10 kişi ile yapılan ta­ma­men üc­ret­siz  su­nu­lan bir teş­his ara­cı­dır."
       },
       {
-        "question": "Sonuçlar ve rapor nasıl iletilir?",
-        "answer": "Soruları tamamladığınız anda ekranda anlık olgunluk seviyeniz (Seviye 1'den Seviye 4'e), güçlü yönleriniz ve en kritik gelişim alanlarınız görselleştirilir."
+        "question": "Sonuçlar ve rapor nasıl iletilir",
+        "answer": "Sitemizdeki CX AI testinin sonuçları mail adresinize ücretsiz olarak iletilir. CX Folks Maturity Testi ise pilot versiyonu kurumunuz içinde 8-10 kişi ile yapılır ve sonuçlar üc­ret­siz şekilde size ve ekibinize sunulur."
       },
       {
         "question": "Test sonuçlarını CX Folks ekibiyle birlikte değerlendirebilir miyiz?",

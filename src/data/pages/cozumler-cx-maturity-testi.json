@@ -30,7 +30,7 @@
       "data": {
         "eyebrow": "",
         "title": "CX & Yapay Zeka Olgunluk Testi",
-        "desc": "Kurumunuz müşteri deneyiminde ve yapay zeka entegrasyonunda hangi seviyede? <br>5 kritik soruyu yanıtlayın, organizasyonunuzun seviyesini ve en büyük kör noktalarını anında görün.",
+        "desc": "Kurumunuz müşteri deneyiminde ve yapay zeka entegrasyonunda hangi seviyede? <br>6 kritik soruyu yanıtlayın, organizasyonunuzun seviyesini ve en büyük kör noktalarını anında görün.",
         "image": "",
         "imageAlt": "CX Maturity Assessment",
         "headingTag": "h1",
@@ -47,112 +47,158 @@
       "data": {
         "questions": [
           {
-            "category": "1. Veri & VOC Aksiyon Hızı",
-            "title": "Müşterilerinizden gelen geri bildirimler (anket, şikayet, çağrı) operasyonel bir aksiyona ne kadar sürede dönüşüyor?",
+            "category": "AI ile kişiselleştirilmiş müşteri deneyimi",
+            "title": "Şirketimiz, yapay zekayı müşteri deneyimini geliştirmek ve sunulan hizmeti farklılaştırmak için stratejik bir araç olarak değerlendirmektedir.",
             "options": [
               {
-                "text": "Aylar sürüyor; veriler dönemsel raporlarda toplanıyor fakat sahaya inmiyor.",
+                "text": "Kesinlikle Katılmıyorum",
                 "points": 1
               },
               {
-                "text": "Haftalık veya aylık toplantılarda inceleniyor; aksiyonlar manuel planlanıyor.",
+                "text": "Kısmen Katılmıyorum",
                 "points": 2
               },
               {
-                "text": "Kritik şikayetler 24-48 saat içinde ilgili birime ulaşıyor ve çözülüyor.",
+                "text": "Çoğunlukla Katılıyorum",
                 "points": 3
               },
               {
-                "text": "Yapay zeka ile anında (dakikalar içinde) kök neden tespit edilip kapalı döngü görev atanıyor.",
+                "text": "Katılıyorum",
                 "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
               }
             ]
           },
           {
-            "category": "2. Ekipler ve Departman Hizalanması",
-            "title": "Pazarlama, Satış, Operasyon ve Müşteri Hizmetleri ekipleriniz nasıl hizalanıyor?",
+            "category": "AI ile kişiselleştirilmiş müşteri deneyimi",
+            "title": "Müşteri verilerini yapay zeka ile analiz ederek, müşterilerimize ihtiyaçlarına özel tasarlandığını hissettikleri, kişiselleştirilmiş bir deneyim sunuyoruz.",
             "options": [
               {
-                "text": "Departmanlar tamamen bağımsız (silo); herkes sadece kendi hedefine odaklı.",
+                "text": "Kesinlikle Katılmıyorum",
                 "points": 1
               },
               {
-                "text": "Bazen ortak toplantılar yapılıyor ama ortak bir CX metriğimiz yok.",
+                "text": "Kısmen Katılmıyorum",
                 "points": 2
               },
               {
-                "text": "NPS veya CSAT genel bir hedef olarak takip ediliyor ancak yetki çatışmaları yaşanıyor.",
+                "text": "Çoğunlukla Katılıyorum",
                 "points": 3
               },
               {
-                "text": "Tüm ekipler tek bir 'CX Folks Northstar' vizyonu ve ortak deneyim ilkeleri etrafında çalışıyor.",
+                "text": "Katılıyorum",
                 "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
               }
             ]
           },
           {
-            "category": "3. Yapay Zeka ve Teknoloji Entegrasyonu",
-            "title": "Müşteri deneyimi operasyonlarınızda yapay zekayı nasıl kullanıyorsunuz?",
+            "category": "LLM kullanımı",
+            "title": "Müşterilerimizin temas ettiği kanal otomasyonlarında, LLM (Gelişmiş Dil Modelleri - insan benzeri metinler üretebilen yapay zeka) teknolojileri ile doğal bir diyalog ve çözüm odaklı deneyim sunulmaktadır.",
             "options": [
               {
-                "text": "Henüz yapay zeka kullanmıyoruz veya sadece kural bazlı basit bir SSS botumuz var.",
+                "text": "Kesinlikle Katılmıyorum",
                 "points": 1
               },
               {
-                "text": "Temel chatbot ve raporlama araçlarımız var ancak tahmin veya kök neden analizi yapmıyor.",
+                "text": "Kısmen Katılmıyorum",
                 "points": 2
               },
               {
-                "text": "Çağrı özetleme ve duygu analizi araçlarını kısmi olarak pilot aşamasında deniyoruz.",
+                "text": "Çoğunlukla Katılıyorum",
                 "points": 3
               },
               {
-                "text": "Gerçek zamanlı VOC, öngörüsel churn uyarısı ve otonom CX ajanları aktif çalışıyor.",
+                "text": "Katılıyorum",
                 "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
               }
             ]
           },
           {
-            "category": "4. Ön Hat Çalışan Yetkilendirmesi",
-            "title": "Müşteriyle temas eden temsilcileriniz bir memnuniyetsizlik anında ne kadar inisiyatif alabiliyor?",
+            "category": "Agentic AI kullanımı",
+            "title": "Müşteri taleplerini karşılamak amacıyla, birimler arası operasyonel süreçlerde kendi başına işlem yürütebilen yapay zeka (Agentic AI) uygulamaları kullanılmaktadır.",
             "options": [
               {
-                "text": "Sıfır inisiyatif; her karar için yönetici onayı veya form doldurmak şart.",
+                "text": "Kesinlikle Katılmıyorum",
                 "points": 1
               },
               {
-                "text": "Sadece çok katı prosedür şablonları çerçevesinde sınırlı indirim/telafi tanımlayabiliyorlar.",
+                "text": "Kısmen Katılmıyorum",
                 "points": 2
               },
               {
-                "text": "Belirli bütçe dahilinde inisiyatif alabiliyorlar ancak süreçler hala bürokratik.",
+                "text": "Çoğunlukla Katılıyorum",
                 "points": 3
               },
               {
-                "text": "Çalışanlarımız müşteriyi mutlu etmek için tam yetkili, prosedür yerine empatiyle karar alabiliyor.",
+                "text": "Katılıyorum",
                 "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
               }
             ]
           },
           {
-            "category": "5. Proaktif Empati & Öngörü",
-            "title": "Müşterinin yaşayabileceği olası bir soruna ne zaman müdahale ediyorsunuz?",
+            "category": "AI İçgörü kullanımı",
+            "title": "Müşterilerimizin paylaştığı verileri ve geri bildirimleri yapay zeka (AI) ile analiz ederek, elde ettiğimiz içgörüleri iş süreçlerimizi iyileştirmek için kullanıyoruz.",
             "options": [
               {
-                "text": "Müşteri şikayet edene kadar hiçbir şeyden haberimiz olmuyor (Tamamen reaktif).",
+                "text": "Kesinlikle Katılmıyorum",
                 "points": 1
               },
               {
-                "text": "Sistemde genel bir arıza olduğunda toplu SMS veya e-posta gönderiyoruz.",
+                "text": "Kısmen Katılmıyorum",
                 "points": 2
               },
               {
-                "text": "Müşteri sepeti veya işlemi terk ettiğinde otomatik bir hatırlatma gönderiyoruz.",
+                "text": "Çoğunlukla Katılıyorum",
                 "points": 3
               },
               {
-                "text": "İşlem desenlerindeki stres ve kırılmayı önceden algılayıp müşteri aramadan destek sunuyoruz.",
+                "text": "Katılıyorum",
                 "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
+              }
+            ]
+          },
+          {
+            "category": "AI Kurum kültürü",
+            "title": "Kurum kültürümüzde yapay zeka araçlarını müşteri yararına kullanma bilinci yaygındır ve çalışanlarımız bu teknolojilerden deneyimi iyileştirmek için yararlanmaktadır.",
+            "options": [
+              {
+                "text": "Kesinlikle Katılmıyorum",
+                "points": 1
+              },
+              {
+                "text": "Kısmen Katılmıyorum",
+                "points": 2
+              },
+              {
+                "text": "Çoğunlukla Katılıyorum",
+                "points": 3
+              },
+              {
+                "text": "Katılıyorum",
+                "points": 4
+              },
+              {
+                "text": "Kesinlikle Katılıyorum",
+                "points": 5
               }
             ]
           }
@@ -249,12 +295,12 @@
         "title": "Maturity Testi Hakkında Merak Edilenler",
         "items": [
           {
-            "question": "CX & AI Maturity Testi ne kadar sürer ve ücretli midir?",
-            "answer": "Testi tamamlamak yaklaşık 3-4 dakika sürer ve CX Folks tarafından kurumlara tamamen ücretsiz olarak sunulan bir teşhis aracıdır."
+            "question": "<b>CX & AI Maturity Testi</b> ne kadar sürer ve ücretli midir?",
+            "answer": "Sitemizdeki CX AI testini ta­mam­la­mak yak­la­şık 1 da­ki­ka sürer. AI modülünün içinde bulunduğu CX Folks Maturity Testi ise pilot versiyonu kurumunuz içinde 8-10 kişi ile yapılan ta­ma­men üc­ret­siz  su­nu­lan bir teş­his ara­cı­dır."
           },
           {
-            "question": "Sonuçlar ve rapor nasıl iletilir?",
-            "answer": "Soruları tamamladığınız anda ekranda anlık olgunluk seviyeniz (Seviye 1'den Seviye 4'e), güçlü yönleriniz ve en kritik gelişim alanlarınız görselleştirilir."
+            "question": "Sonuçlar ve rapor nasıl iletilir",
+            "answer": "Sitemizdeki CX AI testinin sonuçları mail adresinize ücretsiz olarak iletilir. CX Folks Maturity Testi ise pilot versiyonu kurumunuz içinde 8-10 kişi ile yapılır ve sonuçlar üc­ret­siz şekilde size ve ekibinize sunulur."
           },
           {
             "question": "Test sonuçlarını CX Folks ekibiyle birlikte değerlendirebilir miyiz?",
