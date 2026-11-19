@@ -68,6 +68,8 @@ const orgSchema = {
   "logo": `${siteUrl}/logo.png`,
   "image": absoluteImageUrl,
   "description": site.brand.orgDescription,
+  "privacyPolicy": `${siteUrl}/gizlilik-politikasi`,
+  "publishingPrinciples": `${siteUrl}/gizlilik-politikasi`,
   "email": site.brand.email,
   "telephone": site.brand.phone || "+90-212-000-0000",
   "priceRange": "$$",
@@ -147,6 +149,7 @@ const websiteSchema = {
   "name": site.brand.name,
   "description": site.brand.orgDescription,
   "publisher": { "@id": `${siteUrl}/#organization` },
+  "publishingPrinciples": `${siteUrl}/gizlilik-politikasi`,
   "inLanguage": "tr-TR"
 };
 
@@ -370,6 +373,7 @@ const faviconSvg = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' v
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+  <link rel="apple-touch-icon" href={faviconSvg} />
 
   <style is:inline set:html={themeVarsCss}></style>
 

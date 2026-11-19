@@ -19,6 +19,9 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
         src={s.image} 
         alt={s.alt} 
         id={`hero-bg-${idx}`}
+        fetchpriority={idx === 0 ? "high" : "low"}
+        loading={idx === 0 ? "eager" : "lazy"}
+        decoding={idx === 0 ? "sync" : "async"}
         class={`hero-bg-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
       />
     ))}
