@@ -78,7 +78,7 @@
         {
           "id": "empati-ve-insan-sezgisi",
           "title": "Empati ve İnsan Sezgisi",
-          "tagline": "\"Verinin kalbi duygudur, algoritmanın kalbi ise empati.\"",
+          "tagline": "",
           "p1": "Rakamlar müşterinin ne yaptığını milisaniyeler içinde gösterir; ancak derin etnografik dinleme ve insan sezgisi neden yaptığını ortaya çıkarır.",
           "p2": "Bir müşterinin markayı tercih etmesi, ona sadık kalması veya markadan vazgeçmesi yalnızca verilerle açıklanamaz; bu kararların arkasında insani duygular ve karşılanmayı bekleyen ihtiyaçlar vardır. Algoritmaların göremediği söylenmemiş ihtiyaçları sahadaki sezgiyle yakalıyoruz.",
           "iconBg": "dustGrey"
@@ -451,16 +451,16 @@
     "faqTitle": "AI Destekli CX Hakkında Sıkça Sorulanlar",
     "faqs": [
       {
-        "question": "AI Destekli CX sistemi mevcut CRM veya santralimizle nasıl entegre olur?",
-        "answer": "Mevcut altyapınızı (Salesforce, HubSpot, Zendesk, Genesys veya şirket içi özel sistemler) terk etmeniz gerekmez. CX Folks AI katmanı, API ve webhook bağlantılarıyla mevcut veri tabanınıza bağlanır; gelen çağrı ses kayıtlarını, canlı sohbet loglarını ve e-postaları gerçek zamanlı analiz ederek mevcut sisteminize zenginleştirilmiş görev ve uyarı kartları gönderir."
+        "question": "AI destekli CX sistemi kurumsal sistemlerimize nasıl entegre olur?",
+        "answer": "Mev­cut alt­ya­pı­nı­zı (Sa­les­for­ce, HubS­pot, Zen­desk, Ge­nesys veya şir­ket içi özel sis­tem­ler) terk et­me­niz ge­rek­mez. AI destekli CX sistemi API ve web­ho­ok bağ­lan­tı­la­rıy­la mev­cut sistemler bağlayarak  gelen çağrı ses ka­yıt­la­rı­nı, canlı soh­bet log­la­rı­nı ve e-postaları ger­çek za­man­lı ana­liz ede­rek mev­cut sis­te­mi­ni­ze zen­gin­leş­ti­ril­miş görev ve uyarı kart­la­rı gön­de­rir."
       },
       {
         "question": "Kapalı döngü (Closed-Loop) mekanizması sahada pratikte nasıl çalışır?",
         "answer": "Örneğin bir mağaza ziyaretçisi veya e-ticaret kullanıcısı olumsuz bir deneyim yaşadığında (örneğin kargo gecikmesi veya ürün hatası), AI motoru sentiment ve kök nedeni anında sınıflandırır. Sistem 5 dakika içinde ilgili mağaza yöneticisinin veya müşteri temsilcisinin ekranına 'Müşteri X, sorun Y, telafi önerisi Z' şeklinde aksiyona hazır bir bildirim düşürür. Temsilci müşteriyi henüz öfke büyümeden arar ve sorunu çözer."
       },
       {
-        "question": "Türkçe dil modelleri ve yerel duygu analizinde doğruluk oranı nedir?",
-        "answer": "CX Folks olarak Türkçenin zengin morfolojik yapısına, ironi ve yerel ifade kalıplarına özel olarak ince ayar (fine-tuning) yapılmış hibrit dil modelleri kullanıyoruz. Genel yabancı motorların %65-70 seviyesinde kaldığı Türkçe sentiment ve kök neden sınıflandırmasında %93+ doğruluk oranına ulaşıyoruz."
+        "question": "Türkçe dil modelleri ve yerel duygu analizinde başarı oranı nedir",
+        "answer": "Yapay zeka destekli doğal dil işleme (NLP) duygu analizi araçları, metinleri bağlam, ilişkiler ve kalıplar üzerinden analiz ederek duygu değerlerini çıkarır. <b>AI destekli CX sistemi</b>Türk­çe­nin zen­gin mor­fo­lo­jik ya­pı­sı­na, ironi ve yerel ifade ka­lıp­la­rı­na özel ola­rak ince ayar (fine-tuning) ya­pıl­mış hib­rit dil mo­del­le­ri ile büyük ölçekli VoC verilerini işler ve sektöre özel güçlü içgörüler sunar.Farklı sistemlerden gelen verileri entegre ederek müşteri yolculuğunu net bir şekilde ortaya koyar. Büyük veri analitiği sayesinde sadece CX operasyonlarınızı proaktif hâle getirmekle kalmaz, aynı zamanda pazar eğilimlerini ve satış fırsatlarını da ortaya çıkarır."
       }
     ],
     "cta": {
@@ -531,19 +531,19 @@
       {
         "eyebrow": "",
         "title": "Müşteri Deneyimi Araştırmaları",
-        "body": "Müşterilerinizi yalnızca anket cevaplarıyla değil; alışveriş yaparken, bankacılık işlemi yaparken veya havaalanında bavulunu beklerken gözlemliyoruz. Sözcüklerin arkasındaki mikro mimikleri, tereddüt anlarını ve görünmeyen kültürel dinamikleri haritalıyoruz. İhtiyacınıza uygun şekilde müşteri deneyimi daklı butik araştırmaları yapıp danışmanlık çıktısı olarak sunuyoruz.",
+        "body": "Müşterilerinizi yalnızca anket cevaplarıyla değil; alışveriş yaparken, bankacılık işlemi yaparken veya havaalanında bavulunu beklerken gözlemliyoruz. Sözcüklerin arkasındaki mikro mimikleri, tereddüt anlarını ve görünmeyen kültürel dinamikleri haritalıyoruz. İhtiyacınıza uygun şekilde müşteri deneyimi odaklı butik araştırmaları yapıp danışmanlık çıktısı olarak sunuyoruz.",
         "style": "dustGrey"
       },
       {
         "eyebrow": "",
-        "title": "Servis Blueprinting (Ön Hat & Arka Hat)",
+        "title": "\"Service Blueprint\" (Ön Hat & Arka Hat)",
         "body": "Müşterinin gördüğü vitrin ile o vitrini besleyen arka ofis yazılımları, lojistik süreçleri ve çağrı merkezi akışlarını tek bir mimaride buluşturuyoruz. Deneyimin kırıldığı operasyonel kör noktaları onarıyoruz.",
         "style": "richBlack"
       },
       {
         "eyebrow": "",
         "title": "Müşteri Odaklı Stratejik Hizalanma",
-        "body": "Müşteri deneyimi, organizasyonun tüm birimlerinin ortak bir hedef doğrultusunda hareket etmesini gerektiren bir takım oyunudur. Müşteri Odaklı Stratejik Hizalanma yaklaşımımızla ekiplerinizi, süreçlerinizi ve iş hedeflerinizi müşteri deneyimini merkeze alan ortak bir vizyonda buluşturuyoruz.\n\n<br><br><b>CX Folks Northstar</b> ile müşteri deneyimini yönetiminde tüm kurumun mevcut durumunu analiz ediyor , gelişme için aksiyonları belirliyor, CX Folks Maturity Assesment ile kurumunuzda müşteri deneyimini şekillendiren paydaşları bir araya getiren çalıştaylarla müşteri odağında hizalanmayı sağlayıyoruz.",
+        "body": "Müşteri deneyimi, organizasyonun tüm birimlerinin ortak bir hedef doğrultusunda hareket etmesini gerektiren bir takım oyunudur. Müşteri Odaklı Stratejik Hizalanma yaklaşımımızla ekiplerinizi, süreçlerinizi ve iş hedeflerinizi müşteri deneyimini merkeze alan ortak bir vizyonda buluşturuyoruz.\n\n<br><br><b>CX Folks Northstar</b> ile müşteri deneyimini yönetiminde tüm kurumun mevcut durumunu analiz ediyor , gelişme için aksiyonları belirliyor, <b>CX Folks Maturity Test</b> ile kurumunuzda müşteri deneyimini şekillendiren paydaşları bir araya getiren çalıştaylarla müşteri odağında hizalanmayı sağlayıyoruz.",
         "style": "brandAccent"
       }
     ],
@@ -753,8 +753,8 @@
       "eyebrow": "",
       "title": "CX Folks Akademi ve Kültür Dönüşümü",
       "desc": "Müşteri odaklı bir organizasyonun temelinde kurumunuzdaki çalışanlar vardır. AI ya da diğer teknolojik sistemlere ne kadar yatırım yapsanız da insanlar dönüşmeden deneyim dönüşmez. Kurumunuza özel şekillendirilen çalıştay ve eğitimlerle  müşteri odaklı kurumsal dönüşümü birlikte başlatıyoruz. Hazır modüllerimiz var, ama hiçbir programı kutudan çıktığı gibi sunmuyoruz. Kurumun gerçekliğine göre yeniden kurguluyoruz.",
-      "ctaText": "Eğitim Talep Edin →",
-      "ctaHref": "/iletisim",
+      "ctaText": "Detayları Görüşelim →",
+      "ctaHref": "https://calendly.com/cxfolks",
       "image": "/images/uploads/cxfolks-egitimler.webp",
       "imageAlt": "CX Folks Akademi Liderlik Portresi",
       "headingTag": "h1"
@@ -1120,7 +1120,7 @@
         "id": "analytics-lead",
         "name": "Ahmet Topçuoğlu",
         "role": "Dış Danışman – Eğitmen – Fasilitatör",
-        "image": "/images/uploads/ahmet.webp",
+        "image": "/images/uploads/ahmet-mwnfdwlt.webp",
         "linkedin": "https://www.linkedin.com/in/ahmethazimtopcuoglu/",
         "nameSize": "16"
       }
@@ -1155,8 +1155,8 @@
       "eyebrow": "",
       "title": "CX Folks Akademi ve Kültür Dönüşümü",
       "desc": "Müşteri odaklı bir organizasyonun temelinde kurumunuzdaki çalışanlar vardır. AI ya da diğer teknolojik sistemlere ne kadar yatırım yapsanız da insanlar dönüşmeden deneyim dönüşmez. Kurumunuza özel şekillendirilen çalıştay ve eğitimlerle  müşteri odaklı kurumsal dönüşümü birlikte başlatıyoruz. Hazır modüllerimiz var, ama hiçbir programı kutudan çıktığı gibi sunmuyoruz. Kurumun gerçekliğine göre yeniden kurguluyoruz.",
-      "ctaText": "Eğitim Talep Edin →",
-      "ctaHref": "/iletisim",
+      "ctaText": "Detayları Görüşelim →",
+      "ctaHref": "https://calendly.com/cxfolks",
       "image": "/images/uploads/cxfolks-egitimler.webp",
       "imageAlt": "CX Folks Akademi Liderlik Portresi",
       "headingTag": "h1"

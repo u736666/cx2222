@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "CX Folks | Yapay Zeka Çağında İnsan Odaklı Müşteri Deneyimi",
-    "description": "CX Folks; yapay zeka çağında insan odaklı müşteri deneyimi (CX) tasarımı, hizmet mimarisi ve dijital dönüşüm danışmanlığı sunar. Deneyiminizi dönüştürün.",
+    "description": "İnsanı merkeze alarak müşteri deneyimini tasarlıyor, yapay zekayla pürüzsüz ve sürdürülebilir kılıyoruz.",
     "keywords": "müşteri deneyimi, CX danışmanlığı, AI destekli CX, deneyim tasarımı, Voice of Customer, CX Folks Akademi",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     "schemaType": "WebPage",
@@ -243,29 +243,29 @@
     "bgImage": "/images/uploads/cxfolks-ai.webp",
     "bgAlt": "Neden Şimdi Arka Plan",
     "title": "Yapay zeka müşteri deneyimini dönüştürüyor",
-    "subtitle": "Deneyim odaklı yapay zeka ile ",
+    "subtitle": "Deneyim odaklı yapay zeka ile... →",
     "primaryLinkText": "",
     "primaryLinkHref": "#masterclass",
     "secondaryLinkText": "",
     "secondaryLinkHref": "/neden-simdi",
     "items": [
       {
-        "title": "Sesi aksiyona çeviririz",
-        "body": "Müşterinin sesini yalnızca anketlerle duyup statik PDF raporlarına hapsetmeyiz. Gelen her mikro geri bildirimi, çağrı kaydını ve dijital izi doğal dil işleme algoritmaları ile anında ayrıştırır, kök neden analizi ile birlikte ilgili birimin önüne hazır bir operasyonel aksiyon planı olarak koyarız.",
+        "title": "Sesi aksiyona çevirebilirsiniz",
+        "body": "Müşterinin sesini yalnızca anketlerle duyup statik PDF raporlarına hapsetmez, her mikro geri bildirimi, çağrı kaydını ve dijital izi doğal dil işleme algoritmaları ile anında ayrıştırır, kök neden analizi ile birlikte ilgili birimin önüne hazır bir operasyonel aksiyon planı olarak koyabilirsiniz.",
         "titleTag": "h3"
       },
       {
-        "title": "Aksaklığı anında yakalarız",
+        "title": "Aksaklığı anında yakalayabilirsiniz",
         "body": "Müşteri yolculuğundaki olumsuz deneyim noktaları ve kopmaları müşteri henüz sistemi terk etmeden yakalarsınız. Kapalı döngü (closed-loop) mekanizmaları sayesinde, hata oluştuğu saniyede ilgili ekibini veya dijital akışı tetikleyerek ilişkiyi kriz büyümeden kurtarabilirsiniz.",
         "titleTag": "h3"
       },
       {
-        "title": "İhtiyacı önceden görürüz",
+        "title": "İhtiyacı önceden görebilirsiniz",
         "body": "Sorunlar ortaya çıktıktan sonra harekete geçmek zorunda değilsiniz.  Davranışsal veri desenlerinden stres, tereddüt ve kararsızlık sinyallerini okuyarak, müşteriniz yardım talebinde bulunmadan önce proaktif empati adımlarıyla yanında olur, hayal kırıklığını sadakate dönüştürebilirsiniz.",
         "titleTag": "h3"
       },
       {
-        "title": "Rutini otomatikleştiririz",
+        "title": "Rutini otomatikleştirebilirsiniz",
         "body": "Ekiplerinizin operasyonel yükünü azaltarak uzmanlıklarını daha etkin kullanmalarını sağlayabilirsiniz. . İnsan dokunuşunun vazgeçilmez olduğu güven inşası, karmaşık problem çözümü ve derin müzakere anlarında çalışanlarınızın gerçek potansiyelini sahaya yansıtırsınız.",
         "titleTag": "h3"
       }
@@ -288,7 +288,7 @@
       "imageAlt": "AI VOC Concept",
       "spinText": "• VOC • ACTION • INSIGHT • AI •",
       "scopeTitle": "",
-      "scopeLeft": "AI destekli Müşterinin sesi (VOC) sistem kurulumu,  <br>AI destekli Deneyim Yönetim Sistemi, <br><b>Close-the Loop</b> Entegrasyonu, <br>AI destekli Müşteri Deneyim Yolculuğu Yönetimi,  <br>Kök neden, Müşteri Duygu, Etki Analizleri",
+      "scopeLeft": "AI destekli Müşterinin sesi (VOC) sistem kurulumu,  <br>AI destekli Deneyim Yönetim Sistemi, <br><b>Close-the Loop</b> Entegrasyonu, <br>AI destekli Müşteri Deneyim Yolculuğu Yönetimi,  <br>Kök Neden, Müşteri Duygu, Etki Analizleri",
       "scopeRight": "",
       "descColor": "brandAccent",
       "topWordTag": "h2",
@@ -405,7 +405,7 @@
       "ai-konusu"
     ],
     "headingTag": "h2",
-    "titleColor": ""
+    "titleColor": "white"
   },
   "cta": {
     "visible": true,

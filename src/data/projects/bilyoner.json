@@ -9,13 +9,12 @@
   "listDesc": "Türkiye'nin ilk yasal online bahis platformu olan Bilyoner, kullanıcıların işlem yaptığı bir araçtan çıkıp paylaşılan heyecanı besleyen bir topluluk ekosistemine dönüştü.",
   "image": "/images/uploads/bilyoner01.webp",
   "imageAlt": "Bilyoner - \"Offline\" bahisçilerin zihin dünyasına yolculuk",
-  "image2": "/images/uploads/bilyoner02.webp",
+  "image2": "",
   "image2Alt": "Bilyoner Görsel 2",
   "listStyle": "platinum",
   "heroStyle": "siteBg",
   "bullets": [
     "150+ Saat Bayi Gözlemi",
-    "6 İl Saha Ziyareti",
     "4 Sosyal Ritüel Modeli"
   ],
   "seo": {
@@ -33,16 +32,8 @@
       "label": "Bayi Gözlemi"
     },
     {
-      "value": "6 İl",
-      "label": "Saha Ziyareti"
-    },
-    {
       "value": "4",
       "label": "Sosyal Ritüel Modeli"
-    },
-    {
-      "value": "%54",
-      "label": "Dijital Dönüşüm Oranı"
     }
   ],
   "challenge": {

@@ -130,16 +130,16 @@
         "title": "AI Destekli CX Hakkında Sıkça Sorulanlar",
         "items": [
           {
-            "question": "AI Destekli CX sistemi mevcut CRM veya santralimizle nasıl entegre olur?",
-            "answer": "Mevcut altyapınızı (Salesforce, HubSpot, Zendesk, Genesys veya şirket içi özel sistemler) terk etmeniz gerekmez. CX Folks AI katmanı, API ve webhook bağlantılarıyla mevcut veri tabanınıza bağlanır; gelen çağrı ses kayıtlarını, canlı sohbet loglarını ve e-postaları gerçek zamanlı analiz ederek mevcut sisteminize zenginleştirilmiş görev ve uyarı kartları gönderir."
+            "question": "AI destekli CX sistemi kurumsal sistemlerimize nasıl entegre olur?",
+            "answer": "Mev­cut alt­ya­pı­nı­zı (Sa­les­for­ce, HubS­pot, Zen­desk, Ge­nesys veya şir­ket içi özel sis­tem­ler) terk et­me­niz ge­rek­mez. AI destekli CX sistemi API ve web­ho­ok bağ­lan­tı­la­rıy­la mev­cut sistemler bağlayarak  gelen çağrı ses ka­yıt­la­rı­nı, canlı soh­bet log­la­rı­nı ve e-postaları ger­çek za­man­lı ana­liz ede­rek mev­cut sis­te­mi­ni­ze zen­gin­leş­ti­ril­miş görev ve uyarı kart­la­rı gön­de­rir."
           },
           {
             "question": "Kapalı döngü (Closed-Loop) mekanizması sahada pratikte nasıl çalışır?",
             "answer": "Örneğin bir mağaza ziyaretçisi veya e-ticaret kullanıcısı olumsuz bir deneyim yaşadığında (örneğin kargo gecikmesi veya ürün hatası), AI motoru sentiment ve kök nedeni anında sınıflandırır. Sistem 5 dakika içinde ilgili mağaza yöneticisinin veya müşteri temsilcisinin ekranına 'Müşteri X, sorun Y, telafi önerisi Z' şeklinde aksiyona hazır bir bildirim düşürür. Temsilci müşteriyi henüz öfke büyümeden arar ve sorunu çözer."
           },
           {
-            "question": "Türkçe dil modelleri ve yerel duygu analizinde doğruluk oranı nedir?",
-            "answer": "CX Folks olarak Türkçenin zengin morfolojik yapısına, ironi ve yerel ifade kalıplarına özel olarak ince ayar (fine-tuning) yapılmış hibrit dil modelleri kullanıyoruz. Genel yabancı motorların %65-70 seviyesinde kaldığı Türkçe sentiment ve kök neden sınıflandırmasında %93+ doğruluk oranına ulaşıyoruz."
+            "question": "Türkçe dil modelleri ve yerel duygu analizinde başarı oranı nedir",
+            "answer": "Yapay zeka destekli doğal dil işleme (NLP) duygu analizi araçları, metinleri bağlam, ilişkiler ve kalıplar üzerinden analiz ederek duygu değerlerini çıkarır. <b>AI destekli CX sistemi</b>Türk­çe­nin zen­gin mor­fo­lo­jik ya­pı­sı­na, ironi ve yerel ifade ka­lıp­la­rı­na özel ola­rak ince ayar (fine-tuning) ya­pıl­mış hib­rit dil mo­del­le­ri ile büyük ölçekli VoC verilerini işler ve sektöre özel güçlü içgörüler sunar.Farklı sistemlerden gelen verileri entegre ederek müşteri yolculuğunu net bir şekilde ortaya koyar. Büyük veri analitiği sayesinde sadece CX operasyonlarınızı proaktif hâle getirmekle kalmaz, aynı zamanda pazar eğilimlerini ve satış fırsatlarını da ortaya çıkarır."
           }
         ]
       },

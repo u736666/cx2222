@@ -14,6 +14,14 @@ const styles = computeBlockStyles(style);
 const questions = Array.isArray(data.questions) ? data.questions : [];
 const results = Array.isArray(data.results) ? data.results : [];
 const sectionId = id || styles.sectionId || 'maturity-test';
+
+const scaleLabels = [
+  'Kesinlikle Katılmıyorum',
+  'Kısmen Katılmıyorum',
+  'Çoğunlukla Katılıyorum',
+  'Katılıyorum',
+  'Kesinlikle Katılıyorum'
+];
 ---
 
 <section id={sectionId} class={`section-pad-150 bg-siteBg text-paletteRichBlack px-6 md:px-16 ${styles.sectionClasses}`} style={styles.inlineStyleString}>
@@ -26,34 +34,72 @@ const sectionId = id || styles.sectionId || 'maturity-test';
         <span id="step-percent">%{Math.round(100 / Math.max(questions.length, 1))}</span>
       </div>
       <div class="w-full h-1.5 bg-palettePlatinum overflow-hidden">
-        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300 w-1/5"></div>
+        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300 w-1/6"></div>
       </div>
     </div>
 
     <!-- Sharp Rectangular Quiz Card -->
-    <div id="quiz-container" class="bg-palettePlatinum p-8 md:p-14 min-h-[420px] flex flex-col justify-between">
+    <div id="quiz-container" class="bg-palettePlatinum p-8 md:p-14 min-h-[440px] flex flex-col justify-between border border-black/5">
       
+      <!-- Soru Bloğu -->
       <div id="question-block">
-        <span id="question-category" class="typo-small font-semibold tracking-widest text-paletteRichBlack/60 block mb-3" set:html={questions[0]?.category}>
-        </span>
-        <Heading as="h2" size="h2" id="question-title" text={questions[0]?.title} class="text-paletteRichBlack mb-8" />
+        <div class="flex items-center justify-between gap-4 mb-3">
+          <span id="question-category" class="typo-small font-semibold tracking-widest uppercase text-brandAccent block">
+            {questions[0]?.category}
+          </span>
+          <button 
+            id="prev-question-btn" 
+            type="button" 
+            class="hidden text-xs text-paletteRichBlack/60 hover:text-paletteRichBlack font-medium transition-colors cursor-pointer"
+          >
+            ← Önceki Soru
+          </button>
+        </div>
 
-        <div id="options-list" class="space-y-[2px]">
-          <!-- Options injected dynamically by JS -->
+        <Heading as="h2" size="h2" id="question-title" text={questions[0]?.title} class="text-paletteRichBlack mb-8 leading-snug" />
+
+        <!-- 5'li Skala Kartı (Görsel Tasarımla Birebir) -->
+        <div class="mt-6 bg-white/70 p-6 md:p-8 border border-paletteRichBlack/10">
+          <div class="text-xs uppercase tracking-wider text-paletteRichBlack/50 font-medium mb-3">
+            Değerlendirme Skalası:
+          </div>
+          
+          <div id="scale-grid" class="grid grid-cols-5 gap-2 sm:gap-3">
+            {[1, 2, 3, 4, 5].map((val, idx) => (
+              <button
+                type="button"
+                data-points={val}
+                class="scale-btn group relative flex flex-col items-center justify-center p-3 sm:py-5 sm:px-2 bg-white border border-paletteRichBlack/20 hover:border-brandAccent hover:bg-paletteRichBlack hover:text-white transition-all cursor-pointer rounded-none text-center"
+              >
+                <span class="text-xl sm:text-2xl font-bold mb-1 transition-colors group-hover:text-white">{val}</span>
+                <span class="hidden sm:block text-[11px] leading-tight text-paletteRichBlack/70 group-hover:text-white/90 transition-colors">
+                  {scaleLabels[idx]}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div class="flex items-center justify-between mt-4 text-[12px] sm:text-xs text-paletteRichBlack/60 font-light px-1 pt-1">
+            <span>kesinlikle katılmıyorum</span>
+            <span>kesinlikle katılıyorum</span>
+          </div>
+
+          <!-- Seçilen Seçenek Anlık Bilgilendirme (Mobil ve Erişilebilirlik İçin) -->
+          <div id="selected-hint" class="text-center text-xs font-medium text-brandAccent min-h-[1.25rem] mt-3"></div>
         </div>
       </div>
 
-      <!-- Lead Capture Block (Shown after questions finish, before revealing results) -->
+      <!-- Lead Capture Block (6 Soru Bitince Gösterilir, Direkt Sonuç Gösterilmez) -->
       <div id="lead-capture-block" class="hidden space-y-6">
         <div>
           <span class="typo-small font-semibold tracking-widest text-brandAccent bg-paletteRichBlack px-4 py-1.5 inline-block mb-3">
             Teşhis Tamamlandı
           </span>
           <h3 class="text-2xl sm:text-3xl font-light text-paletteRichBlack tracking-tight leading-snug">
-            Kurumsal Olgunluk Raporunuz Hazır
+            Kurumsal AI & CX Olgunluk Raporunuz Hazır
           </h3>
           <p class="typo-body text-paletteRichBlack/80 font-light mt-2 max-w-xl">
-            Kurumunuza özel CX & AI olgunluk skorunuzu ve öncelikli aksiyon planınızı görüntülemek ve detaylı raporu almak için lütfen e-posta adresinizi girin.
+            6 soruluk stratejik teşhisiniz tamamlandı. Kurumunuza özel seviye teşhisi, güçlü yönler, kör noktalar ve ilk 3 aksiyon planını içeren detaylı analiz raporunu iletmemiz için lütfen kurumsal e-posta adresinizi giriniz.
           </p>
         </div>
 
@@ -71,25 +117,38 @@ const sectionId = id || styles.sectionId || 'maturity-test';
             />
           </div>
 
-          <div>
-            <label for="lead-name" class="block text-sm font-medium text-paletteRichBlack/80 mb-1.5">
-              Ad Soyad (Opsiyonel)
-            </label>
-            <input 
-              type="text" 
-              id="lead-name" 
-              placeholder="Adınız Soyadınız"
-              class="w-full px-4 py-3 bg-white border border-palettePlatinum focus:border-palettePlatinum focus:outline-none focus:ring-0 text-paletteRichBlack text-sm transition-colors"
-            />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-name" class="block text-sm font-medium text-paletteRichBlack/80 mb-1.5">
+                Ad Soyad (Opsiyonel)
+              </label>
+              <input 
+                type="text" 
+                id="lead-name" 
+                placeholder="Adınız Soyadınız"
+                class="w-full px-4 py-3 bg-white border border-palettePlatinum focus:border-palettePlatinum focus:outline-none focus:ring-0 text-paletteRichBlack text-sm transition-colors"
+              />
+            </div>
+            <div>
+              <label for="lead-company" class="block text-sm font-medium text-paletteRichBlack/80 mb-1.5">
+                Kurum / Şirket Adı
+              </label>
+              <input 
+                type="text" 
+                id="lead-company" 
+                placeholder="Şirketiniz"
+                class="w-full px-4 py-3 bg-white border border-palettePlatinum focus:border-palettePlatinum focus:outline-none focus:ring-0 text-paletteRichBlack text-sm transition-colors"
+              />
+            </div>
           </div>
 
           <div class="pt-2">
             <button 
               type="submit" 
-              class="group min-h-[2.25rem] py-2 px-6 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
+              class="group min-h-[2.5rem] py-2.5 px-7 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
               style="border: none !important; outline: none !important; color: #ffffff !important;"
             >
-              <span class="text-white">Sonuçları Gör ve Raporu İlet</span>
+              <span class="text-white">Raporu E-Postama Gönder</span>
               <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
             </button>
           </div>
@@ -99,40 +158,36 @@ const sectionId = id || styles.sectionId || 'maturity-test';
         </form>
       </div>
 
-      <!-- Result Block -->
-      <div id="result-block" class="hidden space-y-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="typo-small font-semibold tracking-widest text-brandAccent bg-paletteRichBlack px-4 py-1.5 inline-block">
-            Teşhis Sonucunuz
-          </span>
-          <span id="lead-sent-tag" class="text-xs font-medium text-emerald-800 bg-emerald-100 px-3 py-1 hidden">
-            ✓ Rapor e-posta adresinize kaydedildi
-          </span>
+      <!-- Başarı / Teyit Bloğu (Direkt Göstermeme Şartı İçin) -->
+      <div id="success-block" class="hidden space-y-6 text-center py-6 md:py-10">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto text-3xl font-semibold mb-2">
+          ✓
         </div>
-        <Heading as="h3" size="h2" id="result-level-title" class="text-paletteRichBlack" />
-        <p id="result-desc" class="typo-body text-paletteRichBlack/80 font-light"></p>
+        <span class="typo-small font-semibold tracking-widest text-brandAccent bg-paletteRichBlack px-4 py-1.5 inline-block">
+          Değerlendirmeniz Alındı
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-light text-paletteRichBlack tracking-tight">
+          Teşhis Raporunuz E-Posta Adresinize İletiliyor
+        </h3>
+        <p class="typo-body text-paletteRichBlack/80 font-light max-w-lg mx-auto">
+          Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi, sektör kıyaslaması ve ilk 3 aksiyon önerisini içeren kapsamlı teşhis raporu <strong id="success-email-display" class="font-semibold text-paletteRichBlack"></strong> adresine hazırlanarak iletilmektedir.
+        </p>
 
-        <div class="p-8 bg-siteBg">
-          <Heading as="h4" size="h4" class="font-bold tracking-widest text-brandAccent mb-4">İlk 3 Aksiyon Önerisi</Heading>
-          <ul id="result-recommendations" class="space-y-3 typo-body font-light text-paletteRichBlack/80">
-          </ul>
-        </div>
-
-        <div class="pt-4 flex flex-wrap items-center gap-4">
+        <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
           <a 
             href="/iletisim"
-            class="group min-h-[2.25rem] py-2 px-6 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
+            class="group min-h-[2.5rem] py-2.5 px-7 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
             style="border: none !important; outline: none !important; color: #ffffff !important;"
           >
-            <span class="text-white">Sonuçları Birlikte Değerlendirelim</span>
+            <span class="text-white">Sonuçları Uzmanlarımızla Değerlendirin</span>
             <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
           </a>
           <button 
             id="restart-quiz-btn"
             type="button"
-            class="min-h-[2.25rem] py-2 px-5 rounded-full border border-paletteRichBlack text-paletteRichBlack hover:bg-paletteRichBlack hover:text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer"
+            class="min-h-[2.5rem] py-2.5 px-6 rounded-full border border-paletteRichBlack text-paletteRichBlack hover:bg-paletteRichBlack hover:text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer"
           >
-            Testi Yeniden Başlat
+            Yeni Bir Değerlendirme Yap
           </button>
         </div>
       </div>
@@ -142,9 +197,9 @@ const sectionId = id || styles.sectionId || 'maturity-test';
   </div>
 </section>
 
-<script define:vars={{ questions, results }}>
+<script define:vars={{ questions, results, scaleLabels }}>
   let currentQ = 0;
-  let totalScore = 0;
+  let userAnswers = []; // stores points for each question
 
   const stepCounter = document.getElementById('step-counter');
   const stepPercent = document.getElementById('step-percent');
@@ -153,12 +208,16 @@ const sectionId = id || styles.sectionId || 'maturity-test';
   const leadCaptureBlock = document.getElementById('lead-capture-block');
   const leadCaptureForm = document.getElementById('lead-capture-form');
   const leadEmailInput = document.getElementById('lead-email');
-  const leadSentTag = document.getElementById('lead-sent-tag');
-  const resultBlock = document.getElementById('result-block');
+  const leadNameInput = document.getElementById('lead-name');
+  const leadCompanyInput = document.getElementById('lead-company');
+  const successBlock = document.getElementById('success-block');
+  const successEmailDisplay = document.getElementById('success-email-display');
   const questionCat = document.getElementById('question-category');
   const questionTitle = document.getElementById('question-title');
-  const optionsList = document.getElementById('options-list');
+  const prevBtn = document.getElementById('prev-question-btn');
   const restartBtn = document.getElementById('restart-quiz-btn');
+  const scaleGrid = document.getElementById('scale-grid');
+  const selectedHint = document.getElementById('selected-hint');
 
   function renderQuestion(idx) {
     const q = questions[idx];
@@ -172,33 +231,83 @@ const sectionId = id || styles.sectionId || 'maturity-test';
     if (questionCat) questionCat.textContent = q.category;
     if (questionTitle) questionTitle.textContent = q.title;
 
-    if (optionsList) {
-      optionsList.innerHTML = '';
-      q.options.forEach((opt) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left p-5 bg-siteBg hover:bg-paletteRichBlack hover:text-white transition-all duration-200 flex items-center justify-between group cursor-pointer';
-        btn.innerHTML = `
-          <span class="min-w-0 text-sm md:text-base font-light">${opt.text}</span>
-          <span class="ml-4 flex-shrink-0 text-sm font-semibold text-brandAccent">→</span>
-        `;
-        btn.addEventListener('click', () => {
-          totalScore += opt.points;
-          if (currentQ < questions.length - 1) {
-            currentQ++;
-            renderQuestion(currentQ);
-          } else {
-            showLeadCapture();
-          }
-        });
-        optionsList.appendChild(btn);
+    if (prevBtn) {
+      if (idx > 0) {
+        prevBtn.classList.remove('hidden');
+      } else {
+        prevBtn.classList.add('hidden');
+      }
+    }
+
+    if (selectedHint) selectedHint.textContent = '';
+
+    // Reset button active states
+    if (scaleGrid) {
+      const buttons = scaleGrid.querySelectorAll('.scale-btn');
+      buttons.forEach((b) => {
+        const val = parseInt(b.getAttribute('data-points') || '0', 10);
+        if (userAnswers[idx] === val) {
+          b.classList.add('bg-paletteRichBlack', 'text-white', 'border-paletteRichBlack');
+          b.classList.remove('bg-white');
+        } else {
+          b.classList.remove('bg-paletteRichBlack', 'text-white', 'border-paletteRichBlack');
+          b.classList.add('bg-white');
+        }
       });
     }
   }
 
+  function handleSelect(val) {
+    userAnswers[currentQ] = val;
+    if (selectedHint) {
+      selectedHint.textContent = `${val} - ${scaleLabels[val - 1]}`;
+    }
+
+    setTimeout(() => {
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        renderQuestion(currentQ);
+      } else {
+        showLeadCapture();
+      }
+    }, 220);
+  }
+
+  if (scaleGrid) {
+    const buttons = scaleGrid.querySelectorAll('.scale-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-points') || '0', 10);
+        handleSelect(val);
+      });
+      btn.addEventListener('mouseenter', () => {
+        const val = parseInt(btn.getAttribute('data-points') || '0', 10);
+        if (selectedHint && val >= 1 && val <= 5) {
+          selectedHint.textContent = `${val} - ${scaleLabels[val - 1]}`;
+        }
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (selectedHint && !userAnswers[currentQ]) {
+          selectedHint.textContent = '';
+        } else if (selectedHint && userAnswers[currentQ]) {
+          selectedHint.textContent = `${userAnswers[currentQ]} - ${scaleLabels[userAnswers[currentQ] - 1]}`;
+        }
+      });
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion(currentQ);
+      }
+    });
+  }
+
   function showLeadCapture() {
     if (questionBlock) questionBlock.classList.add('hidden');
-    if (resultBlock) resultBlock.classList.add('hidden');
+    if (successBlock) successBlock.classList.add('hidden');
     if (leadCaptureBlock) leadCaptureBlock.classList.remove('hidden');
     if (stepCounter) stepCounter.textContent = 'Son Aşama';
     if (stepPercent) stepPercent.textContent = '%100';
@@ -224,52 +333,45 @@ const sectionId = id || styles.sectionId || 'maturity-test';
     leadCaptureForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = leadEmailInput ? leadEmailInput.value.trim() : '';
+      const name = leadNameInput ? leadNameInput.value.trim() : '';
+      const company = leadCompanyInput ? leadCompanyInput.value.trim() : '';
       if (!email) return;
+
+      const totalScore = userAnswers.reduce((sum, p) => sum + (p || 0), 0);
+      const sorted = [...results].sort((a, b) => a.maxScore - b.maxScore);
+      const tier = sorted.find((r) => totalScore <= r.maxScore) || sorted[sorted.length - 1];
 
       try {
         const savedLeads = JSON.parse(localStorage.getItem('cx_maturity_leads') || '[]');
-        savedLeads.push({ email, score: totalScore, date: new Date().toISOString() });
+        savedLeads.push({
+          email,
+          name,
+          company,
+          score: totalScore,
+          tierTitle: tier ? tier.title : '',
+          answers: userAnswers,
+          date: new Date().toISOString()
+        });
         localStorage.setItem('cx_maturity_leads', JSON.stringify(savedLeads));
       } catch (err) {
-        // ignore local storage error
-      }
-
-      if (leadSentTag) {
-        leadSentTag.textContent = `✓ Rapor ${email} adresine kaydedildi`;
-        leadSentTag.classList.remove('hidden');
+        // ignore storage error
       }
 
       if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');
-      showResult();
+      if (questionBlock) questionBlock.classList.add('hidden');
+      if (successBlock) {
+        if (successEmailDisplay) successEmailDisplay.textContent = email;
+        successBlock.classList.remove('hidden');
+      }
     });
-  }
-
-  function showResult() {
-    if (questionBlock) questionBlock.classList.add('hidden');
-    if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');
-    if (resultBlock) resultBlock.classList.remove('hidden');
-
-    const resultTitle = document.getElementById('result-level-title');
-    const resultDesc = document.getElementById('result-desc');
-    const resultRecs = document.getElementById('result-recommendations');
-
-    const sorted = [...results].sort((a, b) => a.maxScore - b.maxScore);
-    const tier = sorted.find((r) => totalScore <= r.maxScore) || sorted[sorted.length - 1];
-
-    if (resultTitle && tier) resultTitle.textContent = tier.title;
-    if (resultDesc && tier) resultDesc.textContent = tier.desc;
-    if (resultRecs && tier) {
-      resultRecs.innerHTML = (tier.recommendations || []).map(r => `<li>${r}</li>`).join('');
-    }
   }
 
   function restart() {
     currentQ = 0;
-    totalScore = 0;
-    if (resultBlock) resultBlock.classList.add('hidden');
+    userAnswers = [];
+    if (successBlock) successBlock.classList.add('hidden');
     if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');
     if (questionBlock) questionBlock.classList.remove('hidden');
-    if (leadSentTag) leadSentTag.classList.add('hidden');
     renderQuestion(0);
   }
 
