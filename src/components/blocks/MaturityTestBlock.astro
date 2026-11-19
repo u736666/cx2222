@@ -27,185 +27,188 @@ const scaleLabels = [
 <section id={sectionId} class={`section-pad-150 bg-siteBg text-paletteRichBlack px-6 md:px-16 ${styles.sectionClasses}`} style={styles.inlineStyleString}>
   <div class="max-w-4xl mx-auto">
     
-    <!-- Progress Bar -->
-    <div class="mb-8">
-      <div class="flex items-center justify-between typo-small font-semibold tracking-widest text-paletteRichBlack/60 mb-3">
-        <span id="step-counter">Soru 1 / {questions.length}</span>
-        <span id="step-percent">%{Math.round(100 / Math.max(questions.length, 1))}</span>
-      </div>
-      <div class="w-full h-1.5 bg-palettePlatinum overflow-hidden">
-        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300 w-1/6"></div>
-      </div>
+    <!-- Step Counter (Yüzde ibaresi kaldırıldı) -->
+    <div class="flex items-center justify-between typo-small font-semibold tracking-widest text-paletteRichBlack/70 mb-2.5 px-0.5">
+      <span id="step-counter">Soru 1 / {questions.length}</span>
     </div>
 
-    <!-- Sharp Rectangular Quiz Card: DARK BG, NO BORDER -->
-    <div id="quiz-container" class="bg-paletteRichBlack text-white p-8 md:p-14 min-h-[440px] flex flex-col justify-between border-0 rounded-none shadow-none">
+    <!-- Kutulu Quiz Kartı (Progress bar 2 kat daha yüksek ve kutunun üstüne yapışık) -->
+    <div class="w-full shadow-none overflow-hidden">
       
-      <!-- Soru Bloğu -->
-      <div id="question-block">
-        <div class="flex items-center justify-between gap-4 mb-3">
-          <span id="question-category" class="typo-small font-semibold tracking-widest uppercase text-brandAccent block">
-            {questions[0]?.category}
-          </span>
-          <button 
-            id="prev-question-btn" 
-            type="button" 
-            class="hidden text-xs text-white/60 hover:text-white font-medium transition-colors cursor-pointer"
-          >
-            ← Önceki Soru
-          </button>
-        </div>
-
-        <Heading as="h2" size="h2" id="question-title" text={questions[0]?.title} class="text-white mb-8 leading-snug" />
-
-        <!-- 5'li Skala (İç Kutu Yok / No Inner Box, Accent Renkli Butonlar) -->
-        <div class="mt-8 pt-2">
-          <div id="scale-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5">
-            {[1, 2, 3, 4, 5].map((val, idx) => (
-              <button
-                type="button"
-                data-points={val}
-                class="scale-btn group relative flex flex-col items-center justify-center p-3.5 sm:py-6 sm:px-2 bg-brandAccent hover:bg-brandAccentHover text-white transition-all duration-200 cursor-pointer rounded-none border-0 shadow-none text-center"
-              >
-                <span class="text-2xl sm:text-3xl font-bold mb-1 transition-transform group-hover:scale-110">{val}</span>
-                <span class="hidden sm:block text-[11px] font-medium leading-tight text-white/90">
-                  {scaleLabels[idx]}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <!-- İbareler ve Altlarında Emoticon'lar -->
-          <div class="flex items-start justify-between mt-5 text-[12px] sm:text-xs text-white/75 font-light px-1">
-            
-            <!-- Sol: Kesinlikle Katılmıyorum + Neutral Face Emoticon -->
-            <div class="flex flex-col items-center gap-2 text-center max-w-[130px] sm:max-w-none">
-              <span>kesinlikle katılmıyorum</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Nötr İfade">
-                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm72,72H92a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm12-60a12,12,0,1,1,12-12A12,12,0,0,1,176,108Z"></path>
-              </svg>
-            </div>
-
-            <!-- Sağ: Kesinlikle Katılıyorum + Happy Face Emoticon -->
-            <div class="flex flex-col items-center gap-2 text-center max-w-[130px] sm:max-w-none">
-              <span>kesinlikle katılıyorum</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Mutlu İfade">
-                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm84,72a44,44,0,0,1-76,0,8,8,0,0,1,13.86-8,28,28,0,0,0,48.28,0,8,8,0,1,1,13.86,8Zm-12-60a12,12,0,1,1,12-12A12,12,0,0,1,164,108Z"></path>
-              </svg>
-            </div>
-
-          </div>
-
-          <!-- Seçilen Seçenek Anlık Bilgilendirme -->
-          <div id="selected-hint" class="text-center text-xs font-medium text-brandAccent min-h-[1.25rem] mt-3"></div>
-        </div>
+      <!-- Progress Bar (h-3: 12px, 2 kat daha yüksek, kutuya yapışık) -->
+      <div class="w-full h-3 bg-paletteRichBlack/20 overflow-hidden">
+        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300 w-1/6"></div>
       </div>
 
-      <!-- Lead Capture Block (Teşhis Tamamlandı ibaresi kaldırıldı, Yandaki Boşluğa Büyük Beyaz Thumbs-up SVG eklendi) -->
-      <div id="lead-capture-block" class="hidden space-y-6">
+      <!-- Sharp Rectangular Quiz Card: DARK BG, NO BORDER -->
+      <div id="quiz-container" class="bg-paletteRichBlack text-white p-8 md:p-14 min-h-[440px] flex flex-col justify-between border-0 rounded-none shadow-none">
         
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-2">
-          <div class="space-y-2 max-w-xl">
-            <h3 class="text-2xl sm:text-3xl font-light text-white tracking-tight leading-snug">
-              Kurumsal AI & CX Olgunluk Raporunuz Hazır
-            </h3>
-            <p class="typo-body text-white/80 font-light pt-1">
-              6 soruluk stratejik teşhisiniz tamamlandı. Kurumunuza özel seviye teşhisi, güçlü yönler, kör noktalar ve ilk 3 aksiyon planını içeren detaylı analiz raporunu iletmemiz için lütfen kurumsal e-posta adresinizi giriniz.
-            </p>
+        <!-- Soru Bloğu -->
+        <div id="question-block">
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <span id="question-category" class="typo-small font-semibold tracking-widest uppercase text-brandAccent block">
+              {questions[0]?.category}
+            </span>
+            <button 
+              id="prev-question-btn" 
+              type="button" 
+              class="hidden text-xs text-white/60 hover:text-white font-medium transition-colors cursor-pointer"
+            >
+              ← Önceki Soru
+            </button>
           </div>
-          
-          <!-- Yandaki Boşluğa Büyük Beyaz SVG -->
-          <div class="flex-shrink-0 self-center md:self-center p-3 bg-transparent border border-white/20" style="background: transparent !important;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="#ffffff" viewBox="0 0 256 256" class="w-20 h-20 sm:w-24 sm:h-24">
-              <path d="M232.49,81.44A22,22,0,0,0,216,74H158V56a38,38,0,0,0-38-38,6,6,0,0,0-5.37,3.32L76.29,98H32a14,14,0,0,0-14,14v88a14,14,0,0,0,14,14H204a22,22,0,0,0,21.83-19.27l12-96A22,22,0,0,0,232.49,81.44ZM30,200V112a2,2,0,0,1,2-2H74v92H32A2,2,0,0,1,30,200ZM225.92,97.24l-12,96A10,10,0,0,1,204,202H86V105.42l37.58-75.17A26,26,0,0,1,146,56V80a6,6,0,0,0,6,6h64a10,10,0,0,1,9.92,11.24Z"></path>
-            </svg>
+
+          <Heading as="h2" size="h2" id="question-title" text={questions[0]?.title} class="text-white mb-8 leading-snug" />
+
+          <!-- 5'li Skala (İç Kutu Yok, Rakamlar Büyük & Light Weight, Accent Renk) -->
+          <div class="mt-8 pt-2">
+            <div id="scale-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5">
+              {[1, 2, 3, 4, 5].map((val, idx) => (
+                <button
+                  type="button"
+                  data-points={val}
+                  class="scale-btn group relative flex flex-col items-center justify-center p-3.5 sm:py-6 sm:px-2 bg-brandAccent hover:bg-brandAccentHover text-white transition-all duration-200 cursor-pointer rounded-none border-0 shadow-none text-center"
+                >
+                  <!-- Rakamlar büyük ama weight light -->
+                  <span class="text-3xl sm:text-4xl md:text-5xl font-light mb-1 transition-transform group-hover:scale-110">{val}</span>
+                  <span class="hidden sm:block text-[11px] font-light leading-tight text-white/85">
+                    {scaleLabels[idx]}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <!-- İbareler ve Altlarında Emoticon'lar (Normal Paragraf Boyutunda) -->
+            <div class="flex items-start justify-between mt-6 text-[15px] sm:text-base font-light text-white/90 px-1">
+              
+              <!-- Sol: Kesinlikle Katılmıyorum + Neutral Face Emoticon -->
+              <div class="flex flex-col items-center gap-2 text-center max-w-[150px] sm:max-w-none">
+                <span class="typo-body leading-tight">kesinlikle katılmıyorum</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Nötr İfade">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm72,72H92a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm12-60a12,12,0,1,1,12-12A12,12,0,0,1,176,108Z"></path>
+                </svg>
+              </div>
+
+              <!-- Sağ: Kesinlikle Katılıyorum + Happy Face Emoticon -->
+              <div class="flex flex-col items-center gap-2 text-center max-w-[150px] sm:max-w-none">
+                <span class="typo-body leading-tight">kesinlikle katılıyorum</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Mutlu İfade">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm84,72a44,44,0,0,1-76,0,8,8,0,0,1,13.86-8,28,28,0,0,0,48.28,0,8,8,0,1,1,13.86,8Zm-12-60a12,12,0,1,1,12-12A12,12,0,0,1,164,108Z"></path>
+                </svg>
+              </div>
+
+            </div>
+
           </div>
         </div>
 
-        <form id="lead-capture-form" class="space-y-4 max-w-lg pt-1">
-          <div>
-            <label for="lead-email" class="block text-sm font-medium text-white/90 mb-1.5">
-              İş E-posta Adresi <span class="text-brandAccent">*</span>
-            </label>
-            <input 
-              type="email" 
-              id="lead-email" 
-              required 
-              placeholder="ad.soyad@sirketiniz.com"
-              class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="lead-name" class="block text-sm font-medium text-white/90 mb-1.5">
-                Ad Soyad (Opsiyonel)
-              </label>
-              <input 
-                type="text" 
-                id="lead-name" 
-                placeholder="Adınız Soyadınız"
-                class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
-              />
+        <!-- Lead Capture Block (Teşhis Tamamlandı ibaresi yok, Çerçevesiz Büyük Beyaz Thumbs-up SVG) -->
+        <div id="lead-capture-block" class="hidden space-y-6">
+          
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-2">
+            <div class="space-y-2 max-w-xl">
+              <h3 class="text-2xl sm:text-3xl font-light text-white tracking-tight leading-snug">
+                Kurumsal AI & CX Olgunluk Raporunuz Hazır
+              </h3>
+              <p class="typo-body text-white/80 font-light pt-1">
+                6 soruluk stratejik teşhisiniz tamamlandı. Kurumunuza özel seviye teşhisi, güçlü yönler, kör noktalar ve ilk 3 aksiyon planını içeren detaylı analiz raporunu iletmemiz için lütfen kurumsal e-posta adresinizi giriniz.
+              </p>
             </div>
-            <div>
-              <label for="lead-company" class="block text-sm font-medium text-white/90 mb-1.5">
-                Kurum / Şirket Adı
-              </label>
-              <input 
-                type="text" 
-                id="lead-company" 
-                placeholder="Şirketiniz"
-                class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
-              />
+            
+            <!-- Çerçevesiz, Serbest, Daha Büyük Beyaz Thumbs-Up SVG -->
+            <div class="flex-shrink-0 self-center md:self-center p-0 bg-transparent border-0" style="background: transparent !important; border: none !important;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" fill="#ffffff" viewBox="0 0 256 256" class="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36">
+                <path d="M232.49,81.44A22,22,0,0,0,216,74H158V56a38,38,0,0,0-38-38,6,6,0,0,0-5.37,3.32L76.29,98H32a14,14,0,0,0-14,14v88a14,14,0,0,0,14,14H204a22,22,0,0,0,21.83-19.27l12-96A22,22,0,0,0,232.49,81.44ZM30,200V112a2,2,0,0,1,2-2H74v92H32A2,2,0,0,1,30,200ZM225.92,97.24l-12,96A10,10,0,0,1,204,202H86V105.42l37.58-75.17A26,26,0,0,1,146,56V80a6,6,0,0,0,6,6h64a10,10,0,0,1,9.92,11.24Z"></path>
+              </svg>
             </div>
           </div>
 
-          <div class="pt-2">
-            <button 
-              type="submit" 
+          <form id="lead-capture-form" class="space-y-4 max-w-lg pt-1">
+            <div>
+              <label for="lead-email" class="block text-sm font-medium text-white/90 mb-1.5">
+                İş E-posta Adresi <span class="text-brandAccent">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="lead-email" 
+                required 
+                placeholder="ad.soyad@sirketiniz.com"
+                class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="lead-name" class="block text-sm font-medium text-white/90 mb-1.5">
+                  Ad Soyad (Opsiyonel)
+                </label>
+                <input 
+                  type="text" 
+                  id="lead-name" 
+                  placeholder="Adınız Soyadınız"
+                  class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
+                />
+              </div>
+              <div>
+                <label for="lead-company" class="block text-sm font-medium text-white/90 mb-1.5">
+                  Kurum / Şirket Adı
+                </label>
+                <input 
+                  type="text" 
+                  id="lead-company" 
+                  placeholder="Şirketiniz"
+                  class="w-full px-4 py-3 bg-white text-paletteRichBlack text-sm focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors rounded-none"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button 
+                type="submit" 
+                class="group min-h-[2.5rem] py-2.5 px-7 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
+                style="border: none !important; outline: none !important; color: #ffffff !important;"
+              >
+                <span class="text-white">Raporu E-Postama Gönder</span>
+                <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="text-xs text-white/60 font-light">
+              Bilgileriniz üçüncü tarafları ile paylaşılmaz. Sadece analiz çıktısı ve deneyim içgörüleri için kullanılır. <a href="/gizlilik-politikasi" class="underline hover:text-brandAccent transition-colors">Gizlilik Politikası</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- Başarı / Teyit Bloğu (Direkt Göstermeme Şartı) -->
+        <div id="success-block" class="hidden space-y-6 text-center py-6 md:py-10">
+          <div class="w-16 h-16 bg-white/10 text-white rounded-full flex items-center justify-center mx-auto text-3xl font-semibold mb-2">
+            ✓
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-light text-white tracking-tight">
+            Teşhis Raporunuz E-Posta Adresinize İletiliyor
+          </h3>
+          <p class="typo-body text-white/80 font-light max-w-lg mx-auto">
+            Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi, sektör kıyaslaması ve ilk 3 aksiyon önerisini içeren kapsamlı teşhis raporu <strong id="success-email-display" class="font-semibold text-white"></strong> adresine hazırlanarak iletilmektedir.
+          </p>
+
+          <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
+            <a 
+              href="/iletisim"
               class="group min-h-[2.5rem] py-2.5 px-7 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
               style="border: none !important; outline: none !important; color: #ffffff !important;"
             >
-              <span class="text-white">Raporu E-Postama Gönder</span>
+              <span class="text-white">Sonuçları Uzmanlarımızla Değerlendirin</span>
               <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
+            </a>
+            <button 
+              id="restart-quiz-btn"
+              type="button"
+              class="min-h-[2.5rem] py-2.5 px-6 rounded-full border border-white/40 text-white hover:bg-white hover:text-paletteRichBlack font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              Yeni Bir Değerlendirme Yap
             </button>
           </div>
-          <p class="text-xs text-white/60 font-light">
-            Bilgileriniz üçüncü taraflarla paylaşılmaz. Sadece analiz çıktısı ve deneyim içgörüleri için kullanılır. <a href="/gizlilik-politikasi" class="underline hover:text-brandAccent transition-colors">Gizlilik Politikası</a>
-          </p>
-        </form>
-      </div>
-
-      <!-- Başarı / Teyit Bloğu (Direkt Göstermeme Şartı) -->
-      <div id="success-block" class="hidden space-y-6 text-center py-6 md:py-10">
-        <div class="w-16 h-16 bg-white/10 text-white rounded-full flex items-center justify-center mx-auto text-3xl font-semibold mb-2">
-          ✓
         </div>
-        <h3 class="text-2xl sm:text-3xl font-light text-white tracking-tight">
-          Teşhis Raporunuz E-Posta Adresinize İletiliyor
-        </h3>
-        <p class="typo-body text-white/80 font-light max-w-lg mx-auto">
-          Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi, sektör kıyaslaması ve ilk 3 aksiyon önerisini içeren kapsamlı teşhis raporu <strong id="success-email-display" class="font-semibold text-white"></strong> adresine hazırlanarak iletilmektedir.
-        </p>
 
-        <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
-          <a 
-            href="/iletisim"
-            class="group min-h-[2.5rem] py-2.5 px-7 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer border-0 shadow-none"
-            style="border: none !important; outline: none !important; color: #ffffff !important;"
-          >
-            <span class="text-white">Sonuçları Uzmanlarımızla Değerlendirin</span>
-            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
-          </a>
-          <button 
-            id="restart-quiz-btn"
-            type="button"
-            class="min-h-[2.5rem] py-2.5 px-6 rounded-full border border-white/40 text-white hover:bg-white hover:text-paletteRichBlack font-medium text-[14px] inline-flex items-center gap-1.5 transition-all cursor-pointer"
-          >
-            Yeni Bir Değerlendirme Yap
-          </button>
-        </div>
       </div>
 
     </div>
@@ -218,7 +221,6 @@ const scaleLabels = [
   let userAnswers = []; // stores points for each question
 
   const stepCounter = document.getElementById('step-counter');
-  const stepPercent = document.getElementById('step-percent');
   const progressFill = document.getElementById('progress-fill');
   const questionBlock = document.getElementById('question-block');
   const leadCaptureBlock = document.getElementById('lead-capture-block');
@@ -233,7 +235,6 @@ const scaleLabels = [
   const prevBtn = document.getElementById('prev-question-btn');
   const restartBtn = document.getElementById('restart-quiz-btn');
   const scaleGrid = document.getElementById('scale-grid');
-  const selectedHint = document.getElementById('selected-hint');
 
   function renderQuestion(idx) {
     const q = questions[idx];
@@ -241,7 +242,6 @@ const scaleLabels = [
 
     if (stepCounter) stepCounter.textContent = `Soru ${idx + 1} / ${questions.length}`;
     const pct = Math.round(((idx + 1) / questions.length) * 100);
-    if (stepPercent) stepPercent.textContent = `%${pct}`;
     if (progressFill) progressFill.style.width = `${pct}%`;
 
     if (questionCat) questionCat.textContent = q.category;
@@ -254,8 +254,6 @@ const scaleLabels = [
         prevBtn.classList.add('hidden');
       }
     }
-
-    if (selectedHint) selectedHint.textContent = '';
 
     // Reset button active states
     if (scaleGrid) {
@@ -273,9 +271,6 @@ const scaleLabels = [
 
   function handleSelect(val) {
     userAnswers[currentQ] = val;
-    if (selectedHint) {
-      selectedHint.textContent = `${val} - ${scaleLabels[val - 1]}`;
-    }
 
     if (scaleGrid) {
       const buttons = scaleGrid.querySelectorAll('.scale-btn');
@@ -306,19 +301,6 @@ const scaleLabels = [
         const val = parseInt(btn.getAttribute('data-points') || '0', 10);
         handleSelect(val);
       });
-      btn.addEventListener('mouseenter', () => {
-        const val = parseInt(btn.getAttribute('data-points') || '0', 10);
-        if (selectedHint && val >= 1 && val <= 5) {
-          selectedHint.textContent = `${val} - ${scaleLabels[val - 1]}`;
-        }
-      });
-      btn.addEventListener('mouseleave', () => {
-        if (selectedHint && !userAnswers[currentQ]) {
-          selectedHint.textContent = '';
-        } else if (selectedHint && userAnswers[currentQ]) {
-          selectedHint.textContent = `${userAnswers[currentQ]} - ${scaleLabels[userAnswers[currentQ] - 1]}`;
-        }
-      });
     });
   }
 
@@ -336,7 +318,6 @@ const scaleLabels = [
     if (successBlock) successBlock.classList.add('hidden');
     if (leadCaptureBlock) leadCaptureBlock.classList.remove('hidden');
     if (stepCounter) stepCounter.textContent = 'Son Aşama';
-    if (stepPercent) stepPercent.textContent = '%100';
     if (progressFill) progressFill.style.width = '100%';
   }
 
