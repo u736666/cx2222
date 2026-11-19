@@ -59,16 +59,6 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
             </div>
           </div>
         )}
-
-        {showEmail && (
-          <div class="pt-6 space-y-2 typo-body font-light text-paletteRichBlack/70">
-            <span class="block text-paletteRichBlack/40 tracking-widest typo-small mb-1">{cs.emailLabel || 'E-posta'}</span>
-            <div class="space-y-1.5">
-              <a href="mailto:ekinsacilik@cxfolks.com" class="typo-body text-paletteRichBlack hover:text-brandAccent transition-colors block font-medium">ekinsacilik@cxfolks.com</a>
-              <a href="mailto:gokhankaya@cxfolks.com" class="typo-body text-paletteRichBlack hover:text-brandAccent transition-colors block font-medium">gokhankaya@cxfolks.com</a>
-            </div>
-          </div>
-        )}
       </div>
 
       {showForm && <div class="hidden lg:block lg:col-span-2"></div>}
