@@ -13,7 +13,7 @@
     style="border: none !important; outline: none !important; background-color: #000000 !important;"
   >
     <!-- Header -->
-    <div class="px-5 py-3.5 flex items-center justify-between bg-neutral-900 border-b border-neutral-800">
+    <div class="px-5 py-3.5 flex items-center justify-between bg-neutral-900 border-0">
       <span class="font-bold text-[14px] text-white tracking-tight">Erişilebilirlik Menüsü</span>
       <div class="flex items-center gap-1">
         <button
@@ -70,7 +70,7 @@
           <span class="text-base w-5 text-center select-none text-white">◐</span>
           <span class="font-normal text-[14px]">Yüksek Kontrast</span>
         </div>
-        <span id="acc-contrast-status" class="text-xs px-2.5 py-1 rounded-none font-bold transition-all bg-neutral-800 text-white border border-neutral-700">Kapalı</span>
+        <span id="acc-contrast-status" class="text-xs px-2.5 py-1 rounded-none font-bold transition-all bg-neutral-800 text-white border-0">Kapalı</span>
       </button>
     </div>
   </div>
@@ -121,7 +121,7 @@
         contrastStatus.textContent = state.contrast ? 'Açık' : 'Kapalı';
         contrastStatus.className = state.contrast 
           ? 'text-xs px-2.5 py-1 rounded-none bg-brandAccent text-paletteRichBlack font-bold'
-          : 'text-xs px-2.5 py-1 rounded-none bg-neutral-800 text-white font-medium border border-neutral-700';
+          : 'text-xs px-2.5 py-1 rounded-none bg-neutral-800 text-white font-medium border-0';
       }
 
       try {

@@ -180,6 +180,8 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
               {academyCard.secondaryBtnLabel && (
                 <a 
                   href={academyCard.secondaryBtnHref || '/iletisim'} 
+                  target={(academyCard.secondaryBtnHref || '').startsWith('http') ? '_blank' : undefined}
+                  rel={(academyCard.secondaryBtnHref || '').startsWith('http') ? 'noopener noreferrer' : undefined}
                   class="min-h-[2.25rem] py-2 px-5 rounded-full border border-paletteRichBlack text-paletteRichBlack font-medium text-[14px] hover:bg-paletteRichBlack hover:text-white transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap" 
                   style={academyCard.secondaryBtnSize ? `font-size: ${formatSizePx(academyCard.secondaryBtnSize)} !important` : undefined}
                 >
@@ -190,6 +192,8 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
               {academyCard.primaryBtnLabel && (
                 <a 
                   href={academyCard.primaryBtnHref || '/cozumler/akademi'} 
+                  target={(academyCard.primaryBtnHref || '').startsWith('http') ? '_blank' : undefined}
+                  rel={(academyCard.primaryBtnHref || '').startsWith('http') ? 'noopener noreferrer' : undefined}
                   data-service="akademi" 
                   class="min-h-[2.25rem] py-2 px-5 rounded-full bg-paletteRichBlack text-white font-medium text-[14px] hover:bg-black transition-all inline-flex items-center justify-center gap-1.5 border-0 whitespace-nowrap shadow-none" 
                   style={academyCard.primaryBtnSize ? `font-size: ${formatSizePx(academyCard.primaryBtnSize)} !important` : undefined}

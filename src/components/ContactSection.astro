@@ -59,6 +59,16 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
             </div>
           </div>
         )}
+
+        {showEmail && (
+          <div class="pt-6 space-y-2 typo-body font-light text-paletteRichBlack/70">
+            <span class="block text-paletteRichBlack/40 tracking-widest typo-small mb-1">{cs.emailLabel || 'E-posta'}</span>
+            <div class="space-y-1.5">
+              <a href="mailto:ekinsacilik@cxfolks.com" class="typo-body text-paletteRichBlack hover:text-brandAccent transition-colors block font-medium">ekinsacilik@cxfolks.com</a>
+              <a href="mailto:gokhankaya@cxfolks.com" class="typo-body text-paletteRichBlack hover:text-brandAccent transition-colors block font-medium">gokhankaya@cxfolks.com</a>
+            </div>
+          </div>
+        )}
       </div>
 
       {showForm && <div class="hidden lg:block lg:col-span-2"></div>}
@@ -132,9 +142,14 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
                 {showTopicField && (
                   <div class={!showCompanyField ? 'sm:col-span-2' : ''}>
                     <label for="c-topic" class="block typo-small font-medium text-paletteRichBlack/70 mb-2">{cs.topicLabel}</label>
-                    <select id="c-topic" name="topic" class="w-full min-h-[3rem] bg-palettePlatinum py-2.5 px-3 text-[max(1rem,1em)] text-paletteRichBlack focus:outline-none focus:bg-paletteDustGrey transition-colors rounded-none">
+                    <select 
+                      id="c-topic" 
+                      name="topic" 
+                      class="w-full min-h-[3rem] bg-paletteRichBlack text-white py-2.5 px-3 text-[max(1rem,1em)] border-0 rounded-none shadow-none focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors cursor-pointer"
+                      style="background-color: var(--color-rich-black, #18191B) !important; color: #ffffff !important; border: none !important; outline: none !important;"
+                    >
                       {(cs.topics || []).map((t: any) => (
-                        <option value={t.value}>{t.label}</option>
+                        <option value={t.value} class="bg-[#18191B] text-white py-2">{t.label}</option>
                       ))}
                     </select>
                   </div>
@@ -205,7 +220,28 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     const feedback = document.getElementById('contact-feedback');
     const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+    const topicSelect = document.getElementById('c-topic') as HTMLSelectElement | null;
     if (!form || !feedback) return;
+
+    // URL parametresi veya hash ile e-posta aboneliği seçimi
+    const urlParams = new URLSearchParams(window.location.search);
+    const konuParam = urlParams.get('konu');
+    if (konuParam && topicSelect) {
+      topicSelect.value = konuParam;
+    } else if (window.location.hash === '#newsletter' && topicSelect) {
+      topicSelect.value = 'eposta-aboneligi';
+    }
+
+    // E-posta bülten CTA tıklamalarında seçimi otomatik yapma
+    document.querySelectorAll('a[href*="eposta-aboneligi"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (topicSelect) {
+          topicSelect.value = 'eposta-aboneligi';
+          const emailInput = document.getElementById('c-email') as HTMLInputElement | null;
+          if (emailInput) setTimeout(() => emailInput.focus(), 300);
+        }
+      });
+    });
 
     const controls = form.querySelectorAll('input, select, textarea');
     controls.forEach((ctrl) => {
@@ -249,6 +285,19 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
         submitBtn.disabled = true;
         submitBtn.textContent = submittingLabel;
       }
+
+      try {
+        const submissions = JSON.parse(localStorage.getItem('cx_contact_submissions') || '[]');
+        submissions.push({
+          name: (form.querySelector('[name="name"]') as HTMLInputElement)?.value || '',
+          email: (form.querySelector('[name="email"]') as HTMLInputElement)?.value || '',
+          topic: (form.querySelector('[name="topic"]') as HTMLSelectElement)?.value || '',
+          message: (form.querySelector('[name="message"]') as HTMLTextAreaElement)?.value || '',
+          recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
+          date: new Date().toISOString()
+        });
+        localStorage.setItem('cx_contact_submissions', JSON.stringify(submissions));
+      } catch (err) {}
 
       try {
         if (endpoint) {

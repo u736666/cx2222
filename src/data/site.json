@@ -9,19 +9,14 @@
     "defaultDescription": "CX Folks; yapay zeka çağında insan odaklı müşteri deneyimi (CX) tasarımı, hizmet mimarisi ve dijital dönüşüm danışmanlığı sunar. Deneyiminizi dönüştürün.",
     "orgDescription": "Yapay Zeka Çağında İnsan Odaklı Müşteri Deneyimi Danışmanlığı",
     "defaultOgImage": "/images/uploads/site-defaultogimage-mwncvu4d.webp",
-    "email": "",
+    "email": "ekinsacilik@cxfolks.com, gokhankaya@cxfolks.com",
     "officesSummary": "",
     "offices": [],
     "social": [
       {
         "label": "LinkedIn ↗",
-        "url": "https://linkedin.com",
-        "schemaUrl": "https://www.linkedin.com/company/cxfolks"
-      },
-      {
-        "label": "Instagram ↗",
-        "url": "https://instagram.com",
-        "schemaUrl": "https://www.instagram.com/cxfolks"
+        "url": "https://www.linkedin.com/company/cxfolks/home/",
+        "schemaUrl": "https://www.linkedin.com/company/cxfolks/home/"
       }
     ],
     "noindex": false
@@ -289,7 +284,7 @@
       "title": "CX Folks'ta yeni yaklaşımlar sürekli gelişiyor.\nBültenimiz ile her zaman güncel kalın.",
       "desc": "Yapay zeka çağında insan odaklı deneyim trendleri, vaka analizleri ve stratejik içgörüler her ay e-posta kutunuzda.",
       "primaryLabel": "Abone Olun →",
-      "primaryHref": "/iletisim",
+      "primaryHref": "/iletisim?konu=eposta-aboneligi#contact",
       "secondaryLabel": "",
       "secondaryHref": "",
       "surface": "mesh",
@@ -386,6 +381,10 @@
       {
         "value": "genel-danismanlik",
         "label": "Genel Danışmanlık & İş Birliği"
+      },
+      {
+        "value": "eposta-aboneligi",
+        "label": "E-posta Bülten Aboneliği"
       }
     ]
   }

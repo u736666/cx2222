@@ -48,7 +48,13 @@ const bodyStyle = resolveTextStyle(data, 'body');
         )}
         {data.ctaText && String(data.ctaText).trim() !== '' && (
           <div class="pt-4">
-            <a href={data.ctaHref || '/iletisim'} class="btn-rect px-7 py-3 bg-paletteRichBlack text-white hover:bg-brandAccent hover:text-paletteRichBlack transition-colors" set:html={formatRich(data.ctaText)}>
+            <a 
+              href={data.ctaHref || '/iletisim'} 
+              target={(data.ctaHref || '').startsWith('http') ? '_blank' : undefined}
+              rel={(data.ctaHref || '').startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="btn-rect px-7 py-3 bg-paletteRichBlack text-white hover:bg-brandAccent hover:text-paletteRichBlack transition-colors" 
+              set:html={formatRich(data.ctaText)}
+            >
             </a>
           </div>
         )}

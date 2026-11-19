@@ -201,6 +201,8 @@ const sectionPadClass = `${isPrecedingWhite ? 'pt-0' : 'pt-12 md:pt-16'} ${isFol
           {hasPrimary && (
             <a 
               href={primaryHref}
+              target={primaryHref.startsWith('http') ? '_blank' : undefined}
+              rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
               class={`pill-outline-btn group inline-flex items-center gap-2 px-6 py-2 rounded-full border text-sm font-medium transition-all duration-300 w-full sm:w-auto lg:w-max min-h-[2.25rem] ${isDark ? 'border-white text-white hover:bg-white hover:text-paletteRichBlack' : 'border-paletteRichBlack text-paletteRichBlack hover:bg-paletteRichBlack hover:text-white'}`}
             >
               <span>{primaryLabel}</span>
@@ -210,6 +212,8 @@ const sectionPadClass = `${isPrecedingWhite ? 'pt-0' : 'pt-12 md:pt-16'} ${isFol
           {hasSecondary && (
             <a 
               href={secondaryHref}
+              target={secondaryHref.startsWith('http') ? '_blank' : undefined}
+              rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
               class={`pill-outline-btn group inline-flex items-center gap-2 px-6 py-2 rounded-full border text-sm font-medium transition-all duration-300 w-full sm:w-auto lg:w-max min-h-[2.25rem] ${isDark ? 'border-white/60 text-white/90 hover:bg-white hover:text-paletteRichBlack' : 'border-paletteRichBlack/60 text-paletteRichBlack/90 hover:bg-paletteRichBlack hover:text-white'}`}
             >
               <span>{secondaryLabel}</span>

@@ -422,11 +422,11 @@ h6, .typo-h6 {
   color: #ffffff !important;
 }
 
-/* Sitedeki tüm accent rengi butonların içi her zaman beyaz */
-button.bg-brandAccent,
-a.bg-brandAccent,
-button.bg-brandAccent *,
-a.bg-brandAccent * {
+/* Sitedeki tüm accent rengi butonların içi her zaman beyaz (Maturity scale-btn hariç) */
+button.bg-brandAccent:not(.scale-btn),
+a.bg-brandAccent:not(.scale-btn),
+button.bg-brandAccent:not(.scale-btn) *,
+a.bg-brandAccent:not(.scale-btn) * {
   color: #ffffff !important;
 }
 

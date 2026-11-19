@@ -37,7 +37,7 @@ const scaleLabels = [
       
       <!-- Progress Bar (h-3: 12px, 2 kat daha yüksek, kutuya yapışık) -->
       <div class="w-full h-3 bg-paletteRichBlack/20 overflow-hidden">
-        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300 w-1/6"></div>
+        <div id="progress-fill" class="h-full bg-brandAccent transition-all duration-300" style="width: 0%;"></div>
       </div>
 
       <!-- Sharp Rectangular Quiz Card: DARK BG, NO BORDER -->
@@ -60,43 +60,42 @@ const scaleLabels = [
 
           <Heading as="h2" size="h2" id="question-title" text={questions[0]?.title} class="text-white mb-8 leading-snug" />
 
-          <!-- 5'li Skala (İç Kutu Yok, Rakamlar Büyük & Light Weight, Accent Renk) -->
+          <!-- 5'li Skala (İç Kutu Yok, Rakamlar Büyük & Light Weight, Kutu İçi Siyah Yazı, Normal Paragraf Boyu Açıklama) -->
           <div class="mt-8 pt-2">
             <div id="scale-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5">
               {[1, 2, 3, 4, 5].map((val, idx) => (
                 <button
                   type="button"
                   data-points={val}
-                  class="scale-btn group relative flex flex-col items-center justify-center p-3.5 sm:py-6 sm:px-2 bg-brandAccent hover:bg-brandAccentHover text-white transition-all duration-200 cursor-pointer rounded-none border-0 shadow-none text-center"
+                  class="scale-btn group relative flex flex-col items-center justify-center p-3 sm:py-5 sm:px-2 bg-brandAccent hover:bg-brandAccentHover text-black transition-colors duration-150 cursor-pointer rounded-none border-0 shadow-none text-center"
                 >
-                  <!-- Rakamlar büyük ama weight light -->
-                  <span class="text-3xl sm:text-4xl md:text-5xl font-light mb-1 transition-transform group-hover:scale-110">{val}</span>
-                  <span class="hidden sm:block text-[11px] font-light leading-tight text-white/85">
+                  <!-- Rakamlar büyük ama weight light, normalde siyah, hover'da beyaz (flicker yok) -->
+                  <span class="scale-num text-3xl sm:text-4xl md:text-5xl font-light mb-1.5 transition-colors duration-150">{val}</span>
+                  <!-- Rakam hariç yazılar normal paragraf boyu, normalde siyah, hover'da beyaz -->
+                  <span class="scale-text block text-xs sm:text-sm md:text-base font-normal leading-snug transition-colors duration-150">
                     {scaleLabels[idx]}
                   </span>
                 </button>
               ))}
             </div>
 
-            <!-- İbareler ve Altlarında Emoticon'lar (Normal Paragraf Boyutunda) -->
-            <div class="flex items-start justify-between mt-6 text-[15px] sm:text-base font-light text-white/90 px-1">
-              
-              <!-- Sol: Kesinlikle Katılmıyorum + Neutral Face Emoticon -->
-              <div class="flex flex-col items-center gap-2 text-center max-w-[150px] sm:max-w-none">
-                <span class="typo-body leading-tight">kesinlikle katılmıyorum</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Nötr İfade">
+            <!-- Alttaki Emojiler (Beyaz, Daha Büyük, İbaresiz, Kutu 1 ve 5 Altında Hizalı) -->
+            <div class="grid grid-cols-5 gap-2 sm:gap-3.5 mt-5">
+              <div class="flex justify-center items-center">
+                <!-- Nötr İfade (Kutu 1'in Altında) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="#ffffff" viewBox="0 0 256 256" class="text-white" style="color: #ffffff !important; fill: #ffffff !important;" aria-label="Nötr / Katılmıyorum İfade">
                   <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm72,72H92a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm12-60a12,12,0,1,1,12-12A12,12,0,0,1,176,108Z"></path>
                 </svg>
               </div>
-
-              <!-- Sağ: Kesinlikle Katılıyorum + Happy Face Emoticon -->
-              <div class="flex flex-col items-center gap-2 text-center max-w-[150px] sm:max-w-none">
-                <span class="typo-body leading-tight">kesinlikle katılıyorum</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256" class="text-white/80" aria-label="Mutlu İfade">
+              <div></div>
+              <div></div>
+              <div></div>
+              <div class="flex justify-center items-center">
+                <!-- Mutlu İfade (Kutu 5'in Altında) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="#ffffff" viewBox="0 0 256 256" class="text-white" style="color: #ffffff !important; fill: #ffffff !important;" aria-label="Mutlu / Katılıyorum İfade">
                   <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm84,72a44,44,0,0,1-76,0,8,8,0,0,1,13.86-8,28,28,0,0,0,48.28,0,8,8,0,1,1,13.86,8Zm-12-60a12,12,0,1,1,12-12A12,12,0,0,1,164,108Z"></path>
                 </svg>
               </div>
-
             </div>
 
           </div>
@@ -241,7 +240,8 @@ const scaleLabels = [
     if (!q) return;
 
     if (stepCounter) stepCounter.textContent = `Soru ${idx + 1} / ${questions.length}`;
-    const pct = Math.round(((idx + 1) / questions.length) * 100);
+    // ilk soru sonrası 1/6 dolar basınca, 6. sorudayken 5/6 doludur, 6. soruya basınca 100% tamamlanır
+    const pct = Math.round((idx / questions.length) * 100);
     if (progressFill) progressFill.style.width = `${pct}%`;
 
     if (questionCat) questionCat.textContent = q.category;
@@ -261,9 +261,9 @@ const scaleLabels = [
       buttons.forEach((b) => {
         const val = parseInt(b.getAttribute('data-points') || '0', 10);
         if (userAnswers[idx] === val) {
-          b.classList.add('ring-4', 'ring-white', 'scale-105');
+          b.classList.add('ring-4', 'ring-white', 'is-selected');
         } else {
-          b.classList.remove('ring-4', 'ring-white', 'scale-105');
+          b.classList.remove('ring-4', 'ring-white', 'is-selected');
         }
       });
     }
@@ -277,9 +277,9 @@ const scaleLabels = [
       buttons.forEach((b) => {
         const bVal = parseInt(b.getAttribute('data-points') || '0', 10);
         if (bVal === val) {
-          b.classList.add('ring-4', 'ring-white', 'scale-105');
+          b.classList.add('ring-4', 'ring-white', 'is-selected');
         } else {
-          b.classList.remove('ring-4', 'ring-white', 'scale-105');
+          b.classList.remove('ring-4', 'ring-white', 'is-selected');
         }
       });
     }
@@ -317,7 +317,7 @@ const scaleLabels = [
     if (questionBlock) questionBlock.classList.add('hidden');
     if (successBlock) successBlock.classList.add('hidden');
     if (leadCaptureBlock) leadCaptureBlock.classList.remove('hidden');
-    if (stepCounter) stepCounter.textContent = 'Son Aşama';
+    if (stepCounter) stepCounter.textContent = 'Teşekkürler';
     if (progressFill) progressFill.style.width = '100%';
   }
 
@@ -357,6 +357,7 @@ const scaleLabels = [
           score: totalScore,
           tierTitle: tier ? tier.title : '',
           answers: userAnswers,
+          recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
           date: new Date().toISOString()
         });
         localStorage.setItem('cx_maturity_leads', JSON.stringify(savedLeads));
@@ -379,6 +380,7 @@ const scaleLabels = [
     if (successBlock) successBlock.classList.add('hidden');
     if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');
     if (questionBlock) questionBlock.classList.remove('hidden');
+    if (progressFill) progressFill.style.width = '0%';
     renderQuestion(0);
   }
 
@@ -388,3 +390,26 @@ const scaleLabels = [
     renderQuestion(0);
   });
 </script>
+
+<style>
+  .scale-btn,
+  .scale-btn *,
+  .scale-btn .scale-num,
+  .scale-btn .scale-text {
+    color: #000000 !important;
+  }
+  /* Hover durumunda kutu içeriği beyaz (flicker önlemek için layout transform kullanılmaz) */
+  .scale-btn:hover,
+  .scale-btn:hover *,
+  .scale-btn:hover .scale-num,
+  .scale-btn:hover .scale-text {
+    color: #ffffff !important;
+  }
+  /* Seçili durum */
+  .scale-btn.is-selected,
+  .scale-btn.is-selected *,
+  .scale-btn.is-selected .scale-num,
+  .scale-btn.is-selected .scale-text {
+    color: #ffffff !important;
+  }
+</style>
