@@ -454,20 +454,33 @@ a.bg-brandAccent:not(.scale-btn) * {
   color: #ffffff !important;
 }
 
-/* Metin bağlantıları (linkler) ASLA outline veya buton çerçevesi almaz */
+/* Metin bağlantıları (linkler) ASLA outline, alt çizgi veya buton çerçevesi almaz */
 a.text-link,
 span.btn-rect,
 .hero-card-link,
-a[class*="hover:underline"],
 .text-link-arrow,
 a.group span.btn-rect,
-.group a.btn-rect {
+.group a.btn-rect,
+a:has(span[aria-hidden="true"]),
+a.no-underline {
   border: none !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
   background: transparent !important;
   border-radius: 0 !important;
   padding: 0 !important;
   font-size: 16px !important;
   font-weight: 400 !important;
+}
+
+a.text-link:hover,
+span.btn-rect:hover,
+.hero-card-link:hover,
+.text-link-arrow:hover,
+a:has(span[aria-hidden="true"]):hover,
+a.no-underline:hover {
+  border-bottom: none !important;
+  text-decoration: none !important;
 }
 
 /* Yalnızca gerçek outline butonları pill outline çerçevesi alır (Header buton yüksekliği baz alındı) */
