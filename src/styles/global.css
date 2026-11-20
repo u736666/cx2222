@@ -6,6 +6,7 @@
    src/layouts/Layout.astro tarafından <head> içine enjekte edilir. */
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   -webkit-hyphens: auto;
@@ -593,13 +594,25 @@ footer .btn-rect:hover,
   border-color: #ffffff !important;
 }
 
-/* Form girdileri (Highlight olunca border / outline yok) */
+/* Form girdileri (Highlight olunca border / outline yok, select çift okunu engelleme) */
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   border-radius: 0px;
   border: 1px solid transparent !important;
   outline: none !important;
+}
+select,
+select#c-topic,
+select.appearance-none {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+select::-ms-expand,
+select#c-topic::-ms-expand,
+select.appearance-none::-ms-expand {
+  display: none !important;
 }
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
@@ -701,10 +714,17 @@ blockquote p, .prose blockquote p, .prose-project blockquote p {
 
 /* ================= Erişilebilirlik (Accessibility) Yüksek Kontrast Modu ================= */
 html.accessibility-high-contrast {
-  filter: grayscale(100%) !important;
   --hc-bg: #ffffff;
   --hc-text: #000000;
   --hc-border: #000000;
+}
+
+html.accessibility-high-contrast #acc-contrast-switch {
+  background-color: var(--color-brand-accent) !important;
+}
+
+html.accessibility-high-contrast #acc-contrast-thumb {
+  background-color: #ffffff !important;
 }
 
 /* 1. Kök Zemin ve Gövde */
