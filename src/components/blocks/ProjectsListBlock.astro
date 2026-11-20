@@ -50,9 +50,9 @@ const sectionId = id || styles.sectionId || 'projects-list';
                 />
                 <p class="typo-body font-light opacity-80 pt-2" style={resolveTextStyle(proj, 'listDesc') || resolveTextStyle(proj, 'desc') || undefined} set:html={formatRich(proj.listDesc || proj.desc)}>
                 </p>
-                {Array.isArray(proj.bullets) && proj.bullets.length > 0 && (
+                {Array.isArray(proj.bullets) && proj.bullets.filter((b: string) => b && String(b).trim() !== '').length > 0 && (
                   <div class="pt-4 space-y-2 font-light opacity-75" style="font-size: 14px !important;">
-                    {proj.bullets.map((b: string) => (
+                    {proj.bullets.filter((b: string) => b && String(b).trim() !== '').map((b: string) => (
                       <span class="block leading-relaxed font-light" style="font-size: 14px !important; line-height: 1.5 !important;" set:html={`• ${formatRich(b)}`} />
                     ))}
                   </div>

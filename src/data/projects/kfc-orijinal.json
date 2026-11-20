@@ -13,10 +13,7 @@
   "image2Alt": "KFC Görsel 2",
   "listStyle": "richBlack",
   "heroStyle": "siteBg",
-  "bullets": [
-    "18-25 Yaş Hedef Kitle Odağı",
-    "6 Şehir Gençlik Kültürü Araştırması"
-  ],
+  "bullets": [],
   "seo": {
     "title": "KFC | Yerel iletişim formülünü bulmak | CX Folks",
     "description": "Küresel markalar her zaman aynı ikilemi yaşar: Tutarlılığı korurken yerel bağ kurmak. KFC, \"Always Original\" kampanyasını dünyaya tanıttığında mesaj iki katmanl",
@@ -26,16 +23,7 @@
     "aboutTopics": [],
     "keyTakeaways": []
   },
-  "metrics": [
-    {
-      "value": "18-25 Yaş",
-      "label": "Hedef Kitle Odağı"
-    },
-    {
-      "value": "6 Şehir",
-      "label": "Gençlik Kültürü Araştırması"
-    }
-  ],
+  "metrics": [],
   "challenge": {
     "eyebrow": "Soru",
     "title": "Özgünlük Türk gençlerini motive eden bir kavram mıydı, yoksa yerel değerler daha güçlü müydü? Küresel bir mesaj, özünü kaybetmeden nasıl yerelleştirilebilirdi?",

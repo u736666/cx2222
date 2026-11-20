@@ -15,8 +15,7 @@
   "heroStyle": "siteBg",
   "bullets": [
     "60+ Eğitilen Çalışan",
-    "3 Hafta Yoğun Program",
-    "%100 Kurum İçi Yetkinlik"
+    "3 Hafta Yoğun Program"
   ],
   "seo": {
     "title": "Akbank | Dijital bankacılıkta inovasyonu hızlandırmak | CX Folks",
@@ -31,10 +30,6 @@
     {
       "value": "60+",
       "label": "Eğitilen Çalışan"
-    },
-    {
-      "value": "%100",
-      "label": "Kurum İçi Yetkinlik"
     },
     {
       "value": "3 Ekip",

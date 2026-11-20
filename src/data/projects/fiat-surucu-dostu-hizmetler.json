@@ -15,7 +15,6 @@
   "heroStyle": "siteBg",
   "bullets": [
     "40+ Sürücü Görüşmesi",
-    "4 Şehir Saha Gözlemi",
     "6 Servis İnovasyonu"
   ],
   "seo": {
@@ -31,10 +30,6 @@
     {
       "value": "40+",
       "label": "Sürücü Görüşmesi"
-    },
-    {
-      "value": "4 Şehir",
-      "label": "Saha Gözlemi"
     },
     {
       "value": "6",

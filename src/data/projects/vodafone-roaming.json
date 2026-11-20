@@ -13,11 +13,7 @@
   "image2Alt": "Vodafone Görsel 2",
   "listStyle": "richBlack",
   "heroStyle": "siteBg",
-  "bullets": [
-    "10 Hafta Saha Çalışması",
-    "%30 Roaming Memnuniyet Artışı",
-    "%22 Dolaşım Aktivasyon Artışı"
-  ],
+  "bullets": [],
   "seo": {
     "title": "Vodafone | Seyahatte güven yaratan yeni \"Roaming\" deneyimi | CX Folks",
     "description": "Yurtdışı dolaşımı, yıllardır yüksek faturalar ve belirsizlikle anılıyordu. Seyahate çıkan müşteriler ya hattını tamamen kapatıyor ya da tarifesini aktif sanarak",
@@ -27,24 +23,7 @@
     "aboutTopics": [],
     "keyTakeaways": []
   },
-  "metrics": [
-    {
-      "value": "10 Hafta",
-      "label": "Saha Çalışması"
-    },
-    {
-      "value": "%30",
-      "label": "Roaming Memnuniyet Artışı"
-    },
-    {
-      "value": "%22",
-      "label": "Dolaşım Aktivasyon Artışı"
-    },
-    {
-      "value": "Global",
-      "label": "Vodafone Tasarım Dili"
-    }
-  ],
+  "metrics": [],
   "challenge": {
     "eyebrow": "Soru",
     "title": "İnsanların en çok çekindiği bu hizmeti, nasıl güvenle kullanılan bir yol arkadaşı haline getirebiliriz?",

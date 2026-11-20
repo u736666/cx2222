@@ -15,8 +15,7 @@
   "heroStyle": "siteBg",
   "bullets": [
     "40 Derinlemesine Mülakat",
-    "3 Yatırımcı Segmenti",
-    "%65 İlk Yatırım Artışı"
+    "3 Yatırımcı Segmenti"
   ],
   "seo": {
     "title": "Garanti Bankası | Yatırımı davranışsal gerçekliğe taşımak | CX Folks",
@@ -35,14 +34,6 @@
     {
       "value": "3",
       "label": "Yatırımcı Segmenti"
-    },
-    {
-      "value": "%65",
-      "label": "İlk Yatırım Artışı"
-    },
-    {
-      "value": "4.8/5",
-      "label": "Kullanım Skoru"
     }
   ],
   "challenge": {

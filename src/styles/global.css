@@ -26,7 +26,7 @@ body {
   line-height: var(--lh-body);
   background-color: var(--color-site-bg);
   color: var(--color-text-main);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Uzun Türkçe kelimelerin html[lang="tr"] üzerinden hece sınırından bölünmesi ve taşmaması */
@@ -1637,19 +1637,19 @@ summary:focus-visible {
 
 @media (min-width: 1024px) {
   .stack-card {
-    position: sticky;
+    position: sticky !important;
   }
   .stack-card-1 {
-    top: 100px;
-    z-index: 10;
+    top: 100px !important;
+    z-index: 10 !important;
   }
   .stack-card-2 {
-    top: 130px;
-    z-index: 20;
+    top: 130px !important;
+    z-index: 20 !important;
   }
   .stack-card-3 {
-    top: 160px;
-    z-index: 30;
+    top: 160px !important;
+    z-index: 30 !important;
   }
 }
 

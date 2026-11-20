@@ -13,11 +13,7 @@
   "image2Alt": "Vodafone Görsel 2",
   "listStyle": "richBlack",
   "heroStyle": "siteBg",
-  "bullets": [
-    "5 Segment Yüksek Değerli Müşteri Tipi",
-    "%38 Segment Büyüme Potansiyeli",
-    "Global Vodafone Referansı"
-  ],
+  "bullets": [],
   "seo": {
     "title": "Vodafone | Bugünün \"değerli müşterilerini\" anlamak | CX Folks",
     "description": "Türkiye'nin fiyat odaklı telekom pazarında Vodafone, gerçekten \"değerli\" müşterileri (Yalnızca yüksek harcama yapanları değil, markanın algısını şekillendiren, ",
@@ -27,24 +23,7 @@
     "aboutTopics": [],
     "keyTakeaways": []
   },
-  "metrics": [
-    {
-      "value": "5 Segment",
-      "label": "Yüksek Değerli Müşteri Tipi"
-    },
-    {
-      "value": "%38",
-      "label": "Segment Büyüme Potansiyeli"
-    },
-    {
-      "value": "Global",
-      "label": "Vodafone Referansı"
-    },
-    {
-      "value": "4",
-      "label": "Yaşam Kanıtı Protokolü"
-    }
-  ],
+  "metrics": [],
   "challenge": {
     "eyebrow": "Sorular",
     "title": "Demografi ötesinde, bugünün \"yüksek değerli\" müşterileri kim? Onları \"premium\" ücret ödemeye razı eden beklentiler ne? Hangi segmentler kısa vadeli gelir, hangileri uzun vadeli stratejik değer sağlıyor? Ve en önemlisi, onları Vodafone'un doğal tercihi haline getirecek hizmetler ne olabilir?",
