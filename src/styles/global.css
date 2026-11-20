@@ -1010,7 +1010,20 @@ html.accessibility-high-contrast .hero-card a * {
   text-decoration: none !important;
 }
 
-/* Hero Görsel Navigasyon Noktaları (Slider Dots) */
+/* Hero Slider Dots (Slayt Göstergeleri - Normal Mod) */
+.hero-dot-btn .hero-dot-indicator {
+  transition: all 0.25s ease-in-out;
+}
+.hero-dot-btn[aria-pressed="true"] .hero-dot-indicator {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+.hero-dot-btn[aria-pressed="false"] .hero-dot-indicator {
+  background-color: rgba(255, 255, 255, 0.35) !important;
+  opacity: 0.4 !important;
+}
+
+/* Hero Görsel Navigasyon Noktaları (Slider Dots - Yüksek Kontrast) */
 html.accessibility-high-contrast .hero-dot-indicator {
   background-color: transparent !important;
   border: 1px solid rgba(255, 255, 255, 0.5) !important;

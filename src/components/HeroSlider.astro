@@ -84,7 +84,7 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
                   aria-label={`Slayt ${idx + 1}`}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                 >
-                  <span class={`hero-dot-indicator block w-5 sm:w-6 md:w-6 h-0.5 sm:h-1 transition-all ${idx === 0 ? 'bg-white' : 'bg-white/30'}`}></span>
+                  <span class={`hero-dot-indicator block w-5 sm:w-6 md:w-6 h-0.5 sm:h-1 transition-all ${idx === 0 ? 'bg-white opacity-100' : 'bg-white/35 opacity-40'}`} style={idx === 0 ? 'background-color: #ffffff !important; opacity: 1 !important;' : 'background-color: rgba(255, 255, 255, 0.35) !important; opacity: 0.4 !important;'}></span>
                 </button>
               ))}
             </div>
@@ -222,12 +222,20 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
       if (heroBoxCta) heroBoxCta.innerHTML = formatRichClient(data.cta || '');
 
       heroDots.forEach((d, i) => {
-        const bar = d.querySelector('span');
+        const bar = d.querySelector('.hero-dot-indicator') || d.querySelector('span');
         const isActive = i === currentHeroSlide;
         d.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         if (bar) {
-          bar.classList.toggle('bg-white', isActive);
-          bar.classList.toggle('bg-white/25', !isActive);
+          bar.classList.remove('bg-white', 'bg-white/25', 'bg-white/30', 'bg-white/35', 'opacity-100', 'opacity-40');
+          if (isActive) {
+            bar.classList.add('bg-white', 'opacity-100');
+            bar.style.setProperty('background-color', '#ffffff', 'important');
+            bar.style.setProperty('opacity', '1', 'important');
+          } else {
+            bar.classList.add('bg-white/35', 'opacity-40');
+            bar.style.setProperty('background-color', 'rgba(255, 255, 255, 0.35)', 'important');
+            bar.style.setProperty('opacity', '0.4', 'important');
+          }
         }
       });
     }
