@@ -52,19 +52,21 @@ const scaleLabels = [
             <button 
               id="prev-question-btn" 
               type="button" 
-              class="hidden text-xs text-white/60 hover:text-white font-medium transition-colors cursor-pointer"
+              class="hidden text-xs text-white/60 hover:text-white font-medium transition-colors cursor-pointer whitespace-nowrap flex-shrink-0"
             >
               ← Önceki Soru
             </button>
           </div>
 
           <!-- Soru Başlığı (Mobilde gövde metni / body text boyutunda rahat okunur, tepesi kesilmez) -->
-          <h2 
+          <div 
             id="question-title" 
+            role="heading"
+            aria-level="2"
             class="text-white mb-6 font-normal leading-relaxed text-[15.5px] sm:text-[18px] md:text-[22px] lg:text-[24px]"
-            style="font-weight: 400 !important;"
+            style="font-size: clamp(15.5px, 4vw, 24px) !important; font-weight: 400 !important; line-height: 1.5 !important;"
             set:html={questions[0]?.title}
-          ></h2>
+          ></div>
 
           <!-- 5'li Skala (İç Kutu Yok, Rakamlar Büyük & Light Weight, Kutu İçi Siyah Yazı, Normal Paragraf Boyu Açıklama) -->
           <div class="mt-8 pt-2">
@@ -262,7 +264,10 @@ const scaleLabels = [
       }
     }
 
-    // Reset button active states
+    // Reset button active states & blur any active focus to prevent sticky hover on touch
+    if (document.activeElement && (document.activeElement as HTMLElement).blur) {
+      (document.activeElement as HTMLElement).blur();
+    }
     if (scaleGrid) {
       const buttons = scaleGrid.querySelectorAll('.scale-btn');
       buttons.forEach((b) => {
@@ -411,24 +416,26 @@ const scaleLabels = [
 </script>
 
 <style>
-  .scale-btn,
-  .scale-btn *,
-  .scale-btn .scale-num,
-  .scale-btn .scale-text {
+  html:not(.accessibility-high-contrast) .scale-btn,
+  html:not(.accessibility-high-contrast) .scale-btn *,
+  html:not(.accessibility-high-contrast) .scale-btn .scale-num,
+  html:not(.accessibility-high-contrast) .scale-btn .scale-text {
     color: #000000 !important;
   }
-  /* Hover durumunda kutu içeriği beyaz (flicker önlemek için layout transform kullanılmaz) */
-  .scale-btn:hover,
-  .scale-btn:hover *,
-  .scale-btn:hover .scale-num,
-  .scale-btn:hover .scale-text {
-    color: #ffffff !important;
+  /* Hover durumunda (sadece fare destekleyen ekranlarda) kutu içeriği beyaz */
+  @media (hover: hover) {
+    html:not(.accessibility-high-contrast) .scale-btn:hover,
+    html:not(.accessibility-high-contrast) .scale-btn:hover *,
+    html:not(.accessibility-high-contrast) .scale-btn:hover .scale-num,
+    html:not(.accessibility-high-contrast) .scale-btn:hover .scale-text {
+      color: #ffffff !important;
+    }
   }
   /* Seçili durum */
-  .scale-btn.is-selected,
-  .scale-btn.is-selected *,
-  .scale-btn.is-selected .scale-num,
-  .scale-btn.is-selected .scale-text {
+  html:not(.accessibility-high-contrast) .scale-btn.is-selected,
+  html:not(.accessibility-high-contrast) .scale-btn.is-selected *,
+  html:not(.accessibility-high-contrast) .scale-btn.is-selected .scale-num,
+  html:not(.accessibility-high-contrast) .scale-btn.is-selected .scale-text {
     color: #ffffff !important;
   }
 </style>

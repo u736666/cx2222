@@ -248,6 +248,12 @@ body.overflow-hidden {
   touch-action: none !important;
 }
 
+/* Mobil Menü Açıkken Floating Erişilebilirlik Butonunu Gizle (Görüşelim Butonunu Kapatmasın) */
+body.overflow-hidden #accessibility-widget,
+#main-header.mobile-menu-open ~ #accessibility-widget {
+  display: none !important;
+}
+
 /* Mega Menü Açıkken: Header, mega menü ile aynı fon rengini alır (kesintisiz tek koyu blok) */
 #main-header.has-active-mega {
   background-color: var(--color-rich-black) !important;
@@ -794,14 +800,18 @@ html.accessibility-high-contrast [data-service="ai"] {
   border-color: #ffffff !important;
 }
 
-/* 4. İç İçe Geçmiş Durumlar (Koyu Zemin İçindeki Açık Kartlar - örn. Blog Kartı, Soru Kutusu) */
+/* 4. İç İçe Geçmiş Durumlar (Koyu Zemin İçindeki Açık Kartlar - örn. Blog Kartı, Soru Kutusu, Pasif Akordeon) */
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-siteBg,
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-white,
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-neutral-100,
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-palettePlatinum,
+html.accessibility-high-contrast .bg-paletteRichBlack .bg-paletteDustGrey,
+html.accessibility-high-contrast .bg-paletteRichBlack .accordion-card:not(.active-card),
 html.accessibility-high-contrast .bg-paletteRichBlack [class*="bg-siteBg"],
 html.accessibility-high-contrast section[class*="bg-paletteRichBlack"] .bg-siteBg,
 html.accessibility-high-contrast section[class*="bg-paletteRichBlack"] .bg-white,
+html.accessibility-high-contrast section[class*="bg-paletteRichBlack"] .bg-paletteDustGrey,
+html.accessibility-high-contrast section[class*="bg-paletteRichBlack"] .accordion-card:not(.active-card),
 html.accessibility-high-contrast section[class*="bg-paletteRichBlack"] a.bg-siteBg,
 html.accessibility-high-contrast .bg-paletteRichBlack a.bg-siteBg {
   --hc-bg: #ffffff;
@@ -973,7 +983,25 @@ html.accessibility-high-contrast #main-header.solid-subpage:not(.has-active-mega
   filter: brightness(0) !important;
   opacity: 1 !important;
 }
-/* 3. Footer Logo */
+/* 3. Mobil Menü Butonu (Hero üzerinde veya Mobil Menü Açıkken BEYAZ, Scrolled veya Solid Subpage'de SİYAH) */
+html.accessibility-high-contrast #main-header:not(.solid-subpage):not(.scrolled-header) .header-mobile-btn,
+html.accessibility-high-contrast #main-header:not(.solid-subpage):not(.scrolled-header) .header-mobile-btn svg,
+html.accessibility-high-contrast #main-header.mobile-menu-open .header-mobile-btn,
+html.accessibility-high-contrast #main-header.mobile-menu-open .header-mobile-btn svg,
+html.accessibility-high-contrast #main-header.has-active-mega .header-mobile-btn,
+html.accessibility-high-contrast #main-header.has-active-mega .header-mobile-btn svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+html.accessibility-high-contrast #main-header.scrolled-header:not(.mobile-menu-open):not(.has-active-mega) .header-mobile-btn,
+html.accessibility-high-contrast #main-header.scrolled-header:not(.mobile-menu-open):not(.has-active-mega) .header-mobile-btn svg,
+html.accessibility-high-contrast #main-header.solid-subpage:not(.mobile-menu-open):not(.has-active-mega) .header-mobile-btn,
+html.accessibility-high-contrast #main-header.solid-subpage:not(.mobile-menu-open):not(.has-active-mega) .header-mobile-btn svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* 4. Footer Logo */
 html.accessibility-high-contrast footer .header-brand,
 html.accessibility-high-contrast footer .header-brand *,
 html.accessibility-high-contrast footer a[href="/"],
@@ -1050,9 +1078,15 @@ html.accessibility-high-contrast section.bg-paletteRichBlack a.bg-siteBg {
 
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-siteBg *,
 html.accessibility-high-contrast .bg-paletteRichBlack .bg-white *,
+html.accessibility-high-contrast .bg-paletteRichBlack .bg-neutral-100 *,
+html.accessibility-high-contrast .bg-paletteRichBlack .bg-palettePlatinum *,
+html.accessibility-high-contrast .bg-paletteRichBlack .bg-paletteDustGrey *,
+html.accessibility-high-contrast .bg-paletteRichBlack .accordion-card:not(.active-card) *,
 html.accessibility-high-contrast .bg-paletteRichBlack [class*="bg-siteBg"] *,
 html.accessibility-high-contrast section.bg-paletteRichBlack .bg-siteBg *,
 html.accessibility-high-contrast section.bg-paletteRichBlack .bg-white *,
+html.accessibility-high-contrast section.bg-paletteRichBlack .bg-paletteDustGrey *,
+html.accessibility-high-contrast section.bg-paletteRichBlack .accordion-card:not(.active-card) *,
 html.accessibility-high-contrast section.bg-paletteRichBlack a.bg-siteBg * {
   --hc-text: #000000 !important;
   color: #000000 !important;
@@ -1062,7 +1096,7 @@ html.accessibility-high-contrast section.bg-paletteRichBlack a.bg-siteBg * {
 html.accessibility-high-contrast section.bg-paletteRichBlack h1,
 html.accessibility-high-contrast section.bg-paletteRichBlack h2,
 html.accessibility-high-contrast section.bg-paletteRichBlack > div > div > div > h2,
-html.accessibility-high-contrast section.bg-paletteRichBlack [class*="text-paletteRichBlack"]:not(.bg-siteBg *):not(.bg-white *),
+html.accessibility-high-contrast section.bg-paletteRichBlack [class*="text-paletteRichBlack"]:not(.bg-siteBg *):not(.bg-white *):not(.accordion-card:not(.active-card) *):not(.bg-paletteDustGrey *),
 html.accessibility-high-contrast .bg-paletteRichBlack > p,
 html.accessibility-high-contrast .bg-paletteRichBlack > span,
 html.accessibility-high-contrast footer * {
@@ -1162,17 +1196,17 @@ html.accessibility-high-contrast .bg-paletteDustGrey {
 html.accessibility-high-contrast .accordion-card {
   border: 1px solid #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) {
+html.accessibility-high-contrast .accordion-card:not(.active-card) {
   --hc-bg: #ffffff !important;
   --hc-text: #000000 !important;
   background-color: #ffffff !important;
   border-color: #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) * {
+html.accessibility-high-contrast .accordion-card:not(.active-card) * {
   --hc-text: #000000 !important;
   color: #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) .card-icon-btn {
+html.accessibility-high-contrast .accordion-card:not(.active-card) .card-icon-btn {
   background-color: #000000 !important;
   color: #ffffff !important;
   border: 1px solid #000000 !important;
