@@ -265,8 +265,8 @@ const scaleLabels = [
     }
 
     // Reset button active states & blur any active focus to prevent sticky hover on touch
-    if (document.activeElement && (document.activeElement as HTMLElement).blur) {
-      (document.activeElement as HTMLElement).blur();
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
     }
     if (scaleGrid) {
       const buttons = scaleGrid.querySelectorAll('.scale-btn');
