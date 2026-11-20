@@ -43,7 +43,7 @@ const descStyle = resolveTextStyle(data, 'desc');
           </p>
         )}
         {data.allLinkText && (
-          <a href={data.allLinkHref || '/projeler'} class="text-[16px] font-medium text-brandAccent hover:underline transition-colors inline-flex items-center gap-1.5" set:html={formatRich(data.allLinkText)}>
+          <a href={data.allLinkHref || '/projeler'} class="text-[16px] font-medium text-brandAccent no-underline hover:no-underline hover:opacity-80 transition-opacity inline-flex items-center gap-1.5" set:html={formatRich(data.allLinkText)}>
           </a>
         )}
       </div>

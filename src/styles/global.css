@@ -458,6 +458,7 @@ a.bg-brandAccent:not(.scale-btn) * {
 a.text-link,
 span.btn-rect,
 .hero-card-link,
+.hero-card a,
 .text-link-arrow,
 a.group span.btn-rect,
 .group a.btn-rect,
@@ -476,6 +477,7 @@ a.no-underline {
 a.text-link:hover,
 span.btn-rect:hover,
 .hero-card-link:hover,
+.hero-card a:hover,
 .text-link-arrow:hover,
 a:has(span[aria-hidden="true"]):hover,
 a.no-underline:hover {
@@ -1005,7 +1007,7 @@ html.accessibility-high-contrast .hero-card * {
 html.accessibility-high-contrast .hero-card a,
 html.accessibility-high-contrast .hero-card a * {
   color: #ffffff !important;
-  text-decoration: underline !important;
+  text-decoration: none !important;
 }
 
 /* Hero Görsel Navigasyon Noktaları (Slider Dots) */
@@ -1334,7 +1336,7 @@ html.accessibility-high-contrast svg:not(#accessibility-widget svg) text {
 }
 
 /* Bağlantı ve Butonlarda Tint ile Hover */
-html.accessibility-high-contrast a:not(#accessibility-widget a):not(.header-brand):hover,
+html.accessibility-high-contrast a:not(#accessibility-widget a):not(.header-brand):not(.hero-card-link):not(.hero-card a):not(.text-link-arrow):not(.no-underline):hover,
 html.accessibility-high-contrast button:not(#accessibility-widget button):hover {
   opacity: 0.7 !important;
   text-decoration: underline !important;

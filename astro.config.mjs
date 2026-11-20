@@ -14,6 +14,9 @@ export default defineConfig({
   site: siteUrl,
   output: 'static',
   trailingSlash: 'never',
+  build: {
+    assets: 'assets',
+  },
   redirects: {
     '/cozumler/cx-folks-akademi': '/cozumler/akademi',
   },

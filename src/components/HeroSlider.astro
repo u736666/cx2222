@@ -37,7 +37,7 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
   <!-- HERO KUTUSU (#111111) -->
   <div class="relative z-10 max-w-custom mx-auto w-full mb-0 pb-0">
     <div class="grid-standard">
-      <div class="hero-card col-span-12 md:col-span-6 lg:col-span-5 bg-paletteRichBlack text-white rounded-none p-5 sm:p-8 md:p-10 md:pb-12 space-y-5 sm:space-y-6 cursor-pointer">
+      <div class="hero-card col-span-12 md:col-span-7 lg:col-span-5 bg-paletteRichBlack text-white rounded-none p-5 sm:p-8 md:p-10 md:pb-12 space-y-5 sm:space-y-6 cursor-pointer">
         <div class="space-y-2">
           <span id="hero-box-brand" class="typo-small font-semibold tracking-widest uppercase text-brandAccent block" style={brandInlineStyle || undefined} set:html={formatRich(slides[0]?.brand)}>
           </span>
@@ -49,8 +49,8 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
 
         <div class="pt-4 sm:pt-5 flex flex-row items-center justify-between gap-2 w-full">
           <!-- Sol Taraf: Projeyi İnceleyin CTA Bağlantısı -->
-          <a id="hero-box-btn" href={slides[0]?.link} class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1 text-[13px] sm:text-[15px] whitespace-nowrap">
-            <span id="hero-box-cta" set:html={formatRich(slides[0]?.cta)}></span>
+          <a id="hero-box-btn" href={slides[0]?.link} class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1 text-[13px] sm:text-[15px] whitespace-nowrap" style="text-decoration: none !important; border: none !important; border-bottom: none !important;">
+            <span id="hero-box-cta" style="text-decoration: none !important;" set:html={formatRich(slides[0]?.cta)}></span>
           </a>
 
           <!-- Sağ Taraf: < — — — — > Navigasyon Kontrolü -->
