@@ -60,7 +60,7 @@ const headingColorClass = isDark ? 'text-white' : 'text-paletteRichBlack';
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
       {posts.map((post: any) => (
-        <a href={`/blog/${post.slug}`} class="flex flex-col md:flex-row items-stretch group cursor-pointer bg-siteBg transition-all overflow-hidden">
+        <a href={`/blog/${post.slug}`} class="flex flex-col md:flex-row items-stretch group cursor-pointer bg-siteBg transition-all overflow-hidden" style="background-color: #ffffff !important;">
           <div class="p-6 sm:p-8 flex-grow min-w-0 flex flex-col justify-between space-y-6">
             <div class="space-y-2.5">
               {(post.date || post.readTime || post.readingTime) && (

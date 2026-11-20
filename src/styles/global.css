@@ -448,49 +448,61 @@ a.bg-brandAccent:not(.scale-btn) * {
   color: #ffffff !important;
 }
 
-#main-header .header-contact-btn,
+#main-header .header-contact-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.375rem !important;
+  min-height: 2.25rem !important;
+  padding: 0.5rem 1.25rem !important;
+  background-color: var(--color-brand-accent) !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: normal !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease !important;
+}
+#main-header .header-contact-btn:hover {
+  background-color: var(--color-brand-accent-hover) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
 #main-header .header-contact-btn span,
 #main-header .header-contact-btn * {
   color: #ffffff !important;
 }
 
-/* Metin bağlantıları (linkler) ASLA outline, alt çizgi veya buton çerçevesi almaz */
+/* Metin bağlantıları (buton olmayan oklu metin linkleri: alt çizgisiz ve bordersız) */
 a.text-link,
-span.btn-rect,
-.hero-card-link,
-.hero-card a,
+a.text-link-arrow,
+a.arrow-text-link,
+.text-link,
 .text-link-arrow,
-a.group span.btn-rect,
-.group a.btn-rect,
-a:has(span[aria-hidden="true"]),
-a.no-underline {
-  border: none !important;
+.hero-card-link {
   border-bottom: none !important;
   text-decoration: none !important;
-  background: transparent !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  font-size: 16px !important;
-  font-weight: 400 !important;
 }
 
 a.text-link:hover,
-span.btn-rect:hover,
-.hero-card-link:hover,
-.hero-card a:hover,
+a.text-link-arrow:hover,
+a.arrow-text-link:hover,
+.text-link:hover,
 .text-link-arrow:hover,
-a:has(span[aria-hidden="true"]):hover,
-a.no-underline:hover {
+.hero-card-link:hover {
   border-bottom: none !important;
   text-decoration: none !important;
 }
 
 /* Yalnızca gerçek outline butonları pill outline çerçevesi alır (Header buton yüksekliği baz alındı) */
 .pill-outline-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
   border-radius: 9999px !important;
   min-height: 2.25rem !important;
   padding: 0.5rem 1.25rem !important;
@@ -499,12 +511,14 @@ a.no-underline:hover {
   line-height: normal !important;
   background: transparent !important;
   border: 1px solid currentColor !important;
-  transition: all 0.25s ease;
+  text-decoration: none !important;
+  transition: all 0.25s ease !important;
 }
 .pill-outline-btn:hover {
   background: var(--color-rich-black) !important;
   color: #ffffff !important;
   border-color: var(--color-rich-black) !important;
+  text-decoration: none !important;
 }
 
 /* Koyu zeminlerdeki outline butonlar */

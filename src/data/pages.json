@@ -292,7 +292,7 @@
           "Kök Neden, Müşteri Duygu, Etki Analizleri"
         ],
         "badge": "",
-        "btnLabel": "Detaylı Çözümleri İncele"
+        "btnLabel": "Çözümleri İncele →"
       },
       {
         "title": "Deneyim Tasarımı & Haritalandırma",
@@ -308,7 +308,7 @@
           "Kullanıcı Deneyimi (UX) & Hızlı Prototipleme"
         ],
         "badge": "Çözüm 02",
-        "btnLabel": "Detaylı Metodolojiyi İncele →"
+        "btnLabel": "Metodolojiyi İncele →"
       },
       {
         "title": "CX Folks Akademi & Kültür Dönüşümü",
@@ -324,7 +324,7 @@
           "EX (Employee Experience) & Kültür Teşhisi"
         ],
         "badge": "Çözüm 03",
-        "btnLabel": "Detaylı Metodolojiyi İncele →"
+        "btnLabel": "Metodolojiyi İncele →"
       },
       {
         "title": "CX & AI Maturity Testi",
@@ -340,7 +340,7 @@
           "Ücretsiz Strateji Değerlendirme İmkanı"
         ],
         "badge": "Çözüm 04",
-        "btnLabel": "Detaylı Metodolojiyi İncele →"
+        "btnLabel": "Metodolojiyi İncele →"
       }
     ],
     "faqs": [],

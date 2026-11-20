@@ -21,11 +21,11 @@ const sectionId = id || styles.sectionId || 'solutions-list';
     {solutions.map((sol: any, idx: number) => {
       const st = getSurfaceStyle(sol.style);
 
-      const defaultBtn = sol.slug === 'ai-destekli-cx' ? 'Detaylı Çözümleri İncele →' : 'Detaylı Metodolojiyi İncele →';
+      const defaultBtn = sol.slug === 'ai-destekli-cx' ? 'Çözümleri İncele →' : 'Metodolojiyi İncele →';
       const rawBtn = sol.btnLabel !== undefined ? sol.btnLabel : defaultBtn;
-      const btnText = String(rawBtn || '').trim();
+      const btnText = String(rawBtn || '').replace(/^Detaylı\s*/i, '').trim();
       const showBtn = sol.hideBtn !== true && Boolean(btnText);
-      const rawLinkText = (data.cardCtaText || btnText || 'Çözüm Detayı').trim();
+      const rawLinkText = (data.cardCtaText ? String(data.cardCtaText).replace(/^Detaylı\s*/i, '') : btnText || 'Çözüm Detayı').trim();
       const formattedLinkText = rawLinkText.endsWith('→') ? rawLinkText : `${rawLinkText} →`;
 
       const bulletsFontSize = sol.bulletsSize ? formatSizePx(sol.bulletsSize) : '14px';
