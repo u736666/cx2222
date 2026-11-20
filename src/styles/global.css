@@ -1432,6 +1432,18 @@ summary:focus-visible {
   position: relative;
 }
 
+/* Hero Başlığı Mobil Boyutu (Daha az yer kaplaması için mobilde hafif ufaltıldı) */
+#hero-box-title {
+  font-size: clamp(28px, 7.5vw, 32px) !important;
+  line-height: 1.22 !important;
+}
+@media (min-width: 768px) {
+  #hero-box-title {
+    font-size: var(--fs-h1) !important;
+    line-height: var(--lh-h1) !important;
+  }
+}
+
 .hero-card a.hero-card-link::after {
   content: "";
   position: absolute;
