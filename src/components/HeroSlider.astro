@@ -47,46 +47,56 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
           </p>
         </div>
 
-        <div class="pt-4 sm:pt-5 flex flex-row items-center justify-between gap-2 w-full">
-          <!-- Sol Taraf: Projeyi İnceleyin CTA Bağlantısı -->
-          <a id="hero-box-btn" href={slides[0]?.link} class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1 text-[13px] sm:text-[15px] whitespace-nowrap" style="text-decoration: none !important; border: none !important; border-bottom: none !important;">
-            <span id="hero-box-cta" style="text-decoration: none !important;" set:html={formatRich(slides[0]?.cta)}></span>
-          </a>
+        <div class="pt-4 sm:pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-5 md:gap-6 w-full">
+          <!-- Sol / Üst Taraf: Projeyi İnceleyin CTA Bağlantısı -->
+          <div class="w-full md:w-auto flex items-center">
+            <a 
+              id="hero-box-btn" 
+              href={slides[0]?.link} 
+              class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1.5 text-[15px] sm:text-[16px] whitespace-nowrap" 
+              style="text-decoration: none !important; border: none !important; border-bottom: none !important;"
+            >
+              <span id="hero-box-cta" style="text-decoration: none !important;" set:html={formatRich(slides[0]?.cta)}></span>
+            </a>
+          </div>
 
-          <!-- Sağ Taraf: < — — — — > Navigasyon Kontrolü -->
-          <div class="flex items-center gap-0.5 sm:gap-1.5 flex-shrink-0">
+          <!-- Sağ / Alt Taraf: Mobilde Oklar + Çizgiler (Linkin Altında), Desktopta Sadece Çizgiler (Oksuz) -->
+          <div class="flex items-center justify-between sm:justify-start gap-3 sm:gap-4 md:gap-2 flex-shrink-0 w-full sm:w-auto">
+            <!-- Mobilde Sol Ok (2 Kat Büyük 32px, Desktopta Gizli) -->
             <button 
               type="button" 
               id="hero-prev-btn" 
-              class="p-1 text-white/80 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent"
+              class="md:hidden p-2 text-white/90 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent touch-manipulation active:scale-95"
               aria-label="Önceki Slayt"
             >
-              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
+              <svg class="w-8 h-8 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
 
-            <div class="flex items-center space-x-1" id="hero-dots">
+            <!-- Slayt Gösterge Çizgileri (Geniş basma alanı ve padding) -->
+            <div class="flex items-center space-x-2 sm:space-x-2.5 md:space-x-1.5" id="hero-dots">
               {slides.map((_: any, idx: number) => (
                 <button 
                   type="button"
-                  class="py-2 px-0.5 cursor-pointer hero-dot-btn"
+                  class="py-3 px-1 sm:px-1.5 md:py-2 md:px-0.5 cursor-pointer hero-dot-btn touch-manipulation flex items-center justify-center"
                   data-slide={idx}
                   aria-label={`Slayt ${idx + 1}`}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                 >
-                  <span class={`hero-dot-indicator block w-2.5 sm:w-4 md:w-5 h-0.5 sm:h-1 transition-all ${idx === 0 ? 'bg-white' : 'bg-white/30'}`}></span>
+                  <span class={`hero-dot-indicator block w-5 sm:w-6 md:w-6 h-0.5 sm:h-1 transition-all ${idx === 0 ? 'bg-white' : 'bg-white/30'}`}></span>
                 </button>
               ))}
             </div>
 
+            <!-- Mobilde Sağ Ok (2 Kat Büyük 32px, Desktopta Gizli) -->
             <button 
               type="button" 
               id="hero-next-btn" 
-              class="p-1 text-white/80 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent"
+              class="md:hidden p-2 text-white/90 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent touch-manipulation active:scale-95"
               aria-label="Sonraki Slayt"
             >
-              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
+              <svg class="w-8 h-8 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
