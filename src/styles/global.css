@@ -199,10 +199,34 @@ h6, .typo-h6 {
   border: none !important;
 }
 
-#main-header.scrolled-header,
-#main-header.mobile-menu-open {
+#main-header.scrolled-header {
   background-color: var(--color-site-bg) !important;
   border: none !important;
+}
+
+/* Mobil Menü Açıkken: Header, menü ile aynı koyu fonu alır, logo ve X ikonu bembeyazdır */
+#main-header.mobile-menu-open {
+  background-color: var(--color-rich-black) !important;
+  border: none !important;
+}
+
+#main-header.mobile-menu-open .header-brand,
+#main-header.mobile-menu-open .header-brand * {
+  color: #ffffff !important;
+}
+
+#main-header.mobile-menu-open .header-logo-img {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+#main-header.mobile-menu-open .header-mobile-btn,
+#main-header.mobile-menu-open #mobile-icon-close,
+#main-header.mobile-menu-open #mobile-icon-open,
+#main-header.mobile-menu-open #mobile-icon-close svg,
+#main-header.mobile-menu-open #mobile-icon-open svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
 /* Mega Menü Açıkken: Header, mega menü ile aynı fon rengini alır (kesintisiz tek koyu blok) */
@@ -1448,8 +1472,8 @@ summary:focus-visible {
 
 /* Hero Başlığı Mobil Boyutu (Daha az yer kaplaması için mobilde hafif ufaltıldı) */
 #hero-box-title {
-  font-size: clamp(28px, 7.5vw, 32px) !important;
-  line-height: 1.22 !important;
+  font-size: clamp(24px, 6.5vw, 28px) !important;
+  line-height: 1.2 !important;
 }
 @media (min-width: 768px) {
   #hero-box-title {

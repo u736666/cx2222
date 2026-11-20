@@ -18,7 +18,7 @@ const socialLinks = Array.isArray(footer.socialLinks) && footer.socialLinks.leng
   <div class="max-w-custom mx-auto w-full space-y-12">
     
     <!-- Üst Sütunlar: Marka + Navigasyon (TheDive Stili) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-6">
       
       <!-- Marka Logosu (Header Logosu ile Aynı Boyut ve Tasarım) -->
       <div class="lg:col-span-4 space-y-6">
@@ -40,47 +40,50 @@ const socialLinks = Array.isArray(footer.socialLinks) && footer.socialLinks.leng
         </div>
       </div>
 
-      <!-- Çözümler Sütunu (Capitalize) -->
-      <div class="lg:col-span-3 space-y-4">
-        <span class="text-[15px] font-semibold tracking-normal text-white block">Çözümler</span>
-        <ul class="space-y-2.5 typo-small font-light text-white/70">
-          <li><a href="/cozumler/ai-destekli-cx" class="hover:text-brandAccent transition-colors">AI Destekli CX</a></li>
-          <li><a href="/cozumler/deneyim-tasarimi" class="hover:text-brandAccent transition-colors">Deneyim Tasarımı</a></li>
-          <li><a href="/cozumler/akademi" class="hover:text-brandAccent transition-colors">CX Folks Akademi</a></li>
-          <li><a href="/cozumler/cx-maturity-testi" class="hover:text-brandAccent transition-colors">Maturity Testi</a></li>
-        </ul>
-      </div>
+      <!-- Navigasyon Sütunları Grubu: Mobilde 2 Kolon Grid (Çözümler & Bizi Tanıyın yan yana, Bağlantıda Kalın altta) -->
+      <div class="lg:col-span-8 grid grid-cols-2 lg:grid-cols-8 gap-8 lg:gap-12">
+        <!-- Çözümler Sütunu (Capitalize) -->
+        <div class="col-span-1 lg:col-span-3 space-y-4">
+          <span class="text-[15px] font-semibold tracking-normal text-white block">Çözümler</span>
+          <ul class="space-y-2.5 typo-small font-light text-white/70">
+            <li><a href="/cozumler/ai-destekli-cx" class="hover:text-brandAccent transition-colors">AI Destekli CX</a></li>
+            <li><a href="/cozumler/deneyim-tasarimi" class="hover:text-brandAccent transition-colors">Deneyim Tasarımı</a></li>
+            <li><a href="/cozumler/akademi" class="hover:text-brandAccent transition-colors">CX Folks Akademi</a></li>
+            <li><a href="/cozumler/cx-maturity-testi" class="hover:text-brandAccent transition-colors">Maturity Testi</a></li>
+          </ul>
+        </div>
 
-      <!-- Bizi Tanıyın Sütunu (Tepe Menüyle Aynı İsim) -->
-      <div class="lg:col-span-3 space-y-4">
-        <span class="text-[15px] font-semibold tracking-normal text-white block">Bizi Tanıyın</span>
-        <ul class="space-y-2.5 typo-small font-light text-white/70">
-          <li><a href="/yaklasimimiz" class="hover:text-brandAccent transition-colors">Yaklaşımımız</a></li>
-          <li><a href="/ekibimiz" class="hover:text-brandAccent transition-colors">Ekibimiz</a></li>
-          <li><a href="/projeler" class="hover:text-brandAccent transition-colors">Projeler</a></li>
-          <li><a href="/blog" class="hover:text-brandAccent transition-colors">Blog</a></li>
-        </ul>
-      </div>
+        <!-- Bizi Tanıyın Sütunu (Tepe Menüyle Aynı İsim) -->
+        <div class="col-span-1 lg:col-span-3 space-y-4">
+          <span class="text-[15px] font-semibold tracking-normal text-white block">Bizi Tanıyın</span>
+          <ul class="space-y-2.5 typo-small font-light text-white/70">
+            <li><a href="/yaklasimimiz" class="hover:text-brandAccent transition-colors">Yaklaşımımız</a></li>
+            <li><a href="/ekibimiz" class="hover:text-brandAccent transition-colors">Ekibimiz</a></li>
+            <li><a href="/projeler" class="hover:text-brandAccent transition-colors">Projeler</a></li>
+            <li><a href="/blog" class="hover:text-brandAccent transition-colors">Blog</a></li>
+          </ul>
+        </div>
 
-      <!-- Sosyal & İletişim Bağlantıları -->
-      <div class="lg:col-span-2 space-y-4">
-        <span class="text-[15px] font-semibold tracking-normal text-white block">Bağlantıda Kalın</span>
-        <div class="flex flex-col space-y-2.5 typo-small font-light text-white/70">
-          {socialLinks.map((s: any) => (
-            <a
-              href={s.url || s.href || '#'}
-              target={(s.url || s.href || '').startsWith('http') ? '_blank' : undefined}
-              rel={(s.url || s.href || '').startsWith('http') ? 'noopener noreferrer' : undefined}
-              class="hover:text-brandAccent transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>{(s.name || s.label || '').replace(/\s*[→↗]\s*$/, '')}</span>
-              <span class="text-xs opacity-60">↗</span>
+        <!-- Sosyal & İletişim Bağlantıları -->
+        <div class="col-span-2 lg:col-span-2 space-y-4">
+          <span class="text-[15px] font-semibold tracking-normal text-white block">Bağlantıda Kalın</span>
+          <div class="flex flex-col space-y-2.5 typo-small font-light text-white/70">
+            {socialLinks.map((s: any) => (
+              <a
+                href={s.url || s.href || '#'}
+                target={(s.url || s.href || '').startsWith('http') ? '_blank' : undefined}
+                rel={(s.url || s.href || '').startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="hover:text-brandAccent transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>{(s.name || s.label || '').replace(/\s*[→↗]\s*$/, '')}</span>
+                <span class="text-xs opacity-60">↗</span>
+              </a>
+            ))}
+            <a href="/iletisim" class="hover:text-brandAccent transition-colors inline-flex items-center gap-1.5 pt-1 text-white/80">
+              <span>İletişim</span>
+              <span class="text-xs">→</span>
             </a>
-          ))}
-          <a href="/iletisim" class="hover:text-brandAccent transition-colors inline-flex items-center gap-1.5 pt-1 text-white/80">
-            <span>İletişim</span>
-            <span class="text-xs">→</span>
-          </a>
+          </div>
         </div>
       </div>
 

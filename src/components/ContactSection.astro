@@ -135,8 +135,8 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
                     <select 
                       id="c-topic" 
                       name="topic" 
-                      class="w-full min-h-[3rem] bg-paletteRichBlack text-white py-2.5 px-3 text-[max(1rem,1em)] border-0 rounded-none shadow-none focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors cursor-pointer"
-                      style="background-color: var(--color-rich-black, #18191B) !important; color: #ffffff !important; border: none !important; outline: none !important;"
+                      class="w-full min-h-[3rem] bg-paletteRichBlack text-white py-3 pl-4 pr-11 text-[max(1rem,1em)] border-0 rounded-none shadow-none focus:outline-none focus:ring-2 focus:ring-brandAccent transition-colors cursor-pointer appearance-none"
+                      style="background-color: var(--color-rich-black, #18191B) !important; color: #ffffff !important; border: none !important; outline: none !important; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%23ffffff%22%3E%3Cpath%20d%3D%22M5.293%207.293a1%201%200%20011.414%200L10%2010.586l3.293-3.293a1%201%200%20111.414%201.414l-4%204a1%201%200%2001-1.414%200l-4-4a1%201%200%20010-1.414z%22%2F%3E%3C%2Fsvg%3E') !important; background-position: right 1rem center !important; background-repeat: no-repeat !important; background-size: 1.25rem auto !important; padding-right: 2.75rem !important;"
                     >
                       {(cs.topics || []).map((t: any) => (
                         <option value={t.value} class="bg-[#18191B] text-white py-2">{t.label}</option>

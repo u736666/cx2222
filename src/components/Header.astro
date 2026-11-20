@@ -182,47 +182,44 @@ function isExactPage(href: string) {
     );})}
   </div>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-menu-drawer" class="lg:hidden hidden w-full bg-paletteRichBlack text-white px-6 py-4 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-    <nav aria-label="Mobil Menü" class="flex flex-col justify-between">
-      <div class="flex flex-col space-y-1 text-[13.5px] font-normal">
+  <!-- Mobile Drawer (Tam Ekran, Sıfır Çizgi/Border, Ferah ve Okunaklı) -->
+  <div id="mobile-menu-drawer" class="lg:hidden hidden fixed inset-x-0 bottom-0 top-[60px] sm:top-[72px] w-full h-[calc(100dvh-60px)] sm:h-[calc(100dvh-72px)] bg-paletteRichBlack text-white px-8 py-8 sm:py-10 overflow-y-auto z-40 border-0 shadow-none">
+    <nav aria-label="Mobil Menü" class="flex flex-col justify-between min-h-full">
+      <div class="flex flex-col space-y-3.5 text-[18px] sm:text-[20px] font-normal leading-relaxed">
         {/* Çözümler Alt Sayfa Linkleri (Başlık Yok) */}
-        <a href="/cozumler/ai-destekli-cx" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/ai-destekli-cx') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/ai-destekli-cx" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/ai-destekli-cx') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           AI Destekli CX
         </a>
-        <a href="/cozumler/deneyim-tasarimi" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/deneyim-tasarimi') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/deneyim-tasarimi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/deneyim-tasarimi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Deneyim Tasarımı
         </a>
-        <a href="/cozumler/akademi" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/akademi') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/akademi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/akademi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Akademi
         </a>
-        <a href="/cozumler/cx-maturity-testi" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/cx-maturity-testi') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/cx-maturity-testi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/cx-maturity-testi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Maturity Testi
         </a>
 
-        {/* Ayırıcı ince çizgi */}
-        <div class="h-px bg-white/10 my-1"></div>
-
         {/* Diğer Sayfalar */}
-        <a href="/projeler" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.startsWith('/projeler') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/projeler" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/projeler') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Projeler
         </a>
-        <a href="/yaklasimimiz" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.startsWith('/yaklasimimiz') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/yaklasimimiz" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/yaklasimimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Bizi Tanıyın
         </a>
-        <a href="/ekibimiz" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.startsWith('/ekibimiz') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/ekibimiz" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/ekibimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Ekibimiz
         </a>
-        <a href="/blog" class={`py-1 px-2 hover:text-brandAccent transition-colors ${currentPath.startsWith('/blog') ? 'text-brandAccent bg-white/5 font-medium' : 'text-white/90'}`}>
+        <a href="/blog" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/blog') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Blog
         </a>
       </div>
 
       {/* Görüşelim Butonu */}
-      <div class="pt-2.5 mt-2 border-t border-white/10">
+      <div class="pt-8 pb-4 mt-6">
         <a
           href={headerCfg.ctaHref || '/iletisim'}
-          class="btn-rect w-full py-2.5 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white text-[14px] font-semibold text-center flex items-center justify-center"
+          class="btn-rect w-full py-3.5 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white text-[16px] font-semibold text-center flex items-center justify-center transition-all shadow-none"
           style="color: #ffffff !important;"
         >
           {headerCfg.ctaLabel || 'Görüşelim'}
@@ -391,6 +388,7 @@ function isExactPage(href: string) {
       if (!mobileBtn || !mobileDrawer) return;
       mobileDrawer.classList.toggle('hidden', !open);
       if (header) header.classList.toggle('mobile-menu-open', open);
+      document.body.classList.toggle('overflow-hidden', open);
       if (iconOpen) {
         iconOpen.classList.toggle('hidden', open);
         iconOpen.classList.toggle('block', !open);
