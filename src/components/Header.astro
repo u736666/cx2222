@@ -182,45 +182,56 @@ function isExactPage(href: string) {
     );})}
   </div>
 
-  <!-- Mobile Drawer (Tam Ekran, Sıfır Çizgi/Border, Ferah ve Okunaklı) -->
-  <div id="mobile-menu-drawer" class="lg:hidden hidden fixed inset-x-0 bottom-0 top-[60px] sm:top-[72px] w-full h-[calc(100dvh-60px)] sm:h-[calc(100dvh-72px)] bg-paletteRichBlack text-white px-8 py-8 sm:py-10 overflow-y-auto z-40 border-0 shadow-none">
-    <nav aria-label="Mobil Menü" class="flex flex-col justify-between min-h-full">
-      <div class="flex flex-col space-y-3.5 text-[18px] sm:text-[20px] font-normal leading-relaxed">
+  <!-- Mobile Drawer (Tam Ekran, Sıfır Çizgi/Border, Telefona Tam Sığacak Şekilde Kompakt, Kaydırma İhtiyacı Yok) -->
+  <div id="mobile-menu-drawer" class="lg:hidden hidden fixed inset-x-0 bottom-0 top-[60px] sm:top-[72px] w-full h-[calc(100dvh-60px)] sm:h-[calc(100dvh-72px)] bg-paletteRichBlack text-white px-6 py-4 sm:px-8 sm:py-6 overflow-y-auto z-40 border-0 shadow-none">
+    <nav aria-label="Mobil Menü" class="flex flex-col justify-between h-full min-h-full">
+      <div class="flex flex-col space-y-1.5 sm:space-y-2 text-[15.5px] sm:text-[17px] font-normal leading-snug">
         {/* Çözümler Alt Sayfa Linkleri (Başlık Yok) */}
-        <a href="/cozumler/ai-destekli-cx" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/ai-destekli-cx') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/ai-destekli-cx" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/ai-destekli-cx') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           AI Destekli CX
         </a>
-        <a href="/cozumler/deneyim-tasarimi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/deneyim-tasarimi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/deneyim-tasarimi" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/deneyim-tasarimi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Deneyim Tasarımı
         </a>
-        <a href="/cozumler/akademi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/akademi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/akademi" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/akademi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Akademi
         </a>
-        <a href="/cozumler/cx-maturity-testi" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/cx-maturity-testi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/cozumler/cx-maturity-testi" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.includes('/cozumler/cx-maturity-testi') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Maturity Testi
         </a>
 
         {/* Diğer Sayfalar */}
-        <a href="/projeler" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/projeler') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/projeler" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.startsWith('/projeler') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Projeler
         </a>
-        <a href="/yaklasimimiz" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/yaklasimimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/yaklasimimiz" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.startsWith('/yaklasimimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Bizi Tanıyın
         </a>
-        <a href="/ekibimiz" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/ekibimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/ekibimiz" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.startsWith('/ekibimiz') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Ekibimiz
         </a>
-        <a href="/blog" class={`py-1.5 hover:text-brandAccent transition-colors ${currentPath.startsWith('/blog') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
+        <a href="/blog" class={`py-1 hover:text-brandAccent transition-colors ${currentPath.startsWith('/blog') ? 'text-brandAccent font-medium' : 'text-white/90'}`}>
           Blog
         </a>
       </div>
 
-      {/* Görüşelim Butonu */}
-      <div class="pt-8 pb-4 mt-6">
+      {/* Alt Butonlar: LinkedIn Butonu (Solda, Desktop gibi) + Görüşelim Butonu (Sağda) */}
+      <div class="pt-4 pb-2 mt-auto flex items-center gap-3 w-full">
+        <a
+          href="https://www.linkedin.com/company/cxfolks/home/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="header-social-icon w-11 h-11 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white flex items-center justify-center transition-all flex-shrink-0 border-0 shadow-none"
+          style="border: none !important; outline: none !important; box-shadow: none !important; background-color: var(--color-brand-accent) !important; color: #ffffff !important;"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+        </a>
+
         <a
           href={headerCfg.ctaHref || '/iletisim'}
-          class="btn-rect w-full py-3.5 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white text-[16px] font-semibold text-center flex items-center justify-center transition-all shadow-none"
-          style="color: #ffffff !important;"
+          class="btn-rect flex-1 py-3 px-5 rounded-full bg-brandAccent hover:bg-brandAccentHover text-white text-[15px] font-semibold text-center flex items-center justify-center transition-all shadow-none whitespace-nowrap"
+          style="color: #ffffff !important; background-color: var(--color-brand-accent) !important;"
         >
           {headerCfg.ctaLabel || 'Görüşelim'}
         </a>
@@ -363,6 +374,7 @@ function isExactPage(href: string) {
     const heroSec = document.getElementById('hero');
     function handleHeaderScroll() {
       if (!header) return;
+      if (header.classList.contains('mobile-menu-open')) return;
       if (header.classList.contains('solid-subpage')) return;
 
       const heroHeight = heroSec ? heroSec.offsetHeight : window.innerHeight;
@@ -387,8 +399,16 @@ function isExactPage(href: string) {
     function setMobileMenuOpen(open: boolean) {
       if (!mobileBtn || !mobileDrawer) return;
       mobileDrawer.classList.toggle('hidden', !open);
-      if (header) header.classList.toggle('mobile-menu-open', open);
+      if (header) {
+        header.classList.toggle('mobile-menu-open', open);
+        if (open) {
+          header.classList.remove('scrolled-header');
+        } else {
+          handleHeaderScroll();
+        }
+      }
       document.body.classList.toggle('overflow-hidden', open);
+      document.documentElement.classList.toggle('overflow-hidden', open);
       if (iconOpen) {
         iconOpen.classList.toggle('hidden', open);
         iconOpen.classList.toggle('block', !open);

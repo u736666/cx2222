@@ -22,7 +22,7 @@ const sectionId = id || styles.sectionId || 'articles-list';
         href={`/blog/${art.slug}`}
         class="flex flex-col md:flex-row items-stretch group cursor-pointer bg-siteBg transition-all overflow-hidden"
       >
-        <div class="p-6 sm:p-8 flex-grow min-w-0 flex flex-col justify-between space-y-6">
+        <div class="p-8 flex-grow min-w-0 flex flex-col justify-between space-y-6">
           <div class="space-y-2.5">
             {(art.date || art.readTime || art.readingTime) && (
               <div class="typo-small text-[#111111]/60 font-light flex items-center gap-2">

@@ -205,10 +205,21 @@ h6, .typo-h6 {
   border: none !important;
 }
 
-/* Mobil Menü Açıkken: Header, menü ile aynı koyu fonu alır, logo ve X ikonu bembeyazdır */
+/* Mobil Menü Açıkken: Header, menü ile aynı koyu fonu alır, sabit kalır, logo ve X ikonu bembeyazdır */
 #main-header.mobile-menu-open {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 50 !important;
   background-color: var(--color-rich-black) !important;
   border: none !important;
+}
+
+#main-header.mobile-menu-open.scrolled-header,
+#main-header.mobile-menu-open.solid-subpage {
+  background-color: var(--color-rich-black) !important;
 }
 
 #main-header.mobile-menu-open .header-brand,
@@ -228,6 +239,13 @@ h6, .typo-h6 {
 #main-header.mobile-menu-open #mobile-icon-open svg {
   color: #ffffff !important;
   stroke: #ffffff !important;
+}
+
+html.overflow-hidden,
+body.overflow-hidden {
+  overflow: hidden !important;
+  height: 100% !important;
+  touch-action: none !important;
 }
 
 /* Mega Menü Açıkken: Header, mega menü ile aynı fon rengini alır (kesintisiz tek koyu blok) */
@@ -847,15 +865,26 @@ html.accessibility-high-contrast section.bg-paletteRichBlack .pill-outline-btn *
 html.accessibility-high-contrast [class*="bg-paletteRichBlack"] .pill-outline-btn * {
   color: inherit !important;
 }
-html.accessibility-high-contrast .header-contact-btn,
+html.accessibility-high-contrast .header-contact-btn {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
 html.accessibility-high-contrast .header-contact-btn * {
+  color: #000000 !important;
+}
+html.accessibility-high-contrast #main-header.scrolled-header .header-contact-btn,
+html.accessibility-high-contrast #main-header.solid-subpage .header-contact-btn {
   background-color: #000000 !important;
   color: #ffffff !important;
-  border: 1px solid #000000 !important;
+  border: 2px solid #000000 !important;
+}
+html.accessibility-high-contrast #main-header.scrolled-header .header-contact-btn *,
+html.accessibility-high-contrast #main-header.solid-subpage .header-contact-btn * {
+  color: #ffffff !important;
 }
 html.accessibility-high-contrast .header-contact-btn:hover {
-  background-color: #222222 !important;
-  opacity: 0.8 !important;
+  opacity: 0.85 !important;
 }
 
 /* Form Gönder Butonu (Kontrast Modunda Siyah Zemin, Beyaz Metin) */
@@ -1129,39 +1158,71 @@ html.accessibility-high-contrast .bg-paletteDustGrey {
   color: #000000 !important;
 }
 
-/* Akordeon Kartları - Kontrast Modunda Açık Kartlar Beyaz Zemin Siyah Metin, Aktif Kart Siyah Zemin Beyaz Metin */
+/* Akordeon Kartları - Kontrast Modunda Pasif Kartlar Beyaz Zemin Siyah Metin, Aktif Kart Siyah Zemin Beyaz Metin */
 html.accessibility-high-contrast .accordion-card {
   border: 1px solid #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.bg-paletteRichBlack) {
+html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) {
   --hc-bg: #ffffff !important;
   --hc-text: #000000 !important;
   background-color: #ffffff !important;
   border-color: #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.bg-paletteRichBlack) * {
+html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) * {
   --hc-text: #000000 !important;
   color: #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card:not(.bg-paletteRichBlack) .card-icon-btn {
+html.accessibility-high-contrast .accordion-card:not(.active-card):not(.bg-paletteRichBlack) .card-icon-btn {
   background-color: #000000 !important;
   color: #ffffff !important;
   border: 1px solid #000000 !important;
 }
-html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack {
+html.accessibility-high-contrast .accordion-card.active-card,
+html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack,
+html.accessibility-high-contrast .accordion-card[class*="0c0d0e"] {
   --hc-bg: #000000 !important;
   --hc-text: #ffffff !important;
   background-color: #000000 !important;
   border-color: #ffffff !important;
 }
-html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack * {
+html.accessibility-high-contrast .accordion-card.active-card *,
+html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack *,
+html.accessibility-high-contrast .accordion-card[class*="0c0d0e"] * {
   --hc-text: #ffffff !important;
   color: #ffffff !important;
 }
-html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack .card-icon-btn {
+html.accessibility-high-contrast .accordion-card.active-card .card-icon-btn,
+html.accessibility-high-contrast .accordion-card.bg-paletteRichBlack .card-icon-btn,
+html.accessibility-high-contrast .accordion-card[class*="0c0d0e"] .card-icon-btn {
   background-color: #ffffff !important;
   color: #000000 !important;
   border: 1px solid #ffffff !important;
+}
+
+/* Erişilebilirlik Yüksek Kontrast: Maturity Test 1-5 Ölçek Butonları */
+html.accessibility-high-contrast .scale-btn {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+html.accessibility-high-contrast .scale-btn *,
+html.accessibility-high-contrast .scale-btn .scale-num,
+html.accessibility-high-contrast .scale-btn .scale-text {
+  color: #ffffff !important;
+}
+html.accessibility-high-contrast .scale-btn:hover,
+html.accessibility-high-contrast .scale-btn.is-selected {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+html.accessibility-high-contrast .scale-btn:hover *,
+html.accessibility-high-contrast .scale-btn:hover .scale-num,
+html.accessibility-high-contrast .scale-btn:hover .scale-text,
+html.accessibility-high-contrast .scale-btn.is-selected *,
+html.accessibility-high-contrast .scale-btn.is-selected .scale-num,
+html.accessibility-high-contrast .scale-btn.is-selected .scale-text {
+  color: #000000 !important;
 }
 
 /* Erişilebilirlik Yüksek Kontrast: SSS / Details / Akordeon */
@@ -1406,11 +1467,18 @@ html.accessibility-high-contrast svg:not(#accessibility-widget svg) text {
   fill: var(--hc-text) !important;
 }
 
-/* Bağlantı ve Butonlarda Tint ile Hover */
-html.accessibility-high-contrast a:not(#accessibility-widget a):not(.header-brand):not(.hero-card-link):not(.hero-card a):not(.text-link-arrow):not(.no-underline):hover,
-html.accessibility-high-contrast button:not(#accessibility-widget button):hover {
+/* Bağlantı ve Butonlarda Tint ile Hover (Gerçek Butonlarda underline engellenir) */
+html.accessibility-high-contrast a:not(#accessibility-widget a):not(.header-brand):not(.hero-card-link):not(.hero-card a):not(.text-link-arrow):not(.no-underline):not(.btn-rect):not(.header-contact-btn):not(.pill-outline-btn):hover,
+html.accessibility-high-contrast button:not(#accessibility-widget button):not(.scale-btn):not(.btn-rect):not(.header-contact-btn):not(.pill-outline-btn):hover {
   opacity: 0.7 !important;
   text-decoration: underline !important;
+}
+html.accessibility-high-contrast a.btn-rect:hover,
+html.accessibility-high-contrast a.header-contact-btn:hover,
+html.accessibility-high-contrast a.pill-outline-btn:hover,
+html.accessibility-high-contrast button.btn-rect:hover,
+html.accessibility-high-contrast .scale-btn:hover {
+  text-decoration: none !important;
 }
 
 /* Erişilebilirlik Menüsü Paneli İzolasyonu (Siyah Zemin, Kenarlıksız) */

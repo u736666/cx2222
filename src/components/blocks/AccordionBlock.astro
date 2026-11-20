@@ -70,7 +70,7 @@ const subtitleStyle = resolveTextStyle(data, 'subtitle');
 
       <div class="col-span-12 lg:col-span-6 space-y-[2px]">
         {items.map((item: any, idx: number) => (
-          <div class={`accordion-card p-6 sm:p-8 cursor-pointer transition-colors ${idx === 0 ? 'active-card bg-[#0c0d0e] text-white' : 'bg-paletteDustGrey text-paletteRichBlack'}`} data-card={idx}>
+          <div class={`accordion-card p-8 cursor-pointer transition-colors ${idx === 0 ? 'active-card bg-[#0c0d0e] bg-paletteRichBlack text-white' : 'bg-paletteDustGrey text-paletteRichBlack'}`} data-card={idx}>
             <div class="flex items-center justify-between gap-4">
               <Heading 
                 as={item.headingTag || item.titleTag || 'h3'} 
@@ -125,7 +125,7 @@ const subtitleStyle = resolveTextStyle(data, 'subtitle');
         });
 
         if (!isCurrentActive) {
-          card.classList.add('active-card', 'bg-[#0c0d0e]', 'text-white');
+          card.classList.add('active-card', 'bg-[#0c0d0e]', 'bg-paletteRichBlack', 'text-white');
           card.classList.remove('bg-paletteDustGrey', 'text-paletteRichBlack');
           const title = card.querySelector('.card-title');
           if (title) {
