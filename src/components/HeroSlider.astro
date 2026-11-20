@@ -11,7 +11,7 @@ const brandInlineStyle = resolveTextStyle(s0, 'brand');
 const descInlineStyle = resolveTextStyle(s0, 'desc');
 ---
 
-<section id="hero" class="relative min-h-[100svh] sm:min-h-screen w-full flex flex-col justify-end overflow-hidden px-6 md:px-16 bg-paletteRichBlack pb-0">
+<section id="hero" class="relative min-h-[100svh] sm:min-h-screen w-full flex flex-col justify-end overflow-hidden px-4 sm:px-6 md:px-16 bg-paletteRichBlack pb-10 sm:pb-0">
   
   <div id="hero-bg-container" class="absolute inset-0 w-full h-full pointer-events-none z-0">
     {slides.map((s: any, idx: number) => (
@@ -37,7 +37,7 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
   <!-- HERO KUTUSU (#111111) -->
   <div class="relative z-10 max-w-custom mx-auto w-full mb-0 pb-0">
     <div class="grid-standard">
-      <div class="hero-card col-span-12 md:col-span-6 lg:col-span-5 bg-paletteRichBlack text-white rounded-none p-8 md:p-10 md:pb-12 space-y-6 cursor-pointer">
+      <div class="hero-card col-span-12 md:col-span-6 lg:col-span-5 bg-paletteRichBlack text-white rounded-none p-5 sm:p-8 md:p-10 md:pb-12 space-y-5 sm:space-y-6 cursor-pointer">
         <div class="space-y-2">
           <span id="hero-box-brand" class="typo-small font-semibold tracking-widest uppercase text-brandAccent block" style={brandInlineStyle || undefined} set:html={formatRich(slides[0]?.brand)}>
           </span>
@@ -47,24 +47,50 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
           </p>
         </div>
 
-        <div class="pt-4 flex flex-col items-start gap-4 md:flex-row-reverse md:items-center md:justify-between">
-          <div class="flex items-center space-x-1.5" id="hero-dots">
-            {slides.map((_: any, idx: number) => (
-              <button 
-                type="button"
-                class="py-2 cursor-pointer hero-dot-btn"
-                data-slide={idx}
-                aria-label={`Slayt ${idx + 1}`}
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-              >
-                <span class={`hero-dot-indicator block w-6 h-1 transition-all ${idx === 0 ? 'bg-white' : 'bg-white/25'}`}></span>
-              </button>
-            ))}
-          </div>
-
-          <a id="hero-box-btn" href={slides[0]?.link} class="hero-card-link hyphens-none w-max font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1">
+        <div class="pt-4 sm:pt-5 flex flex-row items-center justify-between gap-2 w-full">
+          <!-- Sol Taraf: Projeyi İnceleyin CTA Bağlantısı -->
+          <a id="hero-box-btn" href={slides[0]?.link} class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1 text-[13px] sm:text-[15px] whitespace-nowrap">
             <span id="hero-box-cta" set:html={formatRich(slides[0]?.cta)}></span>
           </a>
+
+          <!-- Sağ Taraf: < — — — — > Navigasyon Kontrolü -->
+          <div class="flex items-center gap-0.5 sm:gap-1.5 flex-shrink-0">
+            <button 
+              type="button" 
+              id="hero-prev-btn" 
+              class="p-1 text-white/80 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent"
+              aria-label="Önceki Slayt"
+            >
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <div class="flex items-center space-x-1" id="hero-dots">
+              {slides.map((_: any, idx: number) => (
+                <button 
+                  type="button"
+                  class="py-2 px-0.5 cursor-pointer hero-dot-btn"
+                  data-slide={idx}
+                  aria-label={`Slayt ${idx + 1}`}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  <span class={`hero-dot-indicator block w-2.5 sm:w-4 md:w-5 h-0.5 sm:h-1 transition-all ${idx === 0 ? 'bg-white' : 'bg-white/30'}`}></span>
+                </button>
+              ))}
+            </div>
+
+            <button 
+              type="button" 
+              id="hero-next-btn" 
+              class="p-1 text-white/80 hover:text-white transition-colors cursor-pointer flex items-center justify-center rounded-none border-0 shadow-none bg-transparent"
+              aria-label="Sonraki Slayt"
+            >
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -82,6 +108,8 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
     const heroBoxBtn = document.getElementById('hero-box-btn');
     const heroBoxCta = document.getElementById('hero-box-cta');
     const heroDots = document.querySelectorAll('#hero-dots button');
+    const heroPrevBtn = document.getElementById('hero-prev-btn');
+    const heroNextBtn = document.getElementById('hero-next-btn');
 
     const cMap = {
       brandAccent: 'var(--color-brand-accent)',
@@ -202,11 +230,28 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
     }
 
     heroDots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
         setHeroSlide(idx);
         startHeroSlider();
       });
     });
+
+    if (heroPrevBtn) {
+      heroPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroSlide(currentHeroSlide - 1);
+        startHeroSlider();
+      });
+    }
+
+    if (heroNextBtn) {
+      heroNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroSlide(currentHeroSlide + 1);
+        startHeroSlider();
+      });
+    }
 
     startHeroSlider();
   });
