@@ -35,7 +35,7 @@
       }
     },
     {
-      "id": "contact-form",
+      "id": "contact-form-block",
       "type": "contactForm",
       "visible": true,
       "data": {},

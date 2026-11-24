@@ -119,7 +119,7 @@ const scaleLabels = [
                 Kurumsal AI & CX Olgunluk Raporunuz Hazır
               </h3>
               <p class="typo-body text-white/80 font-light pt-1">
-                6 soruluk stratejik teşhisiniz tamamlandı. Kurumunuza özel seviye teşhisi, güçlü yönler, kör noktalar ve ilk 3 aksiyon planını içeren detaylı analiz raporunu iletmemiz için lütfen kurumsal e-posta adresinizi giriniz.
+                6 soruluk stratejik teşhisiniz tamamlandı. Kurumunuzun CX-AI olgunluğunu gösteren analizi iletmemiz için lütfen kurumsal e-posta adresinizi giriniz.
               </p>
             </div>
             
@@ -195,7 +195,7 @@ const scaleLabels = [
             Teşhis Raporunuz E-Posta Adresinize İletiliyor
           </h3>
           <p class="typo-body text-white/80 font-light max-w-lg mx-auto">
-            Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi, sektör kıyaslaması ve ilk 3 aksiyon önerisini içeren kapsamlı teşhis raporu <strong id="success-email-display" class="font-semibold text-white"></strong> adresine hazırlanarak iletilmektedir.
+            Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi <strong id="success-email-display" class="font-semibold text-white"></strong> adresine hazırlanarak iletilmektedir.
           </p>
 
           <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
@@ -372,21 +372,39 @@ const scaleLabels = [
       const sorted = [...results].sort((a, b) => a.maxScore - b.maxScore);
       const tier = sorted.find((r) => totalScore <= r.maxScore) || sorted[sorted.length - 1];
 
+      const leadData = {
+        formType: 'maturity-test',
+        email,
+        name,
+        company,
+        score: totalScore,
+        tierTitle: tier ? tier.title : '',
+        answers: userAnswers,
+        recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
+        date: new Date().toISOString()
+      };
+
       try {
         const savedLeads = JSON.parse(localStorage.getItem('cx_maturity_leads') || '[]');
-        savedLeads.push({
-          email,
-          name,
-          company,
-          score: totalScore,
-          tierTitle: tier ? tier.title : '',
-          answers: userAnswers,
-          recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
-          date: new Date().toISOString()
-        });
+        savedLeads.push(leadData);
         localStorage.setItem('cx_maturity_leads', JSON.stringify(savedLeads));
       } catch (err) {
         // ignore storage error
+      }
+
+      try {
+        fetch('/api/send-mail.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(leadData)
+        }).catch((err) => {
+          console.warn('Mail send failed:', err);
+        });
+      } catch (err) {
+        // non-blocking
       }
 
       if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');

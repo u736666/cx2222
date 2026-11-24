@@ -10,7 +10,7 @@ interface Props {
 
 const { id, data = {}, style = {} } = Astro.props;
 const styles = computeBlockStyles(style);
-const sectionId = id || styles.sectionId || 'contact-form-block';
+const sectionId = (id && id !== 'contact-form') ? id : (styles.sectionId || 'contact-form-block');
 const isIletisim = Astro.url.pathname === '/iletisim' || Astro.url.pathname === '/iletisim/';
 const headingTag = data.headingTag || (isIletisim ? 'h1' : 'h2');
 ---

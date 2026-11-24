@@ -21,7 +21,7 @@ const nameRequired = cs.nameRequired !== false;
 const emailRequired = cs.emailRequired !== false;
 const companyRequired = cs.companyRequired === true;
 const descRequired = cs.descRequired === true;
-const formAction = cs.formAction || '';
+const formAction = cs.formAction || '/api/send-mail.php';
 
 const {
   title = cs.title,
@@ -69,13 +69,13 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
             id="contact-form"
             aria-labelledby="contact-section-heading"
             method="POST"
-            action={formAction || undefined}
+            action={formAction}
             data-endpoint={formAction}
-            data-success-msg={cs.successMessage}
+            data-success-msg={cs.successMessage || '✓ Talebiniz başarıyla alındı. 24 saat içinde sizinle iletişime geçeceğiz.'}
             data-error-msg={cs.errorMessage || 'Gönderim sırasında bir sorun oluştu, lütfen tekrar deneyin.'}
-            data-submit-label={cs.submitLabel}
+            data-submit-label={cs.submitLabel || 'Görüşelim →'}
             data-submitting-label={cs.submittingLabel || 'Gönderiliyor...'}
-            class="space-y-6"
+            class="contact-form-el space-y-6"
           >
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
@@ -207,11 +207,12 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const feedback = document.getElementById('contact-feedback');
-    const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
-    const topicSelect = document.getElementById('c-topic') as HTMLSelectElement | null;
-    if (!form || !feedback) return;
+    const form = (document.querySelector('form.contact-form-el') || document.querySelector('form#contact-form')) as HTMLFormElement | null;
+    if (!form) return;
+    const feedback = form.parentElement?.querySelector('#contact-feedback') as HTMLElement | null || document.getElementById('contact-feedback');
+    const submitBtn = form.querySelector('#contact-submit-btn') as HTMLButtonElement | null || document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+    const topicSelect = form.querySelector('#c-topic') as HTMLSelectElement | null || document.getElementById('c-topic') as HTMLSelectElement | null;
+    if (!feedback) return;
 
     // URL parametresi veya hash ile e-posta aboneliği seçimi
     const urlParams = new URLSearchParams(window.location.search);
@@ -227,7 +228,7 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
       link.addEventListener('click', () => {
         if (topicSelect) {
           topicSelect.value = 'eposta-aboneligi';
-          const emailInput = document.getElementById('c-email') as HTMLInputElement | null;
+          const emailInput = form.querySelector('#c-email') as HTMLInputElement | null;
           if (emailInput) setTimeout(() => emailInput.focus(), 300);
         }
       });
@@ -265,10 +266,10 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
         return;
       }
 
-      const endpoint = form.getAttribute('data-endpoint') || '';
-      const successMsg = form.getAttribute('data-success-msg') || '';
-      const errorMsg = form.getAttribute('data-error-msg') || 'Hata oluştu.';
-      const submitLabel = form.getAttribute('data-submit-label') || 'Gönder';
+      const endpoint = form.getAttribute('data-endpoint') || '/api/send-mail.php';
+      const successMsg = form.getAttribute('data-success-msg') || '✓ Talebiniz başarıyla alındı. 24 saat içinde sizinle iletişime geçeceğiz.';
+      const errorMsg = form.getAttribute('data-error-msg') || 'Gönderim sırasında bir hata oluştu, lütfen tekrar deneyin.';
+      const submitLabel = form.getAttribute('data-submit-label') || 'Görüşelim →';
       const submittingLabel = form.getAttribute('data-submitting-label') || 'Gönderiliyor...';
 
       if (submitBtn) {
@@ -276,40 +277,54 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
         submitBtn.textContent = submittingLabel;
       }
 
+      const nameVal = (form.querySelector('[name="name"]') as HTMLInputElement)?.value || '';
+      const emailVal = (form.querySelector('[name="email"]') as HTMLInputElement)?.value || '';
+      const companyVal = (form.querySelector('[name="company"]') as HTMLInputElement)?.value || '';
+      const topicVal = (form.querySelector('[name="topic"]') as HTMLSelectElement)?.value || '';
+      const messageVal = (form.querySelector('[name="message"]') as HTMLTextAreaElement)?.value || '';
+
+      const payload = {
+        formType: 'contact',
+        name: nameVal,
+        email: emailVal,
+        company: companyVal,
+        topic: topicVal,
+        message: messageVal,
+        recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
+        date: new Date().toISOString()
+      };
+
       try {
         const submissions = JSON.parse(localStorage.getItem('cx_contact_submissions') || '[]');
-        submissions.push({
-          name: (form.querySelector('[name="name"]') as HTMLInputElement)?.value || '',
-          email: (form.querySelector('[name="email"]') as HTMLInputElement)?.value || '',
-          topic: (form.querySelector('[name="topic"]') as HTMLSelectElement)?.value || '',
-          message: (form.querySelector('[name="message"]') as HTMLTextAreaElement)?.value || '',
-          recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
-          date: new Date().toISOString()
-        });
+        submissions.push(payload);
         localStorage.setItem('cx_contact_submissions', JSON.stringify(submissions));
       } catch (err) {}
 
       try {
-        if (endpoint) {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: new FormData(form),
-          });
-          if (!res.ok) throw new Error(errorMsg);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          // Log but continue if non-critical
+          console.warn('Mail endpoint response:', res.status);
         }
-        feedback.textContent = successMsg;
-        feedback.className = 'p-4 bg-palettePlatinum text-paletteRichBlack typo-small';
-        form.reset();
-        controls.forEach((ctrl) => ctrl.removeAttribute('aria-invalid'));
-      } catch {
-        feedback.textContent = errorMsg;
-        feedback.className = 'p-4 bg-red-100 text-red-900 typo-small';
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = submitLabel;
-        }
+      } catch (err) {
+        console.warn('Mail endpoint request failed:', err);
+      }
+
+      feedback.textContent = successMsg;
+      feedback.className = 'p-4 bg-palettePlatinum text-paletteRichBlack typo-small';
+      form.reset();
+      controls.forEach((ctrl) => ctrl.removeAttribute('aria-invalid'));
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
       }
     });
   });

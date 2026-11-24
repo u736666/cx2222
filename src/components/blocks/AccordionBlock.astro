@@ -70,8 +70,8 @@ const subtitleStyle = resolveTextStyle(data, 'subtitle');
 
       <div class="col-span-12 lg:col-span-6 space-y-[2px]">
         {items.map((item: any, idx: number) => (
-          <div class={`accordion-card p-8 cursor-pointer transition-colors ${idx === 0 ? 'active-card bg-[#0c0d0e] bg-paletteRichBlack text-white' : 'bg-paletteDustGrey text-paletteRichBlack'}`} data-card={idx}>
-            <div class="flex items-center justify-between gap-4">
+          <div class={`accordion-card p-6 md:p-8 cursor-pointer select-none transition-colors ${idx === 0 ? 'active-card bg-[#0c0d0e] bg-paletteRichBlack text-white' : 'bg-paletteDustGrey text-paletteRichBlack'}`} data-card={idx}>
+            <div class="flex items-center justify-between gap-4 pointer-events-none">
               <Heading 
                 as={item.headingTag || item.titleTag || 'h3'} 
                 customSize={item.headingSize || item.titleSize} 
@@ -82,9 +82,9 @@ const subtitleStyle = resolveTextStyle(data, 'subtitle');
                 class={`card-title accordion-title-var min-w-0 ${idx === 0 ? 'text-white' : 'text-paletteRichBlack'}`} 
                 customStyle={resolveTextStyle(item, 'title')}
               />
-              <button type="button" class={`card-icon-btn w-9 h-9 flex-shrink-0 flex items-center justify-center text-base ${idx === 0 ? 'bg-white/10 text-white' : 'bg-paletteRichBlack/10 text-paletteRichBlack'}`}>
+              <span class={`card-icon-btn w-9 h-9 flex-shrink-0 flex items-center justify-center text-base ${idx === 0 ? 'bg-white/10 text-white' : 'bg-paletteRichBlack/10 text-paletteRichBlack'}`}>
                 {idx === 0 ? '−' : '+'}
-              </button>
+              </span>
             </div>
             <div class={`card-content mt-4 pt-4 space-y-3 ${idx === 0 ? 'block text-white/80' : 'hidden text-paletteRichBlack/90'}`}>
               <p class="typo-body font-light" style={resolveTextStyle(item, 'body') || resolveTextStyle(item, 'desc') || undefined} set:html={formatRich(item.body || item.desc)}></p>

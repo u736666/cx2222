@@ -416,6 +416,21 @@ body.overflow-hidden #accessibility-widget,
 
 .accordion-card {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+details.faq-item {
+  width: 100%;
+  touch-action: manipulation;
+}
+
+details.faq-item > summary {
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
 
 .hero-bg-img {
