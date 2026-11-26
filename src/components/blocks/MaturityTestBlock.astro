@@ -24,7 +24,7 @@ const scaleLabels = [
 ];
 ---
 
-<section id={sectionId} class={`section-pad-150 bg-siteBg text-paletteRichBlack px-6 md:px-16 ${styles.sectionClasses}`} style={styles.inlineStyleString}>
+<section id={sectionId} class={`bg-siteBg text-paletteRichBlack px-4 sm:px-6 md:px-16 pt-6 md:pt-0 pb-20 md:pb-32 ${styles.sectionClasses}`} style={styles.inlineStyleString}>
   <div class="max-w-4xl mx-auto">
     
     <!-- Step Counter (Yüzde ibaresi kaldırıldı) -->
@@ -41,7 +41,7 @@ const scaleLabels = [
       </div>
 
       <!-- Sharp Rectangular Quiz Card: DARK BG, NO BORDER -->
-      <div id="quiz-container" class="bg-paletteRichBlack text-white p-8 md:p-14 min-h-[440px] flex flex-col justify-between border-0 rounded-none shadow-none">
+      <div id="quiz-container" class="bg-paletteRichBlack text-white p-5 sm:p-8 md:p-14 min-h-[440px] flex flex-col justify-between border-0 rounded-none shadow-none">
         
         <!-- Soru Bloğu -->
         <div id="question-block">
@@ -68,45 +68,34 @@ const scaleLabels = [
             set:html={questions[0]?.title}
           ></div>
 
-          <!-- 5'li Skala (Kutuların içinde sadece rakamlar, emojiler kalktı) -->
-          <div class="mt-8 pt-2">
-            <!-- Mobilde 1. kutunun hemen üstünde "Kesinlikle Katılmıyorum" -->
-            <div class="block md:hidden typo-small font-medium text-white/75 mb-2.5 text-left">
-              Kesinlikle Katılmıyorum
-            </div>
-
-            <!-- 1-5 Ölçek Butonları (Mobilde Alt Alta, Desktopta 5 Sütun Grid - Kutuların içinde sadece rakamlar) -->
-            <div id="scale-grid" class="grid grid-cols-1 md:grid-cols-5 gap-2.5 sm:gap-3.5">
+          <!-- 5'li Dikey Kapsül Skala (Kutuların içinde sadece rakamlar, border yok) -->
+          <div class="mt-8 pt-2 max-w-2xl mx-auto">
+            <!-- 1-5 Ölçek Kapsül Butonları: Mobilde ve Desktopta Yan Yana 5 Sütun Grid -->
+            <div id="scale-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5 md:gap-4 justify-items-center items-center">
               {[1, 2, 3, 4, 5].map((val) => (
                 <button
                   type="button"
                   data-points={val}
-                  class="scale-btn group relative flex items-center justify-center py-4 md:py-6 px-3 bg-brandAccent hover:bg-brandAccentHover text-black transition-colors duration-150 cursor-pointer rounded-none border-0 shadow-none text-center"
+                  class="scale-btn w-full aspect-[1/2.2] sm:aspect-[1/2] max-w-[58px] sm:max-w-[85px] md:max-w-[105px] bg-brandAccent text-black flex items-center justify-center cursor-pointer rounded-full border-0 shadow-none text-center outline-none ring-0 focus:outline-none focus:ring-0"
                   aria-label={`${val} puan`}
                 >
-                  <span class="scale-num text-3xl sm:text-4xl md:text-5xl font-light transition-colors duration-150 text-center leading-none">{val}</span>
+                  <span class="scale-num text-2xl sm:text-3xl md:text-5xl font-normal transition-colors duration-150 text-center leading-none">{val}</span>
                 </button>
               ))}
             </div>
 
-            <!-- Mobilde 5. kutunun hemen altında "Kesinlikle Katılıyorum" -->
-            <div class="block md:hidden typo-small font-medium text-white/75 mt-2.5 text-right">
-              Kesinlikle Katılıyorum
-            </div>
-
-            <!-- Desktopta 1. kutunun altında "Kesinlikle Katılmıyorum", 5. kutunun altında "Kesinlikle Katılıyorum" (Emojiler kalktı) -->
-            <div class="hidden md:grid grid-cols-5 gap-3.5 mt-3.5 text-xs lg:text-sm font-normal text-white/80">
-              <div class="text-center">
-                Kesinlikle Katılmıyorum
+            <!-- Alt İfadeler: 1'in altında "Kesinlikle Katılmıyorum", 5'in altında "Kesinlikle Katılıyorum" (Hem Mobil Hem Desktop) -->
+            <div class="grid grid-cols-5 gap-2 sm:gap-3.5 md:gap-4 mt-3.5 sm:mt-4 text-[11px] sm:text-xs md:text-sm font-normal text-white/80 leading-snug">
+              <div class="text-left sm:text-center">
+                Kesinlikle<br class="sm:hidden" /> Katılmıyorum
               </div>
               <div></div>
               <div></div>
               <div></div>
-              <div class="text-center">
-                Kesinlikle Katılıyorum
+              <div class="text-right sm:text-center">
+                Kesinlikle<br class="sm:hidden" /> Katılıyorum
               </div>
             </div>
-
           </div>
         </div>
 
@@ -273,9 +262,9 @@ const scaleLabels = [
       buttons.forEach((b) => {
         const val = parseInt(b.getAttribute('data-points') || '0', 10);
         if (userAnswers[idx] === val) {
-          b.classList.add('ring-4', 'ring-white', 'is-selected');
+          b.classList.add('is-selected');
         } else {
-          b.classList.remove('ring-4', 'ring-white', 'is-selected');
+          b.classList.remove('is-selected');
         }
       });
     }
@@ -289,9 +278,9 @@ const scaleLabels = [
       buttons.forEach((b) => {
         const bVal = parseInt(b.getAttribute('data-points') || '0', 10);
         if (bVal === val) {
-          b.classList.add('ring-4', 'ring-white', 'is-selected');
+          b.classList.add('is-selected');
         } else {
-          b.classList.remove('ring-4', 'ring-white', 'is-selected');
+          b.classList.remove('is-selected');
         }
       });
     }
@@ -454,26 +443,51 @@ const scaleLabels = [
 </script>
 
 <style>
-  html:not(.accessibility-high-contrast) .scale-btn,
-  html:not(.accessibility-high-contrast) .scale-btn *,
-  html:not(.accessibility-high-contrast) .scale-btn .scale-num,
-  html:not(.accessibility-high-contrast) .scale-btn .scale-text {
-    color: #000000 !important;
+  .scale-btn {
+    border-radius: 9999px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #EE7964 !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  /* Hover durumunda (sadece fare destekleyen ekranlarda) kutu içeriği beyaz */
+  .scale-btn,
+  .scale-btn *,
+  .scale-btn .scale-num {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
   @media (hover: hover) {
+    .scale-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      background-color: #e56b54 !important;
+    }
     html:not(.accessibility-high-contrast) .scale-btn:hover,
     html:not(.accessibility-high-contrast) .scale-btn:hover *,
-    html:not(.accessibility-high-contrast) .scale-btn:hover .scale-num,
-    html:not(.accessibility-high-contrast) .scale-btn:hover .scale-text {
+    html:not(.accessibility-high-contrast) .scale-btn:hover .scale-num {
       color: #ffffff !important;
     }
   }
-  /* Seçili durum */
+  .scale-btn:active {
+    transform: translateY(1px);
+  }
+  html:not(.accessibility-high-contrast) .scale-btn,
+  html:not(.accessibility-high-contrast) .scale-btn *,
+  html:not(.accessibility-high-contrast) .scale-btn .scale-num {
+    color: #18191B !important;
+  }
+  /* Seçili durum: Koyu mercan, beyaz rakam, border / outline YOK */
+  .scale-btn.is-selected {
+    background-color: #D46450 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
   html:not(.accessibility-high-contrast) .scale-btn.is-selected,
   html:not(.accessibility-high-contrast) .scale-btn.is-selected *,
-  html:not(.accessibility-high-contrast) .scale-btn.is-selected .scale-num,
-  html:not(.accessibility-high-contrast) .scale-btn.is-selected .scale-text {
+  html:not(.accessibility-high-contrast) .scale-btn.is-selected .scale-num {
     color: #ffffff !important;
   }
 </style>
