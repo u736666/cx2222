@@ -372,7 +372,7 @@ const scaleLabels = [
       const sorted = [...results].sort((a, b) => a.maxScore - b.maxScore);
       const tier = sorted.find((r) => totalScore <= r.maxScore) || sorted[sorted.length - 1];
 
-      const scaleLabelMap: Record<number, string> = {
+      const scaleLabelMap = {
         1: 'Kesinlikle Katılmıyorum',
         2: 'Kısmen Katılmıyorum',
         3: 'Çoğunlukla Katılıyorum',
@@ -380,7 +380,7 @@ const scaleLabels = [
         5: 'Kesinlikle Katılıyorum'
       };
 
-      const detailedAnswers = questions.map((q: any, idx: number) => {
+      const detailedAnswers = questions.map((q, idx) => {
         const pts = userAnswers[idx] || 0;
         return {
           questionNumber: idx + 1,
