@@ -68,42 +68,42 @@ const scaleLabels = [
             set:html={questions[0]?.title}
           ></div>
 
-          <!-- 5'li Skala (İç Kutu Yok, Rakamlar Büyük & Light Weight, Kutu İçi Siyah Yazı, Normal Paragraf Boyu Açıklama) -->
+          <!-- 5'li Skala (Kutuların içinde sadece rakamlar, emojiler kalktı) -->
           <div class="mt-8 pt-2">
-            <!-- 1-5 Ölçek Butonları (Mobilde Alt Alta, Desktopta 5 Sütun Grid) -->
+            <!-- Mobilde 1. kutunun hemen üstünde "Kesinlikle Katılmıyorum" -->
+            <div class="block md:hidden typo-small font-medium text-white/75 mb-2.5 text-left">
+              Kesinlikle Katılmıyorum
+            </div>
+
+            <!-- 1-5 Ölçek Butonları (Mobilde Alt Alta, Desktopta 5 Sütun Grid - Kutuların içinde sadece rakamlar) -->
             <div id="scale-grid" class="grid grid-cols-1 md:grid-cols-5 gap-2.5 sm:gap-3.5">
-              {[1, 2, 3, 4, 5].map((val, idx) => (
+              {[1, 2, 3, 4, 5].map((val) => (
                 <button
                   type="button"
                   data-points={val}
-                  class="scale-btn group relative flex flex-row md:flex-col items-center justify-start md:justify-center p-3.5 sm:py-5 px-4 sm:px-2 gap-3.5 md:gap-0 bg-brandAccent hover:bg-brandAccentHover text-black transition-colors duration-150 cursor-pointer rounded-none border-0 shadow-none text-left md:text-center"
+                  class="scale-btn group relative flex items-center justify-center py-4 md:py-6 px-3 bg-brandAccent hover:bg-brandAccentHover text-black transition-colors duration-150 cursor-pointer rounded-none border-0 shadow-none text-center"
+                  aria-label={`${val} puan`}
                 >
-                  <!-- Rakamlar büyük ama weight light, normalde siyah, hover'da beyaz (flicker yok) -->
-                  <span class="scale-num text-2xl sm:text-4xl md:text-5xl font-light md:mb-1.5 transition-colors duration-150 w-7 md:w-auto flex-shrink-0 text-center">{val}</span>
-                  <!-- Rakam hariç yazılar normal paragraf boyu, normalde siyah, hover'da beyaz -->
-                  <span class="scale-text block text-sm sm:text-sm md:text-base font-normal leading-snug transition-colors duration-150 flex-1 md:flex-initial">
-                    {scaleLabels[idx]}
-                  </span>
+                  <span class="scale-num text-3xl sm:text-4xl md:text-5xl font-light transition-colors duration-150 text-center leading-none">{val}</span>
                 </button>
               ))}
             </div>
 
-            <!-- Alttaki Emojiler (Mobilde Gizli, Desktopta Kutu 1 ve 5 Altında Hizalı) -->
-            <div class="hidden md:grid grid-cols-5 gap-3.5 mt-5">
-              <div class="flex justify-center items-center">
-                <!-- Nötr İfade (Kutu 1'in Altında) -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="#ffffff" viewBox="0 0 256 256" class="text-white" style="color: #ffffff !important; fill: #ffffff !important;" aria-label="Nötr / Katılmıyorum İfade">
-                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm72,72H92a8,8,0,0,1,0-16h72a8,8,0,0,1,0,16Zm12-60a12,12,0,1,1,12-12A12,12,0,0,1,176,108Z"></path>
-                </svg>
+            <!-- Mobilde 5. kutunun hemen altında "Kesinlikle Katılıyorum" -->
+            <div class="block md:hidden typo-small font-medium text-white/75 mt-2.5 text-right">
+              Kesinlikle Katılıyorum
+            </div>
+
+            <!-- Desktopta 1. kutunun altında "Kesinlikle Katılmıyorum", 5. kutunun altında "Kesinlikle Katılıyorum" (Emojiler kalktı) -->
+            <div class="hidden md:grid grid-cols-5 gap-3.5 mt-3.5 text-xs lg:text-sm font-normal text-white/80">
+              <div class="text-center">
+                Kesinlikle Katılmıyorum
               </div>
               <div></div>
               <div></div>
               <div></div>
-              <div class="flex justify-center items-center">
-                <!-- Mutlu İfade (Kutu 5'in Altında) -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="#ffffff" viewBox="0 0 256 256" class="text-white" style="color: #ffffff !important; fill: #ffffff !important;" aria-label="Mutlu / Katılıyorum İfade">
-                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm84,72a44,44,0,0,1-76,0,8,8,0,0,1,13.86-8,28,28,0,0,0,48.28,0,8,8,0,1,1,13.86,8Zm-12-60a12,12,0,1,1,12-12A12,12,0,0,1,164,108Z"></path>
-                </svg>
+              <div class="text-center">
+                Kesinlikle Katılıyorum
               </div>
             </div>
 
@@ -372,6 +372,25 @@ const scaleLabels = [
       const sorted = [...results].sort((a, b) => a.maxScore - b.maxScore);
       const tier = sorted.find((r) => totalScore <= r.maxScore) || sorted[sorted.length - 1];
 
+      const scaleLabelMap: Record<number, string> = {
+        1: 'Kesinlikle Katılmıyorum',
+        2: 'Kısmen Katılmıyorum',
+        3: 'Çoğunlukla Katılıyorum',
+        4: 'Katılıyorum',
+        5: 'Kesinlikle Katılıyorum'
+      };
+
+      const detailedAnswers = questions.map((q: any, idx: number) => {
+        const pts = userAnswers[idx] || 0;
+        return {
+          questionNumber: idx + 1,
+          category: q.category || '',
+          title: q.title || '',
+          points: pts,
+          label: scaleLabelMap[pts] || `${pts} Puan`
+        };
+      });
+
       const leadData = {
         formType: 'maturity-test',
         email,
@@ -380,7 +399,8 @@ const scaleLabels = [
         score: totalScore,
         tierTitle: tier ? tier.title : '',
         answers: userAnswers,
-        recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com'],
+        detailedAnswers,
+        recipients: ['ekinsacilik@cxfolks.com', 'gokhankaya@cxfolks.com', 'ugurkoseoglu@gmail.com'],
         date: new Date().toISOString()
       };
 

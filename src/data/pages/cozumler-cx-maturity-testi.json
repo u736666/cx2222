@@ -47,7 +47,7 @@
       "data": {
         "questions": [
           {
-            "category": "AI ile kişiselleştirilmiş müşteri deneyimi",
+            "category": "AI ile kişiselleştirilmiş müşteri deneyimi (Strateji)",
             "title": "Şirketimiz, yapay zekayı müşteri deneyimini geliştirmek ve sunulan hizmeti farklılaştırmak için stratejik bir araç olarak değerlendirmektedir.",
             "options": [
               {
@@ -73,7 +73,7 @@
             ]
           },
           {
-            "category": "AI ile kişiselleştirilmiş müşteri deneyimi",
+            "category": "AI ile kişiselleştirilmiş müşteri deneyimi (Analiz)",
             "title": "Müşteri verilerini yapay zeka ile analiz ederek, müşterilerimize ihtiyaçlarına özel tasarlandığını hissettikleri, kişiselleştirilmiş bir deneyim sunuyoruz.",
             "options": [
               {
@@ -99,7 +99,7 @@
             ]
           },
           {
-            "category": "LLM kullanımı",
+            "category": "LLM kullanımı (Kanal otomasyonları & doğal diyalog)",
             "title": "Müşterilerimizin temas ettiği kanal otomasyonlarında, LLM (Gelişmiş Dil Modelleri - insan benzeri metinler üretebilen yapay zeka) teknolojileri ile doğal bir diyalog ve çözüm odaklı deneyim sunulmaktadır.",
             "options": [
               {
@@ -125,7 +125,7 @@
             ]
           },
           {
-            "category": "Agentic AI kullanımı",
+            "category": "Agentic AI kullanımı (Otonom süreç ajanları)",
             "title": "Müşteri taleplerini karşılamak amacıyla, birimler arası operasyonel süreçlerde kendi başına işlem yürütebilen yapay zeka (Agentic AI) uygulamaları kullanılmaktadır.",
             "options": [
               {
@@ -151,7 +151,7 @@
             ]
           },
           {
-            "category": "AI İçgörü kullanımı",
+            "category": "AI İçgörü kullanımı (Süreç iyileştirme)",
             "title": "Müşterilerimizin paylaştığı verileri ve geri bildirimleri yapay zeka (AI) ile analiz ederek, elde ettiğimiz içgörüleri iş süreçlerimizi iyileştirmek için kullanıyoruz.",
             "options": [
               {
@@ -177,7 +177,7 @@
             ]
           },
           {
-            "category": "AI Kurum kültürü",
+            "category": "AI Kurum kültürü (Çalışan bilinci & yaygınlık)",
             "title": "Kurum kültürümüzde yapay zeka araçlarını müşteri yararına kullanma bilinci yaygındır ve çalışanlarımız bu teknolojilerden deneyimi iyileştirmek için yararlanmaktadır.",
             "options": [
               {
