@@ -178,7 +178,7 @@ const scaleLabels = [
             ✓
           </div>
           <p class="text-lg sm:text-2xl font-light text-white tracking-tight max-w-xl mx-auto leading-relaxed">
-            Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi <strong id="success-email-display" class="font-normal text-white"></strong> adresine hazırlanarak iletilmektedir.
+            Yanıtlarınız doğrultusunda kurumunuza özel AI & CX olgunluk seviyesi analizi <strong class="font-normal text-white">gokhankaya@dbxservice.com</strong> adresine hazırlanarak iletilmektedir.
           </p>
 
           <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
@@ -413,7 +413,6 @@ const scaleLabels = [
       if (leadCaptureBlock) leadCaptureBlock.classList.add('hidden');
       if (questionBlock) questionBlock.classList.add('hidden');
       if (successBlock) {
-        if (successEmailDisplay) successEmailDisplay.textContent = email;
         successBlock.classList.remove('hidden');
       }
     });
