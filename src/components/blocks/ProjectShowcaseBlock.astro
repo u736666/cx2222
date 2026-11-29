@@ -52,10 +52,10 @@ const descStyle = resolveTextStyle(data, 'desc');
     <div class="relative space-y-10 lg:space-y-24">
       {projects.map((proj: any, idx: number) => {
         const st = getSurfaceStyle(proj.listStyle);
-        const stackNum = Math.min(idx + 1, 3);
+        const stackNum = Math.min(idx + 1, 5);
         const validBullets = Array.isArray(proj.bullets) ? proj.bullets.filter((b: string) => b && String(b).trim() !== '') : [];
         return (
-          <div class={`stack-card stack-card-${stackNum} ${st.section} rounded-none overflow-hidden group cursor-pointer transition-all`}>
+          <div class={`stack-card stack-card-${stackNum} ${st.section} rounded-none overflow-hidden group cursor-pointer`}>
             <!-- Full card clickable overlay link (both image and background) -->
             <a href={`/projeler/${proj.slug}`} class="absolute inset-0 z-10" aria-label={`${proj.client} - ${proj.title}`}></a>
 

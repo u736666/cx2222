@@ -387,24 +387,41 @@ function isExactPage(href: string) {
       }
     }, { passive: true });
 
-    // Hero scroll transition
+    // Hero scroll transition with hysteresis buffer to prevent flickering
     const heroSec = document.getElementById('hero');
+    let isHeaderScrolled = false;
+
     function handleHeaderScroll() {
       if (!header) return;
       if (header.classList.contains('mobile-menu-open')) return;
       if (header.classList.contains('solid-subpage')) return;
 
       const heroHeight = heroSec ? heroSec.offsetHeight : window.innerHeight;
-      const scrollThreshold = heroHeight * 0.30;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
 
-      if (window.scrollY > scrollThreshold) {
+      // Hysteresis deadband: prevents chattering/flicker when crossing threshold
+      const activateThreshold = heroHeight * 0.35;
+      const deactivateThreshold = heroHeight * 0.20;
+
+      if (!isHeaderScrolled && scrollY > activateThreshold) {
+        isHeaderScrolled = true;
         header.classList.add('scrolled-header');
-      } else {
+      } else if (isHeaderScrolled && (scrollY < deactivateThreshold || scrollY <= 10)) {
+        isHeaderScrolled = false;
         header.classList.remove('scrolled-header');
       }
     }
 
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+    if ((window as any).lenis) {
+      (window as any).lenis.on('scroll', handleHeaderScroll);
+    } else {
+      window.addEventListener('DOMContentLoaded', () => {
+        if ((window as any).lenis) {
+          (window as any).lenis.on('scroll', handleHeaderScroll);
+        }
+      });
+    }
     handleHeaderScroll();
 
     // Mobile Menu Toggle

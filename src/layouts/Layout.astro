@@ -400,9 +400,121 @@ const faviconSvg = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' v
 
     window.lenis = lenis;
 
-    // 2. Continuous requestAnimationFrame (rAF) loop
+    // 2. Continuous requestAnimationFrame (rAF) loop & Scroll Effects
+    let heroBg = null;
+    let tabParallaxes = [];
+    let stackCards = [];
+    let hasQueriedElements = false;
+
+    function cacheScrollElements() {
+      heroBg = document.getElementById('hero-bg-container');
+      tabParallaxes = Array.from(document.querySelectorAll('.tab-bg-parallax'));
+      stackCards = Array.from(document.querySelectorAll('.stack-card'));
+      hasQueriedElements = true;
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', cacheScrollElements);
+    } else {
+      cacheScrollElements();
+    }
+    window.addEventListener('resize', cacheScrollElements);
+
+    function updateScrollEffects() {
+      if (!hasQueriedElements) return;
+
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight || 800;
+
+      // A. Hero Parallax
+      if (heroBg) {
+        const heroH = heroBg.parentElement ? heroBg.parentElement.offsetHeight : 800;
+        if (scrollY <= heroH + 150) {
+          const heroY = scrollY * 0.35;
+          heroBg.style.transform = `translate3d(0, ${heroY.toFixed(1)}px, 0)`;
+        }
+      }
+
+      // B. Tab Section Parallax
+      if (tabParallaxes.length > 0) {
+        for (let i = 0; i < tabParallaxes.length; i++) {
+          const el = tabParallaxes[i];
+          const parent = el.closest('section') || el.parentElement;
+          if (parent) {
+            const rect = parent.getBoundingClientRect();
+            if (rect.top < vh && rect.bottom > 0) {
+              const progress = (vh - rect.top) / (vh + rect.height);
+              const tabY = (progress - 0.5) * 220;
+              el.style.transform = `translate3d(0, ${tabY.toFixed(1)}px, 0)`;
+            }
+          }
+        }
+      }
+
+      // C. Stacking Project Cards (shrink, show top header, drop brightness, restore on reverse scroll)
+      if (stackCards.length > 0) {
+        const isDesktop = window.innerWidth >= 1024;
+        if (!isDesktop) {
+          for (let i = 0; i < stackCards.length; i++) {
+            const c = stackCards[i];
+            if (c._hasStackEffect) {
+              c.style.transform = '';
+              c.style.filter = '';
+              c._hasStackEffect = false;
+            }
+          }
+        } else {
+          const n = stackCards.length;
+          const rects = [];
+          for (let i = 0; i < n; i++) {
+            rects.push(stackCards[i].getBoundingClientRect());
+          }
+
+          const overlaps = [];
+          for (let i = 0; i < n - 1; i++) {
+            const curr = rects[i];
+            const next = rects[i + 1];
+            const overlapDist = curr.bottom - next.top;
+            const p = Math.max(0, Math.min(1, overlapDist / (curr.height || 500)));
+            overlaps.push(p);
+          }
+
+          for (let i = 0; i < n; i++) {
+            let scaleFactor = 1.0;
+            let brightnessFactor = 1.0;
+
+            for (let j = i; j < n - 1; j++) {
+              const p = overlaps[j];
+              if (p > 0) {
+                const depth = j - i;
+                if (depth === 0) {
+                  scaleFactor -= p * 0.06;
+                  brightnessFactor -= p * 0.35;
+                } else if (depth === 1) {
+                  scaleFactor -= p * 0.04;
+                  brightnessFactor -= p * 0.20;
+                } else {
+                  scaleFactor -= p * 0.02;
+                  brightnessFactor -= p * 0.10;
+                }
+              }
+            }
+
+            scaleFactor = Math.max(0.85, scaleFactor);
+            brightnessFactor = Math.max(0.35, brightnessFactor);
+
+            const card = stackCards[i];
+            card.style.transform = `scale(${scaleFactor.toFixed(3)})`;
+            card.style.filter = `brightness(${brightnessFactor.toFixed(3)})`;
+            card._hasStackEffect = true;
+          }
+        }
+      }
+    }
+
     function raf(time) {
       lenis.raf(time);
+      updateScrollEffects();
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);

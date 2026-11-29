@@ -189,8 +189,15 @@ h6, .typo-h6 {
   width: 100%;
   z-index: 50;
   background-color: transparent;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   border: none !important;
+}
+
+#main-header .header-brand,
+#main-header .header-logo-img,
+#main-header .header-nav a.nav-link,
+#main-header .header-mobile-btn {
+  transition: color 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
 }
 
 #main-header.solid-subpage {
@@ -1646,7 +1653,8 @@ summary:focus-visible {
 /* Sticky Stacking Cards (cx8.html Projeler Bölümü — Yalnızca Masaüstünde Sticky) */
 .stack-card {
   position: relative;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center top !important;
+  will-change: transform, filter;
   border: none !important;
 }
 
@@ -1655,16 +1663,24 @@ summary:focus-visible {
     position: sticky !important;
   }
   .stack-card-1 {
-    top: 100px !important;
+    top: 90px !important;
     z-index: 10 !important;
   }
   .stack-card-2 {
-    top: 130px !important;
+    top: 140px !important;
     z-index: 20 !important;
   }
   .stack-card-3 {
-    top: 160px !important;
+    top: 190px !important;
     z-index: 30 !important;
+  }
+  .stack-card-4 {
+    top: 240px !important;
+    z-index: 40 !important;
+  }
+  .stack-card-5 {
+    top: 290px !important;
+    z-index: 50 !important;
   }
 }
 

@@ -30,8 +30,8 @@ const subtitleStyle = resolveTextStyle(data, 'subtitle');
 
 <section id={sectionId} class={`section-pad-150 relative w-full ${isDarkSection ? 'bg-paletteRichBlack' : 'bg-siteBg'} ${sectionTextClass} px-6 md:px-16 overflow-hidden ${styles.sectionClasses}`} style={sectionInlineStyle || undefined}>
   {data.bgImage && (
-    <div class="absolute inset-0 w-full h-full pointer-events-none z-0">
-      <img src={data.bgImage} alt={data.bgAlt || data.title} class="w-full h-full object-cover object-center opacity-5 filter grayscale" />
+    <div class="tab-bg-parallax absolute -top-[25%] inset-x-0 w-full h-[150%] pointer-events-none z-0 overflow-hidden will-change-transform">
+      <img src={data.bgImage} alt={data.bgAlt || data.title} class="w-full h-full object-cover object-center opacity-30 md:opacity-35 filter grayscale" />
     </div>
   )}
 
