@@ -407,6 +407,15 @@ function isExactPage(href: string) {
           handleHeaderScroll();
         }
       }
+      if (open) {
+        if (typeof (window as any).stopScroll === 'function') {
+          (window as any).stopScroll();
+        }
+      } else {
+        if (typeof (window as any).startScroll === 'function') {
+          (window as any).startScroll();
+        }
+      }
       document.body.classList.toggle('overflow-hidden', open);
       document.documentElement.classList.toggle('overflow-hidden', open);
       if (iconOpen) {

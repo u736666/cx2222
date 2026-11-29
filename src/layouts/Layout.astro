@@ -376,11 +376,149 @@ const faviconSvg = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' v
   <link rel="icon" type="image/svg+xml" href={faviconSvg} />
   <link rel="apple-touch-icon" href={faviconSvg} />
 
+  <!-- Lenis CDN Importmap & CSS -->
+  <script type="importmap">
+  { "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css" />
+
   <style is:inline set:html={themeVarsCss}></style>
 
   {allSchemas.map((s) => (
     <script type="application/ld+json" set:html={JSON.stringify(s)} />
   ))}
+
+  <!-- Smooth Scrolling Engine (Lenis) -->
+  <script is:inline type="module">
+    import Lenis from 'lenis';
+
+    // 1. Instantiate Lenis with { smoothWheel: true }
+    const lenis = new Lenis({
+      smoothWheel: true,
+      autoRaf: false
+    });
+
+    window.lenis = lenis;
+
+    // 2. Continuous requestAnimationFrame (rAF) loop
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // 3. Synchronized scroll-lock model (stopScroll() and startScroll())
+    let isScrollLocked = false;
+    let prevOverflow = '';
+    let prevHeight = '';
+
+    function stopScroll() {
+      if (isScrollLocked) return;
+      isScrollLocked = true;
+      lenis.stop();
+      prevOverflow = document.documentElement.style.overflow;
+      prevHeight = document.documentElement.style.height;
+      document.documentElement.style.overflow = 'hidden';
+      document.documentElement.style.height = '100%';
+    }
+
+    function startScroll() {
+      if (!isScrollLocked) return;
+      isScrollLocked = false;
+      lenis.start();
+      document.documentElement.style.overflow = prevOverflow || '';
+      document.documentElement.style.height = prevHeight || '';
+    }
+
+    window.stopScroll = stopScroll;
+    window.startScroll = startScroll;
+
+    // 4. Smooth Anchor Scrolling with coordinate calculation and temporary lock coordination
+    function getHeaderOffset() {
+      const header = document.querySelector('#main-header') || document.querySelector('header');
+      return header ? header.offsetHeight : 80;
+    }
+
+    function smoothScrollToTarget(targetEl, hash) {
+      if (!targetEl) return;
+
+      // Coordinate calculation
+      const headerOffset = getHeaderOffset();
+      const elementPosition = targetEl.getBoundingClientRect().top;
+      const targetY = elementPosition + window.scrollY - headerOffset;
+
+      // Temporary lock coordination:
+      // If scroll was currently locked (e.g. mobile drawer open), release lock before scrolling
+      if (isScrollLocked) {
+        startScroll();
+      }
+
+      // Smoothly scroll using coordinate with Lenis temporary lock
+      lenis.scrollTo(targetY, {
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lock: true, // Temporary lock coordination: locks user scroll input during smooth scroll
+        onComplete: () => {
+          if (hash && history.pushState) {
+            history.pushState(null, '', hash);
+          }
+        }
+      });
+    }
+
+    // Intercept anchor link clicks
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (!link) return;
+
+      const href = link.getAttribute('href');
+      if (!href) return;
+
+      let targetId = '';
+      if (href.startsWith('#') && href.length > 1) {
+        targetId = href.slice(1);
+      } else {
+        try {
+          const url = new URL(link.href, window.location.href);
+          if (url.pathname === window.location.pathname && url.hash && url.hash.length > 1) {
+            targetId = url.hash.slice(1);
+          }
+        } catch (_) {}
+      }
+
+      if (targetId) {
+        const targetEl = document.getElementById(targetId) || document.querySelector(`[name="${targetId}"]`);
+        if (targetEl) {
+          e.preventDefault();
+
+          // Coordinate with mobile menu if open
+          const mobileDrawer = document.getElementById('mobile-menu-drawer');
+          if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+              mobileBtn.click();
+            } else {
+              startScroll();
+            }
+          }
+
+          smoothScrollToTarget(targetEl, `#${targetId}`);
+        }
+      }
+    });
+
+    // Check for initial hash on load
+    if (window.location.hash && window.location.hash.length > 1) {
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          const targetEl = document.querySelector(window.location.hash);
+          if (targetEl) {
+            smoothScrollToTarget(targetEl, window.location.hash);
+          }
+        }, 150);
+      });
+    }
+  </script>
 </head>
 <body class="antialiased selection:bg-brandAccent selection:text-white">
   <Header isHome={isHome} />
