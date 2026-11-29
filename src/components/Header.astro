@@ -250,6 +250,8 @@ function isExactPage(href: string) {
     const panes = document.querySelectorAll('.mega-panel-pane');
     let hideTimeout: ReturnType<typeof setTimeout> | null = null;
     const HIDE_DELAY = 280; // ms tolerans süresi
+    let megaOpenedAt = 0;
+    let megaOpenedScrollY = 0;
 
     function cancelHide() {
       if (hideTimeout) {
@@ -288,6 +290,9 @@ function isExactPage(href: string) {
       const targetPane = document.getElementById(targetMegaId);
       if (!targetPane) return;
 
+      megaOpenedAt = Date.now();
+      megaOpenedScrollY = window.scrollY;
+
       // 1. Header ve Mega Wrapper zeminini tek seferde aç ve stabil tut
       if (header) header.classList.add('has-active-mega');
       if (megaWrapper) {
@@ -320,9 +325,9 @@ function isExactPage(href: string) {
       const megaId = trigger.getAttribute('data-mega');
       if (!megaId) return;
 
-      trigger.addEventListener('mouseenter', () => {
-        showMega(trigger, megaId);
-      });
+      const handleEnter = () => showMega(trigger, megaId);
+      trigger.addEventListener('mouseenter', handleEnter);
+      trigger.addEventListener('pointerenter', handleEnter);
     });
 
     // Mega menü içindeki linke tıklandığında hemen kapat
@@ -363,9 +368,21 @@ function isExactPage(href: string) {
       megaWrapper.addEventListener('mouseenter', handleMouseEnter);
     }
 
-    // Mega menü açıkken scroll yapıldığı anda derhal kapat (sayfa menünün altında kalmasın)
+    // Mega menü açıkken scroll yapıldığında kapatma yönetimi:
+    // Ataletli (inertial) kaydırma henüz durulurken veya kullanıcı fareyle menü üzerindeyken anında kapanmayı engelle
     window.addEventListener('scroll', () => {
-      if (megaWrapper && megaWrapper.classList.contains('is-open')) {
+      if (!megaWrapper || !megaWrapper.classList.contains('is-open')) return;
+
+      // Menü yeni açıldıysa (ilk 450ms) süregelen ataletli scroll frame'leri menüyü anında kapatmasın
+      if (Date.now() - megaOpenedAt < 450) return;
+
+      // Fare imleci header veya megaWrapper üzerindeyse menüyü kapatma
+      const isHoveringHeader = header ? header.matches(':hover') : false;
+      const isHoveringMega = megaWrapper ? megaWrapper.matches(':hover') : false;
+      if (isHoveringHeader || isHoveringMega) return;
+
+      // Kullanıcı sayfayı menü açıldıktan sonra belirgin şekilde kaydırdıysa kapat
+      if (Math.abs(window.scrollY - megaOpenedScrollY) > 30) {
         closeAllMega();
       }
     }, { passive: true });
