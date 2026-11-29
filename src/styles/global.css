@@ -188,28 +188,69 @@ h6, .typo-h6 {
   left: 0;
   width: 100%;
   z-index: 50;
-  background-color: transparent;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: transparent !important;
   border: none !important;
+  --header-text-color: #ffffff;
+}
+
+/* Donanım hızlandırmalı zemin katmanı (opacity cross-fade ile sıfır kırpışma) */
+#main-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-site-bg);
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#main-header.scrolled-header::before,
+#main-header.solid-subpage::before {
+  opacity: 1;
+}
+
+#main-header.mobile-menu-open::before,
+#main-header.has-active-mega::before {
+  background-color: var(--color-rich-black);
+  opacity: 1;
+}
+
+/* Metin ve ikon rengi: Scrolled / Solid durumunda koyu, tepedeyken veya menü açıkken beyaz */
+#main-header.scrolled-header,
+#main-header.solid-subpage {
+  --header-text-color: var(--color-rich-black);
+}
+
+#main-header.mobile-menu-open,
+#main-header.has-active-mega {
+  --header-text-color: #ffffff;
 }
 
 #main-header .header-brand,
-#main-header .header-logo-img,
+#main-header .header-brand *,
 #main-header .header-nav a.nav-link,
-#main-header .header-mobile-btn {
-  transition: color 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+#main-header .header-mobile-btn,
+#main-header .header-mobile-btn svg {
+  color: var(--header-text-color) !important;
+  stroke: var(--header-text-color) !important;
+  transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-#main-header.solid-subpage {
-  position: sticky;
-  top: 0;
-  background-color: var(--color-site-bg) !important;
-  border: none !important;
+#main-header .header-nav a.nav-link:hover,
+#main-header .header-nav a.active-route-link {
+  color: var(--color-brand-accent) !important;
 }
 
-#main-header.scrolled-header {
-  background-color: var(--color-site-bg) !important;
-  border: none !important;
+#main-header .header-logo-img {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+#main-header.scrolled-header .header-logo-img,
+#main-header.solid-subpage .header-logo-img {
+  filter: none;
 }
 
 /* Mobil Menü Açıkken: Header, menü ile aynı koyu fonu alır, sabit kalır, logo ve X ikonu bembeyazdır */
@@ -300,26 +341,7 @@ body.overflow-hidden #accessibility-widget,
   color: #ffffff !important;
 }
 
-/* Ana sayfa tepedeyken (Hero üzerindeyken) logo, navigasyon ve mobil buton BEYAZ */
-#main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-brand {
-  color: #ffffff !important;
-}
 
-#main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-logo-img {
-  filter: brightness(0) invert(1);
-}
-
-#main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-nav a.nav-link {
-  color: #ffffff !important;
-}
-
-#main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-nav a.nav-link:hover {
-  color: var(--color-brand-accent) !important;
-}
-
-#main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-mobile-btn {
-  color: #ffffff !important;
-}
 
 #main-header .header-social-icon,
 #main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-social-icon,

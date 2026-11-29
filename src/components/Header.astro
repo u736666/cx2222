@@ -399,19 +399,20 @@ function isExactPage(href: string) {
       const heroHeight = heroSec ? heroSec.offsetHeight : window.innerHeight;
       const scrollY = window.scrollY || window.pageYOffset || 0;
 
-      // Hysteresis deadband: prevents chattering/flicker when crossing threshold
-      const activateThreshold = heroHeight * 0.35;
-      const deactivateThreshold = heroHeight * 0.20;
+      // Hysteresis deadband: activates when scrolling down past 100px, deactivates near top (< 50px)
+      const activateThreshold = Math.min(100, heroHeight * 0.15);
+      const deactivateThreshold = Math.min(50, heroHeight * 0.08);
 
       if (!isHeaderScrolled && scrollY > activateThreshold) {
         isHeaderScrolled = true;
         header.classList.add('scrolled-header');
-      } else if (isHeaderScrolled && (scrollY < deactivateThreshold || scrollY <= 10)) {
+      } else if (isHeaderScrolled && scrollY < deactivateThreshold) {
         isHeaderScrolled = false;
         header.classList.remove('scrolled-header');
       }
     }
 
+    (window as any).handleHeaderScroll = handleHeaderScroll;
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
     if ((window as any).lenis) {
       (window as any).lenis.on('scroll', handleHeaderScroll);

@@ -423,6 +423,10 @@ const faviconSvg = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' v
     function updateScrollEffects() {
       if (!hasQueriedElements) return;
 
+      if (typeof window.handleHeaderScroll === 'function') {
+        window.handleHeaderScroll();
+      }
+
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const vh = window.innerHeight || 800;
 
