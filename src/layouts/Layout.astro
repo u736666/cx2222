@@ -284,13 +284,13 @@ const themeVarsCss = `:root, html {
   --color-card-bg: ${theme.cardBg};
   --color-card-border: transparent;
   --cta-mesh-base-1: ${theme.ctaMeshBase1 || '#CDE1E0'};
-  --cta-mesh-base-2: ${theme.ctaMeshBase2 || '#EE8C75'};
+  --cta-mesh-base-2: ${theme.ctaMeshBase2 || '#ff6857'};
   --cta-mesh-base-3: ${theme.ctaMeshBase3 || '#ffffff'};
   --cta-mesh-base-4: ${theme.ctaMeshBase4 || theme.ctaMeshBase1 || '#CDE1E0'};
-  --cta-mesh-orb-1: ${theme.ctaMeshOrb1 ? hexToRgbaStr(theme.ctaMeshOrb1, 0.85) : 'rgba(238, 140, 117, 0.75)'};
-  --cta-mesh-orb-2: ${theme.ctaMeshOrb2 ? hexToRgbaStr(theme.ctaMeshOrb2, 0.95) : 'rgba(205, 225, 224, 0.85)'};
-  --cta-mesh-orb-3: ${theme.ctaMeshOrb3 ? hexToRgbaStr(theme.ctaMeshOrb3, 0.95) : 'rgba(255, 255, 255, 0.90)'};
-  --cta-mesh-orb-4: ${theme.ctaMeshOrb4 ? hexToRgbaStr(theme.ctaMeshOrb4, 0.75) : 'rgba(238, 140, 117, 0.65)'};
+  --cta-mesh-orb-1: ${theme.ctaMeshOrb1 ? hexToRgbaStr(theme.ctaMeshOrb1, 0.85) : 'rgba(255, 104, 87, 0.75)'};
+  --cta-mesh-orb-2: ${theme.ctaMeshOrb2 ? hexToRgbaStr(theme.ctaMeshOrb2, 0.85) : 'rgba(205, 225, 224, 0.85)'};
+  --cta-mesh-orb-3: ${theme.ctaMeshOrb3 ? hexToRgbaStr(theme.ctaMeshOrb3, 0.80) : (theme.ctaMeshBase1 ? hexToRgbaStr(theme.ctaMeshBase1, 0.80) : 'rgba(205, 225, 224, 0.80)')};
+  --cta-mesh-orb-4: ${theme.ctaMeshOrb4 ? hexToRgbaStr(theme.ctaMeshOrb4, 0.80) : (theme.ctaMeshBase2 ? hexToRgbaStr(theme.ctaMeshBase2, 0.80) : 'rgba(255, 104, 87, 0.80)')};
   --fs-body: ${fluidClamp(ty.bodySizeMobile, ty.bodySizeDesktop, 15, 16)};
   --fw-p: ${Number(ty.pWeight || ty.bodyWeight) || 300};
   --lh-body: ${bodyLineHeight};

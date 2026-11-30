@@ -32,6 +32,8 @@ interface Props {
   meshBase2?: string;
   meshOrb1?: string;
   meshOrb2?: string;
+  meshOrb3?: string;
+  meshOrb4?: string;
 }
 
 const site = getSite() as any;
@@ -77,8 +79,8 @@ const hasPrimary = Boolean(primaryLabel && primaryLabel.trim());
 const hasSecondary = Boolean(secondaryLabel && secondaryLabel.trim());
 const hasButtons = hasPrimary || hasSecondary;
 
-// Surface: default to 'mesh' (TheDive animated noise gradient)
-const surface = Astro.props.surface || card.surface || 'mesh';
+// Surface: default to 'mesh' (animated noise gradient)
+const surface = (Astro.props.surface && Astro.props.surface !== '') ? Astro.props.surface : (card.surface || 'mesh');
 const bgColor = Astro.props.bgColor || card.bgColor || '';
 const bgImage = Astro.props.bgImage || card.bgImage || '';
 const bgAlt = Astro.props.bgAlt || card.bgAlt || title || '';
@@ -179,6 +181,8 @@ const mBase1 = Astro.props.meshBase1 || card.meshBase1 || cta?.meshBase1;
 const mBase2 = Astro.props.meshBase2 || card.meshBase2 || cta?.meshBase2;
 const mOrb1 = Astro.props.meshOrb1 || card.meshOrb1 || cta?.meshOrb1;
 const mOrb2 = Astro.props.meshOrb2 || card.meshOrb2 || cta?.meshOrb2;
+const mOrb3 = Astro.props.meshOrb3 || card.meshOrb3 || cta?.meshOrb3;
+const mOrb4 = Astro.props.meshOrb4 || card.meshOrb4 || cta?.meshOrb4;
 
 function toMeshRgba(col: string, alpha: number) {
   if (!col) return '';
@@ -192,12 +196,21 @@ function toMeshRgba(col: string, alpha: number) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-if (mBase1) cardStyle += `--cta-mesh-base-1: ${mBase1};`;
-if (mBase2) cardStyle += `--cta-mesh-base-2: ${mBase2};`;
+if (mBase1) {
+  cardStyle += `--cta-mesh-base-1: ${mBase1};`;
+  cardStyle += `--cta-mesh-base-4: ${mBase1};`;
+  if (!mOrb3) cardStyle += `--cta-mesh-orb-3: ${toMeshRgba(mBase1, 0.75)};`;
+}
+if (mBase2) {
+  cardStyle += `--cta-mesh-base-2: ${mBase2};`;
+  if (!mOrb4) cardStyle += `--cta-mesh-orb-4: ${toMeshRgba(mBase2, 0.70)};`;
+}
 if (mOrb1) cardStyle += `--cta-mesh-orb-1: ${toMeshRgba(mOrb1, 0.85)};`;
-if (mOrb2) cardStyle += `--cta-mesh-orb-2: ${toMeshRgba(mOrb2, 0.95)};`;
+if (mOrb2) cardStyle += `--cta-mesh-orb-2: ${toMeshRgba(mOrb2, 0.85)};`;
+if (mOrb3) cardStyle += `--cta-mesh-orb-3: ${toMeshRgba(mOrb3, 0.80)};`;
+if (mOrb4) cardStyle += `--cta-mesh-orb-4: ${toMeshRgba(mOrb4, 0.70)};`;
 
-// Padding kuralları (Dive stili):
+// Padding kuralları:
 // 1. Öncesindeki section beyaz (#ffffff / siteBg) ise padding-top: 0
 const isPrecedingWhite = Astro.props.precedingBg === '#ffffff' || Astro.props.precedingBg === 'white' || Astro.props.precedingBg === 'siteBg' || Astro.props.precedingBg === undefined;
 // 2. CTA sonrası footer veya form geliyorsa bottom padding: 0
@@ -217,6 +230,14 @@ const sectionPadClass = `${isPrecedingWhite ? 'pt-0' : 'pt-12 md:pt-16'} ${isFol
           class="w-full h-full object-cover object-center opacity-30 filter contrast-125"
         />
         <div class={`absolute inset-0 ${isDark ? 'bg-black/40' : 'bg-white/20'}`}></div>
+      </div>
+    )}
+    {surface === 'mesh' && (
+      <div class="cta-mesh-canvas pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="cta-mesh-orb cta-mesh-orb-1"></div>
+        <div class="cta-mesh-orb cta-mesh-orb-2"></div>
+        <div class="cta-mesh-orb cta-mesh-orb-3"></div>
+        <div class="cta-mesh-orb cta-mesh-orb-4"></div>
       </div>
     )}
     <div class="max-w-custom mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

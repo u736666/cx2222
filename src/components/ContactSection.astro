@@ -35,6 +35,29 @@ const HeadingTag = (headingTag || (['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'di
 const titleStyle = resolveTextStyle(cs, 'title') || resolveTextStyle(cs, 'heading');
 const descStyle = resolveTextStyle(cs, 'desc');
 const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
+
+const rawConsent = (cs.consentText || '').trim();
+let consentHtml = '';
+if (!rawConsent) {
+  consentHtml = '<a href="/gizlilik-politikasi" target="_blank" onclick="event.stopPropagation()" class="underline hover:text-brandAccent transition-colors font-normal">Aydınlatma Metni</a>\'ni onaylıyorum.';
+} else if (rawConsent.includes('<a') || rawConsent.includes('href=')) {
+  consentHtml = rawConsent;
+} else {
+  let formatted = rawConsent;
+  if (/ayd[ıi]nlatma\s+metni/i.test(formatted)) {
+    formatted = formatted.replace(/(ayd[ıi]nlatma\s+metni)/gi, '<a href="/gizlilik-politikasi" target="_blank" onclick="event.stopPropagation()" class="underline hover:text-brandAccent transition-colors font-normal">$1</a>');
+  }
+  if (/ki[şs]isel\s+veriler(imin)?/i.test(formatted)) {
+    formatted = formatted.replace(/(ki[şs]isel\s+veriler(?:imin)?)/gi, '<a href="/gizlilik-politikasi" target="_blank" onclick="event.stopPropagation()" class="underline hover:text-brandAccent transition-colors font-normal">$1</a>');
+  }
+  if (/gizlilik\s+politikas[ıi]/i.test(formatted)) {
+    formatted = formatted.replace(/(gizlilik\s+politikas[ıi])/gi, '<a href="/gizlilik-politikasi" target="_blank" onclick="event.stopPropagation()" class="underline hover:text-brandAccent transition-colors font-normal">$1</a>');
+  }
+  if (!formatted.includes('<a')) {
+    formatted = `<a href="/gizlilik-politikasi" target="_blank" onclick="event.stopPropagation()" class="underline hover:text-brandAccent transition-colors font-normal">${formatted}</a>`;
+  }
+  consentHtml = formatted;
+}
 ---
 
 {showSection && (
@@ -163,22 +186,20 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
               </div>
             )}
 
-            {showConsentCheckbox && (
-              <div class="flex items-start gap-3">
-                <input
-                  id="c-consent"
-                  name="consent"
-                  type="checkbox"
-                  required
-                  class="mt-1 w-5 h-5 accent-brandAccent flex-shrink-0"
-                />
-                <label for="c-consent" class="typo-small text-paletteRichBlack/75 font-light cursor-pointer">
-                  {cs.consentText || 'Aydınlatma metnini okudum ve iletişim kurulmasını onaylıyorum.'}
-                </label>
-              </div>
-            )}
+            <div class="pt-2 flex items-center gap-2.5">
+              <input
+                id="c-consent"
+                name="consent"
+                type="checkbox"
+                required
+                class="w-4 h-4 accent-brandAccent rounded-sm border-gray-300 text-brandAccent focus:ring-brandAccent cursor-pointer flex-shrink-0"
+              />
+              <label for="c-consent" class="text-[13px] text-paletteRichBlack/80 font-light cursor-pointer select-none">
+                <span set:html={consentHtml}></span>
+              </label>
+            </div>
 
-            <div class="pt-4">
+            <div class="pt-3">
               <button 
                 id="contact-submit-btn" 
                 type="submit" 
@@ -188,9 +209,6 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
                 <span class="text-white">{String(cs.submitLabel || 'Görüşelim').replace(/\s*[→↗]\s*$/, '')}</span>
                 <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 text-white" aria-hidden="true">→</span>
               </button>
-              <p class="text-[12px] text-paletteRichBlack/55 font-light mt-3 leading-normal">
-                Mesajınızı ileterek <a href="/gizlilik-politikasi" class="underline hover:text-brandAccent transition-colors">Aydınlatma Metni</a>'ni incelediğinizi onaylarsınız. Verileriniz yalnızca talebinizi yanıtlamak için kullanılır.
-              </p>
             </div>
 
             <div id="contact-feedback" role="status" aria-live="polite" class="hidden p-4 bg-palettePlatinum text-paletteRichBlack typo-small">
@@ -239,7 +257,11 @@ const eyebrowStyle = resolveTextStyle(cs, 'eyebrow');
       const input = ctrl as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
       input.addEventListener('invalid', () => {
         if (input.validity.valueMissing) {
-          input.setCustomValidity('Lütfen bu alanı doldurunuz.');
+          if ((input as HTMLInputElement).type === 'checkbox') {
+            input.setCustomValidity('Lütfen devam etmek için Aydınlatma Metnini onaylayınız.');
+          } else {
+            input.setCustomValidity('Lütfen bu alanı doldurunuz.');
+          }
         } else if (input.validity.typeMismatch && (input as HTMLInputElement).type === 'email') {
           input.setCustomValidity('Lütfen geçerli bir e-posta adresi giriniz.');
         } else {

@@ -60,8 +60,8 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
         <a href={aiCard.href || '/cozumler/ai-destekli-cx'} data-service="ai" class="bg-paletteRichBlack text-white p-8 sm:p-10 md:p-12 flex flex-col justify-between space-y-10 min-h-[420px] lg:min-h-[640px] group cursor-pointer hover:bg-[#1a1a1a] transition-colors block" style={aiCard.bgColor ? `background-color: ${aiCard.bgColor} !important;` : undefined}>
           <div class="space-y-4">
             <div class="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-none">
-              <AiTopWordTag class="inline-block" style={resolveTextStyle(aiCard, 'topWord')} set:html={formatRich(aiCard.topWord)}></AiTopWordTag>{' '}<span class="text-brandAccent font-serif font-light text-3xl align-middle">*</span><br />
-              <AiBottomWordTag class="font-light tracking-wide inline-block" style={resolveTextStyle(aiCard, 'bottomWord')} set:html={formatRich(aiCard.bottomWord)}></AiBottomWordTag>
+              <AiTopWordTag class="inline-block text-white" style={resolveTextStyle(aiCard, 'topWord')} set:html={formatRich(aiCard.topWord)}></AiTopWordTag>{' '}<span class="text-brandAccent font-serif font-light text-3xl align-middle">*</span><br />
+              <AiBottomWordTag class="font-light tracking-wide inline-block text-white" style={resolveTextStyle(aiCard, 'bottomWord')} set:html={formatRich(aiCard.bottomWord)}></AiBottomWordTag>
             </div>
             {aiCard.desc && (
               <AiDescTag class="typo-body tracking-widest text-white/80 pt-2" style={resolveTextStyle(aiCard, 'desc')} set:html={formatRich(aiCard.desc)}>
@@ -215,7 +215,7 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
           {data.problemSlider.map((ps: any, idx: number) => (
             <div class={`sentence-slide w-full ${idx === 0 ? 'active' : 'hidden opacity-0'}`} data-sentence={idx}>
               <Heading as={resolveTextTag(ps, 'quote', 'h3')} customSize={ps.quoteSize} color={ps.quoteColor} size="h2" class="text-paletteRichBlack" text={ps.quote} />
-              <a href={ps.href} data-service={ps.service} class="inline-flex items-center font-normal tracking-normal text-brandAccent mt-4 no-underline hover:no-underline hover:opacity-80 transition-opacity gap-1.5" style={resolveTextStyle(ps, 'solutionLabel')}>
+              <a href={ps.href} data-service={ps.service} class="inline-flex items-center text-[14px] font-normal tracking-normal text-brandAccent mt-4 no-underline hover:no-underline hover:opacity-80 transition-opacity gap-1.5" style={resolveTextStyle(ps, 'solutionLabel')}>
                 <span set:html={formatRich(ps.solutionLabel)}></span>
               </a>
             </div>

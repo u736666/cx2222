@@ -1718,7 +1718,7 @@
     }
 
     const COLOR_META = [
-      { key: 'brandAccent', baseLabel: '1. Ana Vurgu Rengi', label: '1. Ana Vurgu Rengi', desc: 'Ana CTA butonları, alt çizgiler ve birincil vurgu alanları' },
+      { key: 'brandAccent', baseLabel: '1. Ana Vurgu Rengi', label: '1. Ana Vurgu Rengi', desc: 'Header, iletişim formu ve vurgulu aksiyon butonları, alt çizgiler ve birincil vurgu alanları' },
       { key: 'brandAccentHover', baseLabel: '1. Ana Vurgu (Hover)', label: '1. Ana Vurgu (Hover)', desc: 'Ana vurgu butonunun üzerine gelindiğindeki ton' },
       { key: 'sandyBrown', baseLabel: '2. İkincil Vurgu', label: '2. İkincil Vurgu', desc: 'Blog şeritleri ve ikincil vurgu alanları' },
       { key: 'sandyBrownHover', baseLabel: '2. İkincil Vurgu (Hover)', label: '2. İkincil Vurgu (Hover)', desc: 'İkincil vurgu hover tonu' },
@@ -1731,10 +1731,12 @@
       { key: 'textMuted', baseLabel: 'İkincil Metin Rengi', label: 'İkincil Metin Rengi', desc: 'Alt başlıklar ve açıklamalar' },
       { key: 'textLight', baseLabel: 'Açık / İpucu Metin Rengi', label: 'Açık / İpucu Metin Rengi', desc: 'İpucu ve pasif metinler' },
       { key: 'cardBg', baseLabel: 'Genel Kart Yüzeyi', label: 'Genel Kart Yüzeyi', desc: 'Varsayılan kart yüzey rengi' },
-      { key: 'ctaMeshBase1', baseLabel: 'Animasyonlu CTA Mesh 1. Renk', label: 'Animasyonlu CTA Mesh 1. Renk', desc: 'Hareketli mesh gradyanın 1. ana tonu (varsayılan: buz mavisi/turkuaz)' },
-      { key: 'ctaMeshBase2', baseLabel: 'Animasyonlu CTA Mesh 2. Renk', label: 'Animasyonlu CTA Mesh 2. Renk', desc: 'Hareketli mesh gradyanın 2. tonu (varsayılan: somon/mercan)' },
-      { key: 'ctaMeshOrb1', baseLabel: 'Animasyonlu CTA Mesh 1. Küre', label: 'Animasyonlu CTA Mesh 1. Küre', desc: 'Yüzen ışıltı küresinin 1. rengi' },
-      { key: 'ctaMeshOrb2', baseLabel: 'Animasyonlu CTA Mesh 2. Küre', label: 'Animasyonlu CTA Mesh 2. Küre', desc: 'Yüzen ışıltı küresinin 2. rengi' },
+      { key: 'ctaMeshBase1', baseLabel: 'Animasyonlu CTA Mesh 1. Renk', label: 'Animasyonlu CTA Mesh 1. Renk', desc: 'Hareketli mesh gradyanın 1. ana tonu (Örn: #CDE1E0 — HEX kodu girilebilir)' },
+      { key: 'ctaMeshBase2', baseLabel: 'Animasyonlu CTA Mesh 2. Renk', label: 'Animasyonlu CTA Mesh 2. Renk', desc: 'Hareketli mesh gradyanın 2. tonu (Örn: #ff6857 — HEX kodu girilebilir)' },
+      { key: 'ctaMeshOrb1', baseLabel: 'Animasyonlu CTA Mesh 1. Küre', label: 'Animasyonlu CTA Mesh 1. Küre', desc: '1. akışkan kürenin rengi (HEX kodu girilebilir)' },
+      { key: 'ctaMeshOrb2', baseLabel: 'Animasyonlu CTA Mesh 2. Küre', label: 'Animasyonlu CTA Mesh 2. Küre', desc: '2. akışkan kürenin rengi (HEX kodu girilebilir)' },
+      { key: 'ctaMeshOrb3', baseLabel: 'Animasyonlu CTA Mesh 3. Küre', label: 'Animasyonlu CTA Mesh 3. Küre', desc: '3. akışkan kürenin rengi (opsiyonel ekstra HEX kodu)' },
+      { key: 'ctaMeshOrb4', baseLabel: 'Animasyonlu CTA Mesh 4. Küre', label: 'Animasyonlu CTA Mesh 4. Küre', desc: '4. akışkan kürenin rengi (opsiyonel ekstra HEX kodu)' },
     ];
 
     function getSurfaceOptions() {
@@ -1745,7 +1747,7 @@
       const rb = theme.richBlack || '#351E28';
       const bg = theme.siteBg || '#FFFFFF';
       return [
-        { value: 'mesh', label: '✨ TheDive Animatic Noised Mesh Zemin (Hareketli Işıltı & Noise)' },
+        { value: 'mesh', label: '✨ Animatic Noised Mesh Zemin (Hareketli Işıltı & Noise)' },
         { value: 'platinum', label: `1. Açık Zemin (${getExactColorName(pl)} — ${pl})` },
         { value: 'dustGrey', label: `2. Nötr Zemin (${getExactColorName(dg)} — ${dg})` },
         { value: 'brandAccent', label: `1. Ana Vurgu (${getExactColorName(ba)} — ${ba})` },
@@ -3354,16 +3356,28 @@
       ctaPadRow.appendChild(fieldInput('Özel Alt İç Boşluk (Padding Bottom - px)', ctaObj, 'paddingBottom', target, { placeholder: 'Varsayılan: 96' }));
       overridesCard.appendChild(ctaPadRow);
 
+      const t = STATE.theme || {};
+      const fbBase1 = t.ctaMeshBase1 || '#CDE1E0';
+      const fbBase2 = t.ctaMeshBase2 || '#ff6857';
+      const fbOrb1 = t.ctaMeshOrb1 || '#ff6857';
+      const fbOrb2 = t.ctaMeshOrb2 || '#CDE1E0';
+      const fbOrb3 = t.ctaMeshOrb3 || '#CDE1E0';
+      const fbOrb4 = t.ctaMeshOrb4 || '#ff6857';
+
       const meshColorsCard = el('div', { style: 'margin-top:10px;padding:12px;background:var(--bg-light);border:1px solid var(--border);border-radius:6px;' });
-      meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Özel Hareketli Mesh Zemin Renkleri (Opsiyonel):' }));
+      meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Özel Hareketli Mesh Zemin Renkleri (Opsiyonel — Dilediğiniz HEX renk kodunu yazabilir veya seçebilirsiniz):' }));
       const mcGrid1 = el('div', { className: 'grid-2' });
-      mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', ctaObj, 'meshBase1', target, '#CDE1E0'));
-      mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', ctaObj, 'meshBase2', target, '#EE8C75'));
+      mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', ctaObj, 'meshBase1', target, fbBase1));
+      mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', ctaObj, 'meshBase2', target, fbBase2));
       meshColorsCard.appendChild(mcGrid1);
       const mcGrid2 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
-      mcGrid2.appendChild(colorPickerField('1. Mesh Işıltı Küresi Rengi', ctaObj, 'meshOrb1', target, '#EE8C75'));
-      mcGrid2.appendChild(colorPickerField('2. Mesh Işıltı Küresi Rengi', ctaObj, 'meshOrb2', target, '#CDE1E0'));
+      mcGrid2.appendChild(colorPickerField('1. Küre Rengi', ctaObj, 'meshOrb1', target, fbOrb1));
+      mcGrid2.appendChild(colorPickerField('2. Küre Rengi', ctaObj, 'meshOrb2', target, fbOrb2));
       meshColorsCard.appendChild(mcGrid2);
+      const mcGrid3 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
+      mcGrid3.appendChild(colorPickerField('3. Küre Rengi (Ekstra)', ctaObj, 'meshOrb3', target, fbOrb3));
+      mcGrid3.appendChild(colorPickerField('4. Küre Rengi (Ekstra)', ctaObj, 'meshOrb4', target, fbOrb4));
+      meshColorsCard.appendChild(mcGrid3);
       overridesCard.appendChild(meshColorsCard);
 
       const ctaBtnRow = el('div', { className: 'grid-2', style: 'margin-top:8px;' });
@@ -6093,16 +6107,28 @@
           padGrid.appendChild(fieldInput('Alt İç Boşluk (Padding Bottom - px)', cardItem, 'paddingBottom', 'site', { placeholder: 'Varsayılan: 96' }));
           cCard.appendChild(padGrid);
 
+          const t = STATE.theme || {};
+          const fbBase1 = t.ctaMeshBase1 || '#CDE1E0';
+          const fbBase2 = t.ctaMeshBase2 || '#ff6857';
+          const fbOrb1 = t.ctaMeshOrb1 || '#ff6857';
+          const fbOrb2 = t.ctaMeshOrb2 || '#CDE1E0';
+          const fbOrb3 = t.ctaMeshOrb3 || '#CDE1E0';
+          const fbOrb4 = t.ctaMeshOrb4 || '#ff6857';
+
           const meshColorsCard = el('div', { style: 'margin-top:10px;padding:12px;background:var(--bg-light);border:1px solid var(--border);border-radius:6px;' });
-          meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Animasyonlu Mesh Zemin Renkleri (Surface = "mesh" için geçerlidir):' }));
+          meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Animasyonlu Mesh Zemin Renkleri (Surface = "mesh" — Dilediğiniz HEX renk kodunu girebilirsiniz):' }));
           const mcGrid1 = el('div', { className: 'grid-2' });
-          mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', cardItem, 'meshBase1', 'site', '#CDE1E0'));
-          mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', cardItem, 'meshBase2', 'site', '#EE8C75'));
+          mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', cardItem, 'meshBase1', 'site', fbBase1));
+          mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', cardItem, 'meshBase2', 'site', fbBase2));
           meshColorsCard.appendChild(mcGrid1);
           const mcGrid2 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
-          mcGrid2.appendChild(colorPickerField('1. Mesh Işıltı Küresi Rengi', cardItem, 'meshOrb1', 'site', '#EE8C75'));
-          mcGrid2.appendChild(colorPickerField('2. Mesh Işıltı Küresi Rengi', cardItem, 'meshOrb2', 'site', '#CDE1E0'));
+          mcGrid2.appendChild(colorPickerField('1. Küre Rengi', cardItem, 'meshOrb1', 'site', fbOrb1));
+          mcGrid2.appendChild(colorPickerField('2. Küre Rengi', cardItem, 'meshOrb2', 'site', fbOrb2));
           meshColorsCard.appendChild(mcGrid2);
+          const mcGrid3 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
+          mcGrid3.appendChild(colorPickerField('3. Küre Rengi (Ekstra)', cardItem, 'meshOrb3', 'site', fbOrb3));
+          mcGrid3.appendChild(colorPickerField('4. Küre Rengi (Ekstra)', cardItem, 'meshOrb4', 'site', fbOrb4));
+          meshColorsCard.appendChild(mcGrid3);
           cCard.appendChild(meshColorsCard);
 
           cCard.appendChild(imagePickerField('Kart Arka Plan Görseli (Opsiyonel)', cardItem, 'bgImage', 'site'));
@@ -6128,11 +6154,19 @@
           prevBox.appendChild(el('div', { style: 'font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;', text: 'Kart Canlı Önizlemesi:' }));
           
           const isDark = cardItem.surface === 'richBlack' || (cardItem.bgColor && ['#1b1c1d', '#111', '#000', '#111111'].includes(cardItem.bgColor.toLowerCase()));
+          const isMesh = cardItem.surface === 'mesh' || (!cardItem.surface && !cardItem.bgColor);
           const bgCol = cardItem.bgColor || (cardItem.surface === 'richBlack' ? '#111111' : cardItem.surface === 'dustGrey' ? '#D5D5D5' : cardItem.surface === 'brandAccent' ? '#ECA797' : cardItem.surface === 'siteBg' ? '#FFFFFF' : '#E8E9EB');
           const txtCol = isDark ? '#FFFFFF' : '#111111';
 
+          let previewBg = `background-color:${bgCol};`;
+          if (cardItem.bgColor) {
+            previewBg = `background-color:${cardItem.bgColor};`;
+          } else if (isMesh) {
+            previewBg = `background:linear-gradient(135deg, ${cardItem.meshBase1 || fbBase1} 0%, ${cardItem.meshBase2 || fbBase2} 45%, #ffffff 80%, ${cardItem.meshBase1 || fbBase1} 100%);`;
+          }
+
           const cardPreview = el('div', {
-            style: `position:relative;background-color:${bgCol};color:${txtCol};padding:24px 28px;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);`
+            style: `position:relative;${previewBg}color:${txtCol};padding:24px 28px;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);`
           });
           if (cardItem.bgImage) {
             const imgWrap = el('div', { style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;' });
@@ -6152,10 +6186,20 @@
           }
           const btns = el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;' });
           if (cardItem.primaryLabel) {
-            btns.appendChild(el('span', { style: 'padding:8px 18px;background:var(--accent);color:#ffffff;font-size:12px;font-weight:600;border-radius:2px;display:inline-block;', text: cardItem.primaryLabel }));
+            btns.appendChild(el('span', {
+              style: isDark 
+                ? 'padding:6px 16px;border:1px solid #ffffff;color:#ffffff;font-size:12px;font-weight:500;border-radius:9999px;display:inline-block;'
+                : 'padding:6px 16px;border:1px solid #23262F;color:#23262F;font-size:12px;font-weight:500;border-radius:9999px;display:inline-block;',
+              text: cardItem.primaryLabel
+            }));
           }
           if (cardItem.secondaryLabel) {
-            btns.appendChild(el('span', { style: `padding:8px 18px;background:${isDark ? 'rgba(255,255,255,0.15)' : '#111'};color:#fff;font-size:12px;font-weight:400;border-radius:2px;display:inline-block;`, text: cardItem.secondaryLabel }));
+            btns.appendChild(el('span', {
+              style: isDark 
+                ? 'padding:6px 16px;border:1px solid rgba(255,255,255,0.6);color:rgba(255,255,255,0.9);font-size:12px;font-weight:500;border-radius:9999px;display:inline-block;'
+                : 'padding:6px 16px;border:1px solid rgba(35,38,47,0.6);color:rgba(35,38,47,0.9);font-size:12px;font-weight:500;border-radius:9999px;display:inline-block;',
+              text: cardItem.secondaryLabel
+            }));
           }
           contentWrap.appendChild(btns);
           cardPreview.appendChild(contentWrap);
@@ -6533,7 +6577,7 @@
         ]));
         fieldsBox.appendChild(el('div', { className: 'grid-2' }, [
           fieldCheckbox('KVKK / Onay Kutusu Göster', cs, 'showConsentCheckbox', 'site', false),
-          fieldInput('Onay Kutusu Metni', cs, 'consentText', 'site'),
+          fieldInput('Onay Kutusu Metni', cs, 'consentText', 'site', { placeholder: "Örn: Aydınlatma Metni'ni onaylıyorum." }),
         ]));
         cCard.appendChild(fieldsBox);
 

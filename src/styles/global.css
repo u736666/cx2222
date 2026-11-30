@@ -80,12 +80,12 @@ select:user-invalid {
 
 /* Ana Metin Rengi Sistemi (textMain değişkenine dinamik bağlantı) */
 .text-paletteRichBlack:not(.text-white):not([class*="text-white"]):not([class*="text-brand"]),
-h1:not([class*="text-white"]):not([class*="text-brand"]),
-h2:not([class*="text-white"]):not([class*="text-brand"]),
-h3:not([class*="text-white"]):not([class*="text-brand"]),
-h4:not([class*="text-white"]):not([class*="text-brand"]),
-h5:not([class*="text-white"]):not([class*="text-brand"]),
-h6:not([class*="text-white"]):not([class*="text-brand"]) {
+h1:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current),
+h2:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current),
+h3:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current),
+h4:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current),
+h5:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current),
+h6:not([class*="text-white"]):not([class*="text-brand"]):not([class*="text-current"]):not(.text-current) {
   color: var(--color-text-main);
 }
 
@@ -255,15 +255,42 @@ h6, .typo-h6 {
   color: var(--color-brand-accent) !important;
 }
 
-#main-header .header-logo-img {
-  filter: brightness(0) invert(1);
+.header-logo-img {
+  display: inline-block;
+  width: 102.3px;
+  height: 22.5px;
+  background-color: #ffffff;
+  -webkit-mask-image: var(--logo-url, url('/images/cxfolks-logo.png'));
+  mask-image: var(--logo-url, url('/images/cxfolks-logo.png'));
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
   opacity: 1;
-  transition: opacity 0.35s ease, filter 0.35s ease;
+  transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
 }
 
+@media (max-width: 640px) {
+  .header-logo-img {
+    width: 97.7px;
+    height: 21.5px;
+  }
+}
+
+/* Scrolled Header ve Solid Subpage durumunda: Logo rengini CMS renk ayarlarındaki dark renkten (var(--color-rich-black)) alır */
 #main-header.scrolled-header .header-logo-img,
 #main-header.solid-subpage .header-logo-img {
-  filter: none;
+  background-color: var(--color-rich-black) !important;
+}
+
+/* Koyu zeminlerde (Hero tepesi, Mega Menü, Mobil Menü, Footer): Bembeyaz */
+#main-header:not(.scrolled-header):not(.solid-subpage) .header-logo-img,
+#main-header.mobile-menu-open .header-logo-img,
+#main-header.has-active-mega .header-logo-img,
+footer .header-logo-img {
+  background-color: #ffffff !important;
 }
 
 /* Mobil Menü Açıkken: Header, menü ile aynı koyu fonu alır, sabit kalır, logo ve X ikonu bembeyazdır */
@@ -289,7 +316,7 @@ h6, .typo-h6 {
 }
 
 #main-header.mobile-menu-open .header-logo-img {
-  filter: brightness(0) invert(1) !important;
+  background-color: #ffffff !important;
   opacity: 1 !important;
 }
 
@@ -484,15 +511,15 @@ details.faq-item > summary {
 }
 
 :root {
-  /* TheDive Ethereal Noise Mesh Gradient Renk Değişkenleri (2-4 Renk Katmanı) */
-  --cta-mesh-base-1: #FFFDE8; /* Açık Wasabi Işıltısı */
-  --cta-mesh-base-2: #F0F7FF; /* Cool Blue */
-  --cta-mesh-base-3: #FFF2E8; /* Sıcak Şeftali */
-  --cta-mesh-base-4: #E8F4FD; /* Buzul Mavi */
-  --cta-mesh-orb-1: rgba(233, 240, 86, 0.40); /* Wasabi Orb */
-  --cta-mesh-orb-2: rgba(215, 239, 255, 0.75); /* Cool Blue Orb */
-  --cta-mesh-orb-3: rgba(253, 186, 116, 0.35); /* Şeftali Orb */
-  --cta-mesh-orb-4: rgba(193, 222, 239, 0.50); /* Buzul Orb */
+  /* Ethereal Noise Mesh Gradient Renk Değişkenleri (Marka Paleti: #ff6857 Mercan, #CDE1E0 Mint/Buz Yeşili, #ffffff Beyaz) */
+  --cta-mesh-base-1: #CDE1E0; /* 2. İkincil Vurgu (Ferah Mint / Sandy Brown) */
+  --cta-mesh-base-2: #ff6857; /* 1. Ana Vurgu Rengi (Mercan) */
+  --cta-mesh-base-3: #ffffff; /* Beyaz Zemin */
+  --cta-mesh-base-4: #CDE1E0; /* 2. İkincil Vurgu */
+  --cta-mesh-orb-1: rgba(255, 104, 87, 0.75); /* Ana Vurgu Küresi */
+  --cta-mesh-orb-2: rgba(205, 225, 224, 0.85); /* İkincil Vurgu Küresi */
+  --cta-mesh-orb-3: rgba(205, 225, 224, 0.75); /* İkincil Vurgu Küresi */
+  --cta-mesh-orb-4: rgba(255, 104, 87, 0.70); /* Ana Vurgu Küresi */
 }
 
 /* ================= BUTONLAR & LİNKLER ================= */
@@ -582,13 +609,15 @@ a.bg-brandAccent:not(.scale-btn) * {
   color: #ffffff !important;
 }
 
-/* Metin bağlantıları (buton olmayan oklu metin linkleri: alt çizgisiz ve bordersız) */
+/* Metin bağlantıları (buton olmayan oklu metin linkleri: alt çizgisiz ve bordersız, standart 14px 400 weight) */
 a.text-link,
 a.text-link-arrow,
 a.arrow-text-link,
 .text-link,
 .text-link-arrow,
 .hero-card-link {
+  font-size: 14px !important;
+  font-weight: 400 !important;
   border-bottom: none !important;
   text-decoration: none !important;
 }
@@ -725,72 +754,207 @@ blockquote p, .prose blockquote p, .prose-project blockquote p {
   line-height: 1.6 !important;
 }
 
-/* ================= TheDive Stili Ethereal Animatic Noised Mesh Gradient ================= */
+/* ================= Ethereal Sophisticated Fluid Mesh Gradient ================= */
 .cta-mesh-gradient {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--cta-mesh-base-1, #CDE1E0) 0%, var(--cta-mesh-base-2, #EE8C75) 40%, var(--cta-mesh-base-3, #ffffff) 80%, var(--cta-mesh-base-4, var(--cta-mesh-base-1, #CDE1E0)) 100%);
-  background-size: 240% 240%;
-  animation: ctaMeshDrift 3.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  background: 
+    radial-gradient(circle at 12% 20%, var(--cta-mesh-base-1, #e6fffc) 0%, transparent 55%),
+    radial-gradient(circle at 88% 80%, var(--cta-mesh-base-2, #fff0ed) 0%, transparent 55%),
+    linear-gradient(135deg, #ffffff 0%, var(--cta-mesh-base-1, #f0fffe) 35%, var(--cta-mesh-base-2, #fff5f2) 75%, #ffffff 100%);
+  background-size: 160% 160%;
+  animation: ctaMeshDrift 24s ease-in-out infinite alternate;
 }
 
 @keyframes ctaMeshDrift {
   0% {
-    background-position: 0% 20%;
+    background-position: 0% 15%;
   }
-  33% {
-    background-position: 70% 85%;
-  }
-  66% {
-    background-position: 100% 25%;
+  50% {
+    background-position: 50% 80%;
   }
   100% {
-    background-position: 25% 100%;
+    background-position: 100% 30%;
   }
 }
 
-.cta-mesh-gradient::before {
+/* Fallback for when .cta-mesh-canvas is not present: smooth, slow, non-bouncing */
+.cta-mesh-gradient:not(:has(.cta-mesh-canvas))::before {
   content: '';
   position: absolute;
   inset: -25%;
   background-image: 
-    radial-gradient(circle at 20% 25%, var(--cta-mesh-orb-1, rgba(238, 140, 117, 0.85)) 0%, transparent 55%),
-    radial-gradient(circle at 80% 30%, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.95)) 0%, transparent 60%),
-    radial-gradient(circle at 45% 75%, var(--cta-mesh-orb-3, rgba(255, 255, 255, 0.95)) 0%, transparent 55%),
-    radial-gradient(circle at 75% 80%, var(--cta-mesh-orb-4, var(--cta-mesh-orb-1, rgba(238, 140, 117, 0.75))) 0%, transparent 50%),
-    radial-gradient(circle at 30% 85%, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.85)) 0%, transparent 55%);
-  filter: blur(45px);
+    radial-gradient(circle at 20% 25%, var(--cta-mesh-orb-1, rgba(255, 104, 87, 0.75)) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.80)) 0%, transparent 60%),
+    radial-gradient(circle at 45% 75%, var(--cta-mesh-orb-3, rgba(205, 225, 224, 0.75)) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, var(--cta-mesh-orb-4, rgba(255, 104, 87, 0.70)) 0%, transparent 50%);
+  filter: blur(55px);
   pointer-events: none;
-  animation: ctaOrbsFloat 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  animation: ctaOrbsFloat 22s ease-in-out infinite alternate;
+}
+
+/* Hide fallback ::before when dedicated fluid mesh canvas is present */
+.cta-mesh-gradient:has(.cta-mesh-canvas)::before {
+  display: none !important;
+}
+
+/* Multi-Orb Fluid Canvas: Independent organic morphing liquid light */
+.cta-mesh-canvas {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cta-mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: multiply;
+}
+
+/* 1. Orb: Coral/Peach Warmth — Upper-left diagonal gentle glide */
+.cta-mesh-orb-1 {
+  top: 5%;
+  left: 5%;
+  width: 52vw;
+  height: 52vw;
+  min-width: 420px;
+  min-height: 420px;
+  background: radial-gradient(circle, var(--cta-mesh-orb-1, rgba(255, 104, 87, 0.70)) 0%, transparent 70%);
+  filter: blur(65px);
+  animation: ctaFluidOrb1 21s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+/* 2. Orb: Soft Mint / Turquoise — Upper-right to center glide */
+.cta-mesh-orb-2 {
+  top: 0%;
+  right: 5%;
+  width: 46vw;
+  height: 46vw;
+  min-width: 380px;
+  min-height: 380px;
+  background: radial-gradient(circle, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.85)) 0%, transparent 70%);
+  filter: blur(60px);
+  animation: ctaFluidOrb2 26s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+/* 3. Orb: Soft Mint / Turquoise Light — Bottom sweep */
+.cta-mesh-orb-3 {
+  bottom: 5%;
+  left: 18%;
+  width: 55vw;
+  height: 55vw;
+  min-width: 450px;
+  min-height: 450px;
+  background: radial-gradient(circle, var(--cta-mesh-orb-3, rgba(205, 225, 224, 0.75)) 0%, transparent 70%);
+  filter: blur(70px);
+  animation: ctaFluidOrb3 23s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+/* 4. Orb: Soft Highlight Shimmer Counterpoint — Central ambient glow */
+.cta-mesh-orb-4 {
+  top: 30%;
+  right: 25%;
+  width: 40vw;
+  height: 40vw;
+  min-width: 330px;
+  min-height: 330px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.90) 0%, var(--cta-mesh-orb-4, rgba(255, 104, 87, 0.30)) 45%, transparent 70%);
+  filter: blur(55px);
+  mix-blend-mode: screen;
+  animation: ctaFluidOrb4 29s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+/* Sophisticated Multi-Path Organic Drift Animations (No bouncing, wide gentle currents) */
+@keyframes ctaFluidOrb1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(10vw, 7vh, 0) scale(1.04);
+  }
+  70% {
+    transform: translate3d(-5vw, 12vh, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(7vw, 4vh, 0) scale(1.02);
+  }
+}
+
+@keyframes ctaFluidOrb2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-12vw, 9vh, 0) scale(0.96);
+  }
+  75% {
+    transform: translate3d(-6vw, -5vh, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-15vw, 4vh, 0) scale(1);
+  }
+}
+
+@keyframes ctaFluidOrb3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(-8vw, -6vh, 0) scale(1.03);
+  }
+  65% {
+    transform: translate3d(12vw, -3vh, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(4vw, -8vh, 0) scale(1.02);
+  }
+}
+
+@keyframes ctaFluidOrb4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(7vw, -6vh, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(-8vw, 8vh, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-3vw, -3vh, 0) scale(1.01);
+  }
 }
 
 @keyframes ctaOrbsFloat {
   0% {
-    transform: scale(1) translate(0, 0) rotate(0deg);
-  }
-  25% {
-    transform: scale(1.18) translate(-6%, 5%) rotate(4deg);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: scale(0.94) translate(7%, -6%) rotate(-5deg);
-  }
-  75% {
-    transform: scale(1.22) translate(-4%, -5%) rotate(6deg);
+    transform: translate3d(4vw, 5vh, 0) scale(1.03);
   }
   100% {
-    transform: scale(1.05) translate(5%, 4%) rotate(-2deg);
+    transform: translate3d(-4vw, -4vh, 0) scale(0.98);
   }
 }
 
-/* Fine SVG Noise Texture Grain Overlay — Belirgin Doku (Artsırılmış Noise Opaklığı) */
+/* Fine SVG Noise Texture Grain Overlay — Tiled seamless high-resolution tangible grain */
 .cta-mesh-gradient::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.52;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.45;
   pointer-events: none;
   mix-blend-mode: overlay;
+  z-index: 2;
 }
 
 /* ================= Erişilebilirlik (Accessibility) Yüksek Kontrast Modu ================= */
@@ -1032,12 +1196,12 @@ html.accessibility-high-contrast #main-header.solid-subpage:not(.has-active-mega
 html.accessibility-high-contrast #main-header:not(.solid-subpage):not(.scrolled-header):not(.mobile-menu-open) .header-logo-img,
 html.accessibility-high-contrast #main-header.has-active-mega .header-logo-img,
 html.accessibility-high-contrast #main-header.mobile-menu-open .header-logo-img {
-  filter: brightness(0) invert(1) !important;
+  background-color: #ffffff !important;
   opacity: 1 !important;
 }
 html.accessibility-high-contrast #main-header.scrolled-header:not(.has-active-mega):not(.mobile-menu-open) .header-logo-img,
 html.accessibility-high-contrast #main-header.solid-subpage:not(.has-active-mega):not(.mobile-menu-open) .header-logo-img {
-  filter: brightness(0) !important;
+  background-color: #000000 !important;
   opacity: 1 !important;
 }
 /* 3. Mobil Menü Butonu (Hero üzerinde veya Mobil Menü Açıkken BEYAZ, Scrolled veya Solid Subpage'de SİYAH) */
@@ -1509,6 +1673,8 @@ html.accessibility-high-contrast div[data-block="ctaBanner"] {
 }
 html.accessibility-high-contrast .cta-mesh-gradient::before,
 html.accessibility-high-contrast .cta-mesh-gradient::after,
+html.accessibility-high-contrast .cta-mesh-canvas,
+html.accessibility-high-contrast .cta-mesh-orb,
 html.accessibility-high-contrast [class*="cta-mesh-gradient"]::before,
 html.accessibility-high-contrast [class*="cta-mesh-gradient"]::after {
   display: none !important;

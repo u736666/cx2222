@@ -43,7 +43,7 @@ const descStyle = resolveTextStyle(data, 'desc');
           </p>
         )}
         {data.allLinkText && (
-          <a href={data.allLinkHref || '/projeler'} class="text-[16px] font-medium text-brandAccent no-underline hover:no-underline hover:opacity-80 transition-opacity inline-flex items-center gap-1.5" set:html={formatRich(data.allLinkText)}>
+          <a href={data.allLinkHref || '/projeler'} class="text-[14px] font-normal text-brandAccent no-underline hover:no-underline hover:opacity-80 transition-opacity inline-flex items-center gap-1.5" set:html={formatRich(data.allLinkText)}>
           </a>
         )}
       </div>
@@ -70,7 +70,7 @@ const descStyle = resolveTextStyle(data, 'desc');
 
               <div class={`lg:col-span-5 p-8 sm:p-12 md:p-14 flex flex-col justify-between ${st.section} space-y-8`}>
                 <div class="space-y-4">
-                  <span class={`typo-body tracking-widest font-semibold block ${proj.listStyle === 'richBlack' ? 'text-brandAccent' : 'text-paletteRichBlack'}`} style={resolveTextStyle(proj, 'client') || undefined} set:html={formatRich(proj.client)}>
+                  <span class={`typo-small tracking-widest uppercase font-semibold block ${proj.listStyle === 'richBlack' ? 'text-brandAccent' : 'text-paletteRichBlack'}`} style={resolveTextStyle(proj, 'client') || undefined} set:html={formatRich(proj.client)}>
                   </span>
                   <Heading 
                     as={proj.headingTag || proj.titleTag || 'h3'} 
@@ -94,7 +94,7 @@ const descStyle = resolveTextStyle(data, 'desc');
                 </div>
 
                 <div class="pt-6 flex items-center justify-between relative z-20 pointer-events-none">
-                  <span class="text-[16px] font-normal transition-colors text-brandAccent no-underline inline-flex items-center gap-1.5">
+                  <span class="text-[14px] font-normal transition-colors text-brandAccent no-underline inline-flex items-center gap-1.5">
                     <span set:html={formatRich(data.cardCtaText || 'Proje Detayı →')}></span>
                   </span>
                 </div>

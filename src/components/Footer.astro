@@ -17,14 +17,19 @@ const socialLinks = Array.isArray(footer.socialLinks) && footer.socialLinks.leng
 <footer class="w-full bg-paletteRichBlack text-white px-6 md:px-16 pt-16 md:pt-20 pb-12 border-t border-white/10" style="background-color: var(--color-rich-black);">
   <div class="max-w-custom mx-auto w-full space-y-12">
     
-    <!-- Üst Sütunlar: Marka + Navigasyon (TheDive Stili) -->
+    <!-- Üst Sütunlar: Marka + Navigasyon -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-6">
       
       <!-- Marka Logosu (Header Logosu ile Aynı Boyut ve Tasarım) -->
       <div class="lg:col-span-4 space-y-6">
         <a href="/" class="inline-flex items-center hover:opacity-85 transition-opacity text-white text-2xl leading-none tracking-normal">
           {site.brand?.logoImage ? (
-            <img src={site.brand.logoImage} alt={site.brand?.name || 'cxfolks'} class="h-[21.5px] sm:h-[22.5px] w-auto object-contain brightness-0 invert" />
+            <span
+              class="header-logo-img inline-block"
+              style={`--logo-url: url('${site.brand.logoImage}');`}
+              role="img"
+              aria-label={site.brand?.name || 'cxfolks'}
+            ></span>
           ) : (
             <><span class="font-light text-white">{site.brand?.prefix || 'cx'}</span><span class="font-bold text-white">{site.brand?.suffix || 'folks'}</span></>
           )}

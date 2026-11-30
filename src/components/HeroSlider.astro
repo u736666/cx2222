@@ -53,7 +53,7 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
             <a 
               id="hero-box-btn" 
               href={slides[0]?.link} 
-              class="hero-card-link hyphens-none font-medium text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1.5 text-[15px] sm:text-[16px] whitespace-nowrap" 
+              class="hero-card-link hyphens-none font-normal text-brandAccent no-underline hover:no-underline hover:opacity-85 transition-all inline-flex items-center gap-1.5 text-[14px] whitespace-nowrap" 
               style="text-decoration: none !important; border: none !important; border-bottom: none !important;"
             >
               <span id="hero-box-cta" style="text-decoration: none !important;" set:html={formatRich(slides[0]?.cta)}></span>
@@ -74,19 +74,17 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
               </svg>
             </button>
 
-            <!-- Horizontal Slider Dots (Genişletilmiş Hit Area w-8 h-8, Tüm Dairelerde Hoverda Accent) -->
-            <div class="flex items-center gap-0.5 sm:gap-1" id="hero-dots">
+            <!-- Horizontal Slider Dots (Tek daire, Dengeli & Nefes Alan Aralık) -->
+            <div class="flex items-center gap-1" id="hero-dots">
               {slides.map((_: any, idx: number) => (
                 <button 
                   type="button"
-                  class="hero-dot-btn group/dot w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer touch-manipulation rounded-full p-0 m-0 bg-transparent border-0 focus:outline-none"
+                  class="hero-dot-btn group/dot w-6 h-8 flex items-center justify-center cursor-pointer touch-manipulation p-0 m-0 bg-transparent border-0 focus:outline-none"
                   data-slide={idx}
                   aria-label={`Slayt ${idx + 1}`}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                 >
-                  <span class={`hero-dot-outer w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center transition-all duration-300 ${idx === 0 ? 'border border-white group-hover/dot:border-brandAccent scale-100' : 'border border-transparent group-hover/dot:border-brandAccent/70 scale-90'}`}>
-                    <span class={`hero-dot-inner rounded-full transition-all duration-300 ${idx === 0 ? 'w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white group-hover/dot:bg-brandAccent' : 'w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/40 group-hover/dot:bg-brandAccent'}`}></span>
-                  </span>
+                  <span class={`hero-dot rounded-full transition-all duration-300 ${idx === 0 ? 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-brandAccent' : 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white/40 group-hover/dot:bg-brandAccent'}`}></span>
                 </button>
               ))}
             </div>
@@ -224,17 +222,14 @@ const descInlineStyle = resolveTextStyle(s0, 'desc');
       if (heroBoxCta) heroBoxCta.innerHTML = formatRichClient(data.cta || '');
 
       heroDots.forEach((d, i) => {
-        const outer = d.querySelector('.hero-dot-outer');
-        const inner = d.querySelector('.hero-dot-inner');
+        const dot = d.querySelector('.hero-dot');
         const isActive = i === currentHeroSlide;
         d.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        if (outer && inner) {
+        if (dot) {
           if (isActive) {
-            outer.className = 'hero-dot-outer w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center transition-all duration-300 border border-white group-hover/dot:border-brandAccent scale-100';
-            inner.className = 'hero-dot-inner rounded-full transition-all duration-300 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white group-hover/dot:bg-brandAccent';
+            dot.className = 'hero-dot rounded-full transition-all duration-300 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-brandAccent';
           } else {
-            outer.className = 'hero-dot-outer w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center transition-all duration-300 border border-transparent group-hover/dot:border-brandAccent/70 scale-90';
-            inner.className = 'hero-dot-inner rounded-full transition-all duration-300 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/40 group-hover/dot:bg-brandAccent';
+            dot.className = 'hero-dot rounded-full transition-all duration-300 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white/40 group-hover/dot:bg-brandAccent';
           }
         }
       });

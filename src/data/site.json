@@ -275,7 +275,13 @@
       "bgImage": "",
       "headingTag": "h2",
       "descColor": "richBlack",
-      "titleColor": "richBlack"
+      "titleColor": "richBlack",
+      "paddingTop": "150",
+      "paddingBottom": "150",
+      "meshBase1": "#FF6857",
+      "meshBase2": "#ffffff",
+      "meshOrb1": "#CDE1E0",
+      "meshOrb4": "#CDE1E0"
     },
     {
       "id": "newsletter-dive",
@@ -290,7 +296,15 @@
       "surface": "mesh",
       "bgColor": "",
       "bgImage": "",
-      "headingTag": "h2"
+      "headingTag": "h2",
+      "meshBase1": "#CDE1E0",
+      "meshBase2": "#CDE1E0",
+      "paddingTop": "150",
+      "paddingBottom": "150",
+      "meshOrb1": "#ffffff",
+      "meshOrb2": "#fea99f",
+      "meshOrb4": "#ffffff",
+      "meshOrb3": "#ffffff"
     },
     {
       "id": "academy-training",
@@ -305,7 +319,11 @@
       "surface": "mesh",
       "bgColor": "",
       "bgImage": "",
-      "headingTag": "h2"
+      "headingTag": "h2",
+      "meshBase1": "#ff6857",
+      "meshBase2": "#ff6857",
+      "paddingTop": "150",
+      "paddingBottom": "150"
     },
     {
       "id": "maturity-test",
@@ -320,7 +338,11 @@
       "surface": "mesh",
       "bgColor": "",
       "bgImage": "",
-      "headingTag": "h2"
+      "headingTag": "h2",
+      "meshBase1": "#ff6857",
+      "meshBase2": "#ff6857",
+      "paddingTop": "150",
+      "paddingBottom": "150"
     }
   ],
   "contactSection": {
