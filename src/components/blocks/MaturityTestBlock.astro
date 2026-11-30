@@ -441,7 +441,7 @@ const scaleLabels = [
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    background-color: #EE7964 !important;
+    background-color: var(--color-brand-accent, #ff6857) !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .scale-btn,
@@ -454,8 +454,8 @@ const scaleLabels = [
   @media (hover: hover) {
     .scale-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.05);
-      background-color: #e56b54 !important;
+      filter: brightness(1.08);
+      background-color: var(--color-brand-accent-hover, var(--color-brand-accent, #de5445)) !important;
     }
     html:not(.accessibility-high-contrast) .scale-btn:hover,
     html:not(.accessibility-high-contrast) .scale-btn:hover *,
@@ -469,11 +469,12 @@ const scaleLabels = [
   html:not(.accessibility-high-contrast) .scale-btn,
   html:not(.accessibility-high-contrast) .scale-btn *,
   html:not(.accessibility-high-contrast) .scale-btn .scale-num {
-    color: #18191B !important;
+    color: #ffffff !important;
   }
-  /* Seçili durum: Koyu mercan, beyaz rakam, border / outline YOK */
+  /* Seçili durum: Vurgulu accent tonu, beyaz rakam, border / outline YOK */
   .scale-btn.is-selected {
-    background-color: #D46450 !important;
+    background-color: var(--color-brand-accent-hover, var(--color-brand-accent, #de5445)) !important;
+    filter: brightness(0.92);
     border: none !important;
     outline: none !important;
     box-shadow: none !important;

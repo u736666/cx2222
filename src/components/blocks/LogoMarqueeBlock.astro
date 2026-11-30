@@ -73,7 +73,7 @@ const isMarquee = data.layout === 'marquee';
               <img 
                 src={logo.image || logo.src} 
                 alt={logo.name} 
-                class={`w-auto object-contain ${imgFilterClass}`}
+                class={`w-auto object-contain ${imgFilterClass} scale-90 sm:scale-100 transform origin-center`}
                 style={`height: ${h}px; max-width: ${maxW}px;`}
               />
             </div>
@@ -88,18 +88,18 @@ const isMarquee = data.layout === 'marquee';
       <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-8 gap-y-12 sm:gap-y-16 lg:gap-y-[110px] items-center justify-items-center opacity-100">
         {items.map((logo: any) => (
           logo.kind === 'svg' ? (
-            <svg class={logo.class} viewBox={logo.viewBox} set:html={logo.body} aria-label={logo.name} />
+            <svg class={`${logo.class || ''} scale-90 sm:scale-100 transform origin-center`} viewBox={logo.viewBox} set:html={logo.body} aria-label={logo.name} />
           ) : logo.kind === 'image' ? (
             <div class="flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity">
               <img
                 src={logo.image || logo.src}
                 alt={logo.name}
                 style={`height:${logo.heightPx || logoHeightOf(logo.name)}px; max-width:${logo.maxWidthPx || logoMaxWidthOf(logo.name)}px;`}
-                class="w-auto object-contain filter grayscale contrast-125 transition-all duration-300"
+                class="w-auto object-contain filter grayscale contrast-125 transition-all duration-300 scale-90 sm:scale-100 transform origin-center"
               />
             </div>
           ) : (
-            <svg class={`${logo.height || 'h-5'} w-auto fill-paletteRichBlack hover:fill-brandAccent transition-colors`} viewBox={logo.viewBox || '0 0 120 24'}>
+            <svg class={`${logo.height || 'h-5'} w-auto fill-paletteRichBlack hover:fill-brandAccent transition-colors scale-90 sm:scale-100 transform origin-center`} viewBox={logo.viewBox || '0 0 120 24'}>
               <text
                 x="0"
                 y={logo.y || '18'}

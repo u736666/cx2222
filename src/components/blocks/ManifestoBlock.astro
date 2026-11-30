@@ -62,10 +62,17 @@ function renderManifestoSentence(manifesto: any) {
   html = html.replace(/\[(icon[-:][a-zA-Z0-9_-]+)\]/gi, (_match: string, token: string) => {
     const ic = iconMap.get(token.toLowerCase());
     if (!ic || !ic.svg) return '';
+    
+    // Normalize SVG size so it fits into the typographic line box and never pushes line height
+    const normalizedSvg = ic.svg
+      .replace(/width="[^"]*"/gi, '')
+      .replace(/height="[^"]*"/gi, '')
+      .replace(/class="[^"]*"/gi, 'class="w-full h-full object-contain"');
+
     if (ic.badge || ic.wrapper === 'badge') {
-      return `<span class="inline-flex items-center align-middle mx-1.5 -mt-2"><span class="w-10 h-10 sm:w-12 sm:h-12 bg-palettePlatinum flex items-center justify-center rounded-none">${ic.svg}</span></span>`;
+      return `<span class="manifesto-inline-icon inline-flex items-center justify-center align-middle mx-1 -mt-1 w-[1.15em] h-[1.15em] bg-palettePlatinum rounded-none flex-shrink-0 text-brandAccent overflow-hidden leading-none"><span class="w-[0.7em] h-[0.7em] flex items-center justify-center leading-none">${normalizedSvg}</span></span>`;
     }
-    return `<span class="inline-flex items-center align-middle mx-1.5 -mt-1">${ic.svg}</span>`;
+    return `<span class="manifesto-inline-icon inline-flex items-center justify-center align-middle mx-1 -mt-0.5 w-[1.05em] h-[1.05em] flex-shrink-0 text-brandAccent overflow-hidden leading-none">${normalizedSvg}</span>`;
   });
 
   return html;
@@ -84,7 +91,7 @@ const sectionId = id || styles.sectionId || 'manifesto-human';
         color={data.headingColor || data.titleColor} 
         weight={data.headingWeight || data.titleWeight}
         size="h2" 
-        class="text-paletteRichBlack"
+        class="text-paletteRichBlack !leading-[1.65] sm:!leading-[1.38]"
         customStyle={resolveTextStyle(data, 'heading') || resolveTextStyle(data, 'title')}
       >
         <Fragment set:html={sentenceHtml} />

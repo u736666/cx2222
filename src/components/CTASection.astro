@@ -26,6 +26,12 @@ interface Props {
   precedingBg?: string;
   followedByFooter?: boolean;
   followedByForm?: boolean;
+  paddingTop?: string | number;
+  paddingBottom?: string | number;
+  meshBase1?: string;
+  meshBase2?: string;
+  meshOrb1?: string;
+  meshOrb2?: string;
 }
 
 const site = getSite() as any;
@@ -158,6 +164,38 @@ let cardStyle = '';
 if (bgColor) {
   cardStyle += `background-color: ${bgColor};`;
 }
+
+const padTop = Astro.props.paddingTop !== undefined ? Astro.props.paddingTop : (card.paddingTop !== undefined ? card.paddingTop : cta?.paddingTop);
+const padBottom = Astro.props.paddingBottom !== undefined ? Astro.props.paddingBottom : (card.paddingBottom !== undefined ? card.paddingBottom : cta?.paddingBottom);
+
+if (padTop !== undefined && padTop !== null && String(padTop).trim() !== '') {
+  cardStyle += `padding-top: ${typeof padTop === 'number' || /^\d+$/.test(String(padTop).trim()) ? `${String(padTop).trim()}px` : padTop} !important;`;
+}
+if (padBottom !== undefined && padBottom !== null && String(padBottom).trim() !== '') {
+  cardStyle += `padding-bottom: ${typeof padBottom === 'number' || /^\d+$/.test(String(padBottom).trim()) ? `${String(padBottom).trim()}px` : padBottom} !important;`;
+}
+
+const mBase1 = Astro.props.meshBase1 || card.meshBase1 || cta?.meshBase1;
+const mBase2 = Astro.props.meshBase2 || card.meshBase2 || cta?.meshBase2;
+const mOrb1 = Astro.props.meshOrb1 || card.meshOrb1 || cta?.meshOrb1;
+const mOrb2 = Astro.props.meshOrb2 || card.meshOrb2 || cta?.meshOrb2;
+
+function toMeshRgba(col: string, alpha: number) {
+  if (!col) return '';
+  if (col.startsWith('rgba') || col.startsWith('rgb')) return col;
+  const hex = col.replace('#', '');
+  if (hex.length < 3) return col;
+  const r = parseInt(hex.length === 3 ? hex[0]+hex[0] : hex.slice(0, 2), 16);
+  const g = parseInt(hex.length === 3 ? hex[1]+hex[1] : hex.slice(2, 4), 16);
+  const b = parseInt(hex.length === 3 ? hex[2]+hex[2] : hex.slice(4, 6), 16);
+  if (isNaN(r) || isNaN(g) || isNaN(b)) return col;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+if (mBase1) cardStyle += `--cta-mesh-base-1: ${mBase1};`;
+if (mBase2) cardStyle += `--cta-mesh-base-2: ${mBase2};`;
+if (mOrb1) cardStyle += `--cta-mesh-orb-1: ${toMeshRgba(mOrb1, 0.85)};`;
+if (mOrb2) cardStyle += `--cta-mesh-orb-2: ${toMeshRgba(mOrb2, 0.95)};`;
 
 // Padding kuralları (Dive stili):
 // 1. Öncesindeki section beyaz (#ffffff / siteBg) ise padding-top: 0

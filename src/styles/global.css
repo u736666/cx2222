@@ -78,6 +78,17 @@ select:user-invalid {
   text-shadow: none !important;
 }
 
+/* Ana Metin Rengi Sistemi (textMain değişkenine dinamik bağlantı) */
+.text-paletteRichBlack:not(.text-white):not([class*="text-white"]):not([class*="text-brand"]),
+h1:not([class*="text-white"]):not([class*="text-brand"]),
+h2:not([class*="text-white"]):not([class*="text-brand"]),
+h3:not([class*="text-white"]):not([class*="text-brand"]),
+h4:not([class*="text-white"]):not([class*="text-brand"]),
+h5:not([class*="text-white"]):not([class*="text-brand"]),
+h6:not([class*="text-white"]):not([class*="text-brand"]) {
+  color: var(--color-text-main);
+}
+
 /* Semantik H-Etiketleri ve CMS Tipografi Sistemi */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-family-main);
@@ -223,7 +234,9 @@ h6, .typo-h6 {
 }
 
 #main-header.mobile-menu-open,
-#main-header.has-active-mega {
+#main-header.has-active-mega,
+#main-header.scrolled-header.has-active-mega,
+#main-header.solid-subpage.has-active-mega {
   --header-text-color: #ffffff;
 }
 
@@ -712,11 +725,11 @@ blockquote p, .prose blockquote p, .prose-project blockquote p {
   line-height: 1.6 !important;
 }
 
-/* ================= TheDive Stili Ethereal Animatic Noised Mesh Gradient (Canlı & Hızlı Akış: #EE8C75, #CDE1E0, #ffffff) ================= */
+/* ================= TheDive Stili Ethereal Animatic Noised Mesh Gradient ================= */
 .cta-mesh-gradient {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #CDE1E0 0%, #EE8C75 40%, #ffffff 80%, #CDE1E0 100%);
+  background: linear-gradient(135deg, var(--cta-mesh-base-1, #CDE1E0) 0%, var(--cta-mesh-base-2, #EE8C75) 40%, var(--cta-mesh-base-3, #ffffff) 80%, var(--cta-mesh-base-4, var(--cta-mesh-base-1, #CDE1E0)) 100%);
   background-size: 240% 240%;
   animation: ctaMeshDrift 3.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
 }
@@ -741,11 +754,11 @@ blockquote p, .prose blockquote p, .prose-project blockquote p {
   position: absolute;
   inset: -25%;
   background-image: 
-    radial-gradient(circle at 20% 25%, rgba(238, 140, 117, 0.85) 0%, transparent 55%),
-    radial-gradient(circle at 80% 30%, rgba(205, 225, 224, 0.95) 0%, transparent 60%),
-    radial-gradient(circle at 45% 75%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
-    radial-gradient(circle at 75% 80%, rgba(238, 140, 117, 0.75) 0%, transparent 50%),
-    radial-gradient(circle at 30% 85%, rgba(205, 225, 224, 0.85) 0%, transparent 55%);
+    radial-gradient(circle at 20% 25%, var(--cta-mesh-orb-1, rgba(238, 140, 117, 0.85)) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.95)) 0%, transparent 60%),
+    radial-gradient(circle at 45% 75%, var(--cta-mesh-orb-3, rgba(255, 255, 255, 0.95)) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, var(--cta-mesh-orb-4, var(--cta-mesh-orb-1, rgba(238, 140, 117, 0.75))) 0%, transparent 50%),
+    radial-gradient(circle at 30% 85%, var(--cta-mesh-orb-2, rgba(205, 225, 224, 0.85)) 0%, transparent 55%);
   filter: blur(45px);
   pointer-events: none;
   animation: ctaOrbsFloat 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
@@ -1646,12 +1659,6 @@ summary:focus-visible {
     font-size: var(--fs-h1) !important;
     line-height: var(--lh-h1) !important;
   }
-}
-
-.hero-card a.hero-card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
 }
 
 .hero-card button {

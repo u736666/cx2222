@@ -1731,6 +1731,10 @@
       { key: 'textMuted', baseLabel: 'İkincil Metin Rengi', label: 'İkincil Metin Rengi', desc: 'Alt başlıklar ve açıklamalar' },
       { key: 'textLight', baseLabel: 'Açık / İpucu Metin Rengi', label: 'Açık / İpucu Metin Rengi', desc: 'İpucu ve pasif metinler' },
       { key: 'cardBg', baseLabel: 'Genel Kart Yüzeyi', label: 'Genel Kart Yüzeyi', desc: 'Varsayılan kart yüzey rengi' },
+      { key: 'ctaMeshBase1', baseLabel: 'Animasyonlu CTA Mesh 1. Renk', label: 'Animasyonlu CTA Mesh 1. Renk', desc: 'Hareketli mesh gradyanın 1. ana tonu (varsayılan: buz mavisi/turkuaz)' },
+      { key: 'ctaMeshBase2', baseLabel: 'Animasyonlu CTA Mesh 2. Renk', label: 'Animasyonlu CTA Mesh 2. Renk', desc: 'Hareketli mesh gradyanın 2. tonu (varsayılan: somon/mercan)' },
+      { key: 'ctaMeshOrb1', baseLabel: 'Animasyonlu CTA Mesh 1. Küre', label: 'Animasyonlu CTA Mesh 1. Küre', desc: 'Yüzen ışıltı küresinin 1. rengi' },
+      { key: 'ctaMeshOrb2', baseLabel: 'Animasyonlu CTA Mesh 2. Küre', label: 'Animasyonlu CTA Mesh 2. Küre', desc: 'Yüzen ışıltı küresinin 2. rengi' },
     ];
 
     function getSurfaceOptions() {
@@ -2136,6 +2140,57 @@
       if (isText && inp.value) {
         updateFormatPreview(inp.value);
       }
+      return wrap;
+    }
+
+    function colorPickerField(label, obj, key, target, defaultFallback = '#111111', desc = '') {
+      if (!obj) return el('div');
+      const wrap = el('div', { className: 'field' });
+      const currentVal = obj[key] || '';
+
+      const head = el('div', { style: 'display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;' });
+      const lbl = el('label', { style: 'font-weight:600;font-size:12px;margin:0;', text: label });
+      const badge = el('span', { style: 'font-size:11px;font-family:monospace;font-weight:600;color:var(--brand);' });
+      head.appendChild(lbl);
+      head.appendChild(badge);
+      wrap.appendChild(head);
+      if (desc) {
+        wrap.appendChild(el('p', { style: 'font-size:11px;opacity:0.65;margin:0 0 6px 0;', text: desc }));
+      }
+
+      const row = el('div', { style: 'display:flex;align-items:center;gap:8px;' });
+      const picker = el('input', { type: 'color', className: 'color-picker', style: 'width:36px;height:36px;padding:0;border:1px solid #ccc;border-radius:4px;cursor:pointer;flex-shrink:0;' });
+      const hexInp = el('input', { className: 'input', style: 'font-family:monospace;flex:1;', placeholder: defaultFallback });
+
+      function update(val) {
+        const hex = (val || defaultFallback).trim();
+        badge.textContent = hex ? hex.toUpperCase() : '';
+        if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+          picker.value = hex;
+        }
+      }
+
+      const initHex = currentVal || defaultFallback;
+      picker.value = /^#[0-9a-fA-F]{6}$/.test(initHex) ? initHex : '#111111';
+      hexInp.value = currentVal;
+      update(currentVal);
+
+      picker.addEventListener('input', () => {
+        obj[key] = picker.value;
+        hexInp.value = picker.value;
+        update(picker.value);
+        markDirty(target);
+      });
+
+      hexInp.addEventListener('input', () => {
+        obj[key] = hexInp.value;
+        update(hexInp.value);
+        markDirty(target);
+      });
+
+      row.appendChild(picker);
+      row.appendChild(hexInp);
+      wrap.appendChild(row);
       return wrap;
     }
 
@@ -3294,6 +3349,23 @@
       ctaRow.appendChild(fieldInput('Özel Hex Renk (Opsiyonel)', ctaObj, 'bgColor', target, { placeholder: 'Örn: #1B1C1D' }));
       overridesCard.appendChild(ctaRow);
 
+      const ctaPadRow = el('div', { className: 'grid-2', style: 'margin-top:8px;' });
+      ctaPadRow.appendChild(fieldInput('Özel Üst İç Boşluk (Padding Top - px)', ctaObj, 'paddingTop', target, { placeholder: 'Varsayılan: 96' }));
+      ctaPadRow.appendChild(fieldInput('Özel Alt İç Boşluk (Padding Bottom - px)', ctaObj, 'paddingBottom', target, { placeholder: 'Varsayılan: 96' }));
+      overridesCard.appendChild(ctaPadRow);
+
+      const meshColorsCard = el('div', { style: 'margin-top:10px;padding:12px;background:var(--bg-light);border:1px solid var(--border);border-radius:6px;' });
+      meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Özel Hareketli Mesh Zemin Renkleri (Opsiyonel):' }));
+      const mcGrid1 = el('div', { className: 'grid-2' });
+      mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', ctaObj, 'meshBase1', target, '#CDE1E0'));
+      mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', ctaObj, 'meshBase2', target, '#EE8C75'));
+      meshColorsCard.appendChild(mcGrid1);
+      const mcGrid2 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
+      mcGrid2.appendChild(colorPickerField('1. Mesh Işıltı Küresi Rengi', ctaObj, 'meshOrb1', target, '#EE8C75'));
+      mcGrid2.appendChild(colorPickerField('2. Mesh Işıltı Küresi Rengi', ctaObj, 'meshOrb2', target, '#CDE1E0'));
+      meshColorsCard.appendChild(mcGrid2);
+      overridesCard.appendChild(meshColorsCard);
+
       const ctaBtnRow = el('div', { className: 'grid-2', style: 'margin-top:8px;' });
       ctaBtnRow.appendChild(fieldInput('Özel 1. Buton Metni', ctaObj, 'primaryLabel', target, { placeholder: 'Kartın varsayılan butonu' }));
       ctaBtnRow.appendChild(fieldInput('Özel 1. Buton URL', ctaObj, 'primaryHref', target, { placeholder: '/iletisim' }));
@@ -3402,11 +3474,12 @@
         const rb = theme.richBlack || '#111111';
         const pl = theme.platinum || '#E8E9EB';
         const dg = theme.dustGrey || '#D5D5D5';
+        const tm = theme.textMain || rb;
         const cards = [
           { bg: rb, fg: '#ffffff', tagBg: ba, tagFg: rb, title: `Koyu Zemin (${getExactColorName(rb)})`, cta: 'Görüşelim →' },
-          { bg: pl, fg: rb, tagBg: rb, tagFg: '#ffffff', title: `1. Açık Zemin (${getExactColorName(pl)})`, cta: 'İncele →' },
-          { bg: dg, fg: rb, tagBg: ba, tagFg: rb, title: `2. Nötr Zemin (${getExactColorName(dg)})`, cta: 'Detaylar →' },
-          { bg: ba, fg: rb, tagBg: rb, tagFg: '#ffffff', title: `1. Ana Vurgu (${getExactColorName(ba)})`, cta: 'Başla →' },
+          { bg: pl, fg: tm, tagBg: rb, tagFg: '#ffffff', title: `1. Açık Zemin (${getExactColorName(pl)})`, cta: 'İncele →' },
+          { bg: dg, fg: tm, tagBg: ba, tagFg: rb, title: `2. Nötr Zemin (${getExactColorName(dg)})`, cta: 'Detaylar →' },
+          { bg: ba, fg: tm, tagBg: rb, tagFg: '#ffffff', title: `1. Ana Vurgu (${getExactColorName(ba)})`, cta: 'Başla →' },
         ];
         cards.forEach((c) => {
           swatchStrip.appendChild(
@@ -4128,6 +4201,7 @@
           el('h3', { className: 'card-title', text: '1. Kart: AI * EXPERIENCE (Koyu Kart)' }),
           el('p', { className: 'card-sub', text: 'Tüm metinler için HTML etiketi (H1-H6, P, SPAN, DIV) ve punto boyutu ayarları.' })
         ]));
+        aiCard.appendChild(colorPickerField('Kart Arka Plan Rengi', ss.aiCard, 'bgColor', 'home', '#23262F', 'Varsayılan: Koyu Zemin (#23262F)'));
         
         // Üst Kelime ("AI")
         aiCard.appendChild(fieldInput('Üst Kelime Metni', ss.aiCard, 'topWord', 'home', { placeholder: 'Örn: AI' }));
@@ -4168,6 +4242,7 @@
           el('h3', { className: 'card-title', text: '2. Kart: CX/UX (Beyaz Kart)' }),
           el('p', { className: 'card-sub', text: 'Başlık, rozet ve tüm açıklamalar için tag ve punto kontrolü.' })
         ]));
+        cxCard.appendChild(colorPickerField('Kart Arka Plan Rengi', ss.cxCard, 'bgColor', 'home', '#ffffff', 'Varsayılan: Beyaz / Sayfa Zemini (#ffffff)'));
 
         // Üst Rozet
         cxCard.appendChild(fieldInput('Üst Rozet / Küçük Başlık', ss.cxCard, 'badge', 'home'));
@@ -4196,6 +4271,7 @@
           el('h3', { className: 'card-title', text: '3. Kart: CX Folks Akademi (Vurgu Kartı)' }),
           el('p', { className: 'card-sub', text: 'Akademi başlık, alt başlık, butonlar ve linkler için tag ve punto ayarları.' })
         ]));
+        acCard.appendChild(colorPickerField('Kart Arka Plan Rengi', ss.academyCard, 'bgColor', 'home', '#ff6857', 'Varsayılan: Ana Vurgu Rengi (brandAccent)'));
 
         // Rozet
         acCard.appendChild(fieldInput('Rozet Metni', ss.academyCard, 'badge', 'home'));
@@ -6011,6 +6087,23 @@
           visGrid.appendChild(fieldSelect('Kart Arka Plan Rengi (Tema)', cardItem, 'surface', SURFACE_OPTIONS, 'site'));
           visGrid.appendChild(fieldInput('Özel Hex Renk Kodu (Opsiyonel)', cardItem, 'bgColor', 'site', { placeholder: 'Örn: #1B1C1D veya #F4F4F6' }));
           cCard.appendChild(visGrid);
+
+          const padGrid = el('div', { className: 'grid-2', style: 'margin-top:8px;' });
+          padGrid.appendChild(fieldInput('Üst İç Boşluk (Padding Top - px)', cardItem, 'paddingTop', 'site', { placeholder: 'Varsayılan: 96' }));
+          padGrid.appendChild(fieldInput('Alt İç Boşluk (Padding Bottom - px)', cardItem, 'paddingBottom', 'site', { placeholder: 'Varsayılan: 96' }));
+          cCard.appendChild(padGrid);
+
+          const meshColorsCard = el('div', { style: 'margin-top:10px;padding:12px;background:var(--bg-light);border:1px solid var(--border);border-radius:6px;' });
+          meshColorsCard.appendChild(el('strong', { style: 'display:block;font-size:12px;margin-bottom:8px;color:var(--dark);', text: '✨ Animasyonlu Mesh Zemin Renkleri (Surface = "mesh" için geçerlidir):' }));
+          const mcGrid1 = el('div', { className: 'grid-2' });
+          mcGrid1.appendChild(colorPickerField('1. Mesh Zemin Rengi', cardItem, 'meshBase1', 'site', '#CDE1E0'));
+          mcGrid1.appendChild(colorPickerField('2. Mesh Zemin Rengi', cardItem, 'meshBase2', 'site', '#EE8C75'));
+          meshColorsCard.appendChild(mcGrid1);
+          const mcGrid2 = el('div', { className: 'grid-2', style: 'margin-top:6px;' });
+          mcGrid2.appendChild(colorPickerField('1. Mesh Işıltı Küresi Rengi', cardItem, 'meshOrb1', 'site', '#EE8C75'));
+          mcGrid2.appendChild(colorPickerField('2. Mesh Işıltı Küresi Rengi', cardItem, 'meshOrb2', 'site', '#CDE1E0'));
+          meshColorsCard.appendChild(mcGrid2);
+          cCard.appendChild(meshColorsCard);
 
           cCard.appendChild(imagePickerField('Kart Arka Plan Görseli (Opsiyonel)', cardItem, 'bgImage', 'site'));
 

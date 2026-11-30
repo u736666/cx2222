@@ -57,7 +57,7 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
       
       <!-- KART 1: AI * EXPERIENCE -->
       {aiCard.title || aiCard.topWord ? (
-        <a href={aiCard.href || '/cozumler/ai-destekli-cx'} data-service="ai" class="bg-paletteRichBlack text-white p-8 sm:p-10 md:p-12 flex flex-col justify-between space-y-10 min-h-[420px] lg:min-h-[640px] group cursor-pointer hover:bg-[#1a1a1a] transition-colors block">
+        <a href={aiCard.href || '/cozumler/ai-destekli-cx'} data-service="ai" class="bg-paletteRichBlack text-white p-8 sm:p-10 md:p-12 flex flex-col justify-between space-y-10 min-h-[420px] lg:min-h-[640px] group cursor-pointer hover:bg-[#1a1a1a] transition-colors block" style={aiCard.bgColor ? `background-color: ${aiCard.bgColor} !important;` : undefined}>
           <div class="space-y-4">
             <div class="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-none">
               <AiTopWordTag class="inline-block" style={resolveTextStyle(aiCard, 'topWord')} set:html={formatRich(aiCard.topWord)}></AiTopWordTag>{' '}<span class="text-brandAccent font-serif font-light text-3xl align-middle">*</span><br />
@@ -109,7 +109,7 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
 
       <!-- KART 2: CX/UX -->
       {cxCard.bigTitle ? (
-        <a href={cxCard.href || '/cozumler/deneyim-tasarimi'} data-service="tasarim" class="bg-siteBg text-paletteRichBlack p-8 sm:p-10 md:p-12 flex flex-col justify-between space-y-12 min-h-[420px] lg:min-h-[640px] relative group cursor-pointer hover:bg-[#f4f4f4] transition-colors block">
+        <a href={cxCard.href || '/cozumler/deneyim-tasarimi'} data-service="tasarim" class="bg-siteBg text-paletteRichBlack p-8 sm:p-10 md:p-12 flex flex-col justify-between space-y-12 min-h-[420px] lg:min-h-[640px] relative group cursor-pointer hover:bg-[#f4f4f4] transition-colors block" style={cxCard.bgColor ? `background-color: ${cxCard.bgColor} !important;` : undefined}>
           <div class="flex items-start justify-between">
             <div class="w-16 h-16 relative">
               <span class="absolute top-0 left-0 w-8 h-0.5 bg-paletteRichBlack"></span>
@@ -148,7 +148,7 @@ const AcademySubtitleTag = (resolveTextTag(academyCard, 'subtitle', 'p') || 'p')
 
       <!-- KART 3: Akademi -->
       {academyCard.title ? (
-        <div class="bg-brandAccent text-paletteRichBlack pt-0 pr-0 pb-8 sm:pb-10 md:pb-12 pl-8 sm:pl-10 xl:pl-12 flex flex-col justify-between space-y-8 min-h-[420px] lg:min-h-[640px] relative overflow-hidden group academy-feature-card">
+        <div class="bg-brandAccent text-paletteRichBlack pt-0 pr-0 pb-8 sm:pb-10 md:pb-12 pl-8 sm:pl-10 xl:pl-12 flex flex-col justify-between space-y-8 min-h-[420px] lg:min-h-[640px] relative overflow-hidden group academy-feature-card" style={academyCard.bgColor ? `background-color: ${academyCard.bgColor} !important;` : undefined}>
           <div class="flex items-start justify-between gap-4 sm:gap-5 pt-8 sm:pt-10 xl:pt-12">
             <div class="min-w-0 flex-1 hyphens-none space-y-2 text-[15px] sm:text-base font-light text-paletteRichBlack z-10">
               {academyCard.badge && (
