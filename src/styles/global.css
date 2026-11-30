@@ -209,22 +209,24 @@ h6, .typo-h6 {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--color-site-bg);
+  background-color: var(--color-rich-black);
   opacity: 0;
-  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.08s ease, background-color 0.08s ease;
   pointer-events: none;
   z-index: -1;
 }
 
 #main-header.scrolled-header::before,
 #main-header.solid-subpage::before {
+  background-color: var(--color-site-bg);
   opacity: 1;
 }
 
 #main-header.mobile-menu-open::before,
 #main-header.has-active-mega::before {
-  background-color: var(--color-rich-black);
-  opacity: 1;
+  background-color: var(--color-rich-black) !important;
+  opacity: 1 !important;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Metin ve ikon rengi: Scrolled / Solid durumunda koyu, tepedeyken veya menü açıkken beyaz */
@@ -416,7 +418,7 @@ body.overflow-hidden #accessibility-widget,
   opacity: 0;
   visibility: hidden;
   transform: translateY(0);
-  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.08s ease, visibility 0.08s ease;
   will-change: opacity, visibility;
   pointer-events: none;
   z-index: 55;
@@ -426,6 +428,7 @@ body.overflow-hidden #accessibility-widget,
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .mega-panel-pane {

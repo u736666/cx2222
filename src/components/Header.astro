@@ -254,7 +254,7 @@ function isExactPage(href: string) {
     const triggers = document.querySelectorAll('.nav-trigger');
     const panes = document.querySelectorAll('.mega-panel-pane');
     let hideTimeout: ReturnType<typeof setTimeout> | null = null;
-    const HIDE_DELAY = 160; // ms tolerans süresi (hızlı, akıcı ve seri tepki)
+    const HIDE_DELAY = 60; // ms tolerans süresi (anlık, seri ve TheDive benzeri hızlı tepki)
     let megaOpenedAt = 0;
     let megaOpenedScrollY = 0;
 
@@ -268,10 +268,6 @@ function isExactPage(href: string) {
     function closeAllMega() {
       cancelHide();
       triggers.forEach(t => t.classList.remove('active-trigger'));
-      panes.forEach(p => {
-        p.classList.remove('active-pane');
-        (p as HTMLElement).style.display = 'none';
-      });
       if (megaWrapper) {
         megaWrapper.classList.remove('is-open');
         megaWrapper.setAttribute('aria-hidden', 'true');
@@ -279,6 +275,15 @@ function isExactPage(href: string) {
       if (header) {
         header.classList.remove('has-active-mega');
       }
+      // Wrapper pürüzsüzce kararırken içindeki içerik aniden yok olup patlamasın (fade-out bitince display: none yap)
+      setTimeout(() => {
+        if (!megaWrapper || !megaWrapper.classList.contains('is-open')) {
+          panes.forEach(p => {
+            p.classList.remove('active-pane');
+            (p as HTMLElement).style.display = 'none';
+          });
+        }
+      }, 90);
     }
 
     function scheduleHide() {
@@ -332,7 +337,6 @@ function isExactPage(href: string) {
 
       const handleEnter = () => showMega(trigger, megaId);
       trigger.addEventListener('mouseenter', handleEnter);
-      trigger.addEventListener('pointerenter', handleEnter);
     });
 
     // Mega menü içindeki linke tıklandığında hemen kapat
@@ -400,6 +404,7 @@ function isExactPage(href: string) {
       if (!header) return;
       if (header.classList.contains('mobile-menu-open')) return;
       if (header.classList.contains('solid-subpage')) return;
+      if (header.classList.contains('has-active-mega')) return;
 
       const heroHeight = heroSec ? heroSec.offsetHeight : window.innerHeight;
       const scrollY = window.scrollY || window.pageYOffset || 0;
