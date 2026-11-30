@@ -254,7 +254,7 @@ function isExactPage(href: string) {
     const triggers = document.querySelectorAll('.nav-trigger');
     const panes = document.querySelectorAll('.mega-panel-pane');
     let hideTimeout: ReturnType<typeof setTimeout> | null = null;
-    const HIDE_DELAY = 280; // ms tolerans süresi
+    const HIDE_DELAY = 160; // ms tolerans süresi (hızlı, akıcı ve seri tepki)
     let megaOpenedAt = 0;
     let megaOpenedScrollY = 0;
 

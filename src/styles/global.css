@@ -211,7 +211,7 @@ h6, .typo-h6 {
   inset: 0;
   background-color: var(--color-site-bg);
   opacity: 0;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
   z-index: -1;
 }
@@ -241,13 +241,13 @@ h6, .typo-h6 {
 }
 
 #main-header .header-brand,
-#main-header .header-brand *,
+#main-header .header-brand *:not(.header-logo-img),
 #main-header .header-nav a.nav-link,
 #main-header .header-mobile-btn,
 #main-header .header-mobile-btn svg {
   color: var(--header-text-color) !important;
   stroke: var(--header-text-color) !important;
-  transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 #main-header .header-nav a.nav-link:hover,
@@ -269,7 +269,7 @@ h6, .typo-h6 {
   -webkit-mask-position: left center;
   mask-position: left center;
   opacity: 1;
-  transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease !important;
 }
 
 @media (max-width: 640px) {
@@ -342,19 +342,14 @@ body.overflow-hidden #accessibility-widget,
   display: none !important;
 }
 
-/* Mega Menü Açıkken: Header, mega menü ile aynı fon rengini alır (kesintisiz tek koyu blok) */
+/* Mega Menü Açıkken: Header ve mega menü tek koyu bloktur (#main-header::before zemin geçişini pürüzsüz yönetir) */
 #main-header.has-active-mega {
-  background-color: var(--color-rich-black) !important;
   border: none !important;
 }
 
 /* Mega Menü Açıkken: Logo, linkler ve buton o koyu fonda görünen BEYAZ rengi alır */
 #main-header.has-active-mega .header-brand {
   color: #ffffff !important;
-}
-
-#main-header.has-active-mega .header-logo-img {
-  filter: brightness(0) invert(1) !important;
 }
 
 #main-header.has-active-mega .header-nav a {
@@ -421,7 +416,8 @@ body.overflow-hidden #accessibility-widget,
   opacity: 0;
   visibility: hidden;
   transform: translateY(0);
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, visibility;
   pointer-events: none;
   z-index: 55;
 }
@@ -438,16 +434,6 @@ body.overflow-hidden #accessibility-widget,
 
 .mega-panel-pane.active-pane {
   display: block !important;
-  animation: megaPaneFadeIn 0.12s ease-out;
-}
-
-@keyframes megaPaneFadeIn {
-  from {
-    opacity: 0.7;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 /* Geriye dönük uyumluluk */
